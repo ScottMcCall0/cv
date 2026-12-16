@@ -1,9 +1,1 @@
-[
-  {
-    "id": "classic",
-    "name": "Classic Clean",
-    "locked": true,
-    "css": ".tpl-classic { padding: 20mm; } .tpl-classic .header { text-align: center; border-bottom: 2px solid #1e293b; padding-bottom: 12px; margin-bottom: 12px; } .tpl-classic .cv-sec-title { border-bottom: 1px solid #94a3b8; color: #1e293b; }",
-    "html": "<div class=\"header\">{{photoHTML}}<h1>{{fullName}}</h1><p style=\"color:#475569;font-weight:600;\">{{jobTitle}}</p><p style=\"font-size:12px;margin-top:4px;\">{{phone}} | {{email}} | {{address}}</p></div><div class=\"cv-sec-title\">Profile</div><p style=\"font-size:13px;\">{{summary}}</p><div class=\"cv-sec-title\">Experience</div>{{expHTML}}<div class=\"cv-sec-title\">Education</div>{{eduHTML}}<div class=\"cv-sec-title\">Skills</div><div>{{skillsHTML}}</div>"
-  }
-]
+[]
