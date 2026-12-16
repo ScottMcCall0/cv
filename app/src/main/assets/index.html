@@ -10,7 +10,7 @@
       --bg-page: #F2F2F7;
       --bg-card: #FFFFFF;
       --bg-input: #F2F2F7;
-      --bg-header: rgba(249, 249, 251, 0.85);
+      --bg-header: #F9F9FB;
       --text-primary: #000000;
       --text-secondary: #6E6E73;
       --border-hairline: rgba(60, 60, 67, 0.14);
@@ -18,14 +18,14 @@
       --ios-green: #34C759;
       --ios-red: #FF3B30;
       --ios-orange: #FF9500;
-      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
     [data-theme="dark"] {
       --bg-page: #000000;
       --bg-card: #1C1C1E;
       --bg-input: #2C2C2E;
-      --bg-header: rgba(28, 28, 30, 0.85);
+      --bg-header: #1C1C1E;
       --text-primary: #FFFFFF;
       --text-secondary: #98989D;
       --border-hairline: rgba(255, 255, 255, 0.14);
@@ -33,7 +33,7 @@
       --ios-green: #30D158;
       --ios-red: #FF453A;
       --ios-orange: #FF9F0A;
-      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.4);
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -44,38 +44,53 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background: var(--bg-page);
       color: var(--text-primary);
-      padding-bottom: 96px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* ================= iOS FROSTED GLASS TOP BAR ================= */
+    body {
+      padding-bottom: 84px;
+    }
+
+    /* ================= iOS TOP BAR ================= */
     .ios-header {
       position: sticky;
       top: 0;
       z-index: 100;
+      width: 100%;
       background: var(--bg-header);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border-bottom: 0.5px solid var(--border-hairline);
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+    }
+
+    .brand-wrap {
+      min-width: 0;
+      flex: 1;
     }
 
     .brand-wrap h1 {
-      font-size: 18px;
+      font-size: clamp(16px, 4.5vw, 19px);
       font-weight: 700;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .step-indicator {
       font-size: 12px;
       color: var(--text-secondary);
       font-weight: 500;
+      margin-top: 1px;
     }
 
     /* iOS Dark/Light Toggle Switch */
@@ -83,6 +98,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
     .theme-label {
       font-size: 11px;
@@ -92,8 +108,8 @@
     .ios-switch {
       position: relative;
       display: inline-block;
-      width: 48px;
-      height: 28px;
+      width: 46px;
+      height: 26px;
     }
     .ios-switch input {
       opacity: 0;
@@ -105,22 +121,22 @@
       cursor: pointer;
       inset: 0;
       background-color: #E5E5EA;
-      transition: 0.3s;
+      transition: 0.25s;
       border-radius: 34px;
     }
     .ios-slider:before {
       position: absolute;
       content: "☀️";
-      font-size: 13px;
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 24px;
-      width: 24px;
+      height: 22px;
+      width: 22px;
       left: 2px;
       bottom: 2px;
       background-color: white;
-      transition: 0.3s;
+      transition: 0.25s;
       border-radius: 50%;
       box-shadow: 0 2px 4px rgba(0,0,0,0.2);
     }
@@ -135,45 +151,48 @@
 
     /* ================= CONTAINER & STEP VIEWS ================= */
     .container {
-      max-width: 680px;
+      width: 100%;
+      max-width: 600px;
       margin: 0 auto;
-      padding: 16px 16px 24px;
+      padding: 6px 12px 24px;
     }
 
     .step-view {
       display: none;
-      animation: fadeSlide 0.25s ease;
+      width: 100%;
+      animation: fadeSlide 0.2s ease;
     }
     .step-view.active {
       display: block;
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .section-header {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: var(--text-secondary);
-      margin: 18px 0 8px 12px;
+      margin: 14px 0 6px 4px;
     }
 
     /* iOS Grouped Card */
     .ios-card {
+      width: 100%;
       background: var(--bg-card);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 12px;
       box-shadow: var(--shadow-card);
       border: 0.5px solid var(--border-hairline);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .field-row {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
     .field-row:last-child {
       margin-bottom: 0;
@@ -184,7 +203,7 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .ios-input, .ios-textarea {
@@ -203,18 +222,18 @@
     }
     .ios-textarea {
       resize: vertical;
-      min-height: 76px;
+      min-height: 74px;
     }
 
     /* Photo Picker Row */
     .photo-picker-box {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
     .photo-thumb {
-      width: 62px;
-      height: 62px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: var(--bg-input);
       object-fit: cover;
@@ -233,10 +252,10 @@
       object-fit: cover;
     }
     .btn-photo-upload {
-      background: rgba(0, 122, 255, 0.12);
+      background: rgba(0, 122, 255, 0.14);
       color: var(--ios-blue);
       border: none;
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
@@ -247,7 +266,7 @@
     .sub-card {
       background: var(--bg-input);
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px;
       margin-bottom: 10px;
       position: relative;
     }
@@ -255,26 +274,30 @@
       background: var(--bg-card);
       margin-bottom: 8px;
     }
+    .sub-card .ios-input:last-child, .sub-card .ios-textarea:last-child {
+      margin-bottom: 0;
+    }
     .btn-del-item {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(255, 59, 48, 0.15);
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      background: rgba(255, 59, 48, 0.18);
       color: var(--ios-red);
       border: none;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 13px;
       cursor: pointer;
     }
     .btn-add-row {
       width: 100%;
-      background: rgba(0, 122, 255, 0.1);
+      background: rgba(0, 122, 255, 0.12);
       color: var(--ios-blue);
       border: none;
-      padding: 11px;
+      padding: 12px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
@@ -285,13 +308,14 @@
     .style-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
+      width: 100%;
     }
     .style-card {
       background: var(--bg-card);
       border: 2px solid var(--border-hairline);
-      border-radius: 16px;
-      padding: 16px 12px;
+      border-radius: 14px;
+      padding: 14px 8px;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -300,13 +324,12 @@
     }
     .style-card.selected {
       border-color: var(--ios-blue);
-      background: rgba(0, 122, 255, 0.06);
-      transform: scale(0.99);
+      background: rgba(0, 122, 255, 0.08);
     }
     .style-icon {
-      width: 48px;
-      height: 62px;
-      margin: 0 auto 10px;
+      width: 44px;
+      height: 58px;
+      margin: 0 auto 8px;
       border-radius: 6px;
       border: 1.5px solid var(--text-secondary);
       display: flex;
@@ -333,7 +356,7 @@
       opacity: 0.5;
     }
     .style-card h3 {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       margin-bottom: 6px;
     }
@@ -341,21 +364,21 @@
       display: inline-block;
       font-size: 11px;
       font-weight: 600;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 20px;
     }
     .pill-ad {
-      background: rgba(255, 149, 0, 0.15);
+      background: rgba(255, 149, 0, 0.16);
       color: var(--ios-orange);
     }
     .pill-free {
-      background: rgba(52, 199, 89, 0.15);
+      background: rgba(52, 199, 89, 0.16);
       color: var(--ios-green);
     }
     .check-circle {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       width: 22px;
       height: 22px;
       border-radius: 50%;
@@ -373,17 +396,20 @@
 
     /* ================= STEP 3: SCALED A4 PREVIEW ================= */
     .preview-stage {
+      width: 100%;
       background: var(--bg-card);
-      border-radius: 16px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 8px;
       border: 0.5px solid var(--border-hairline);
       box-shadow: var(--shadow-card);
       display: flex;
       justify-content: center;
+      align-items: flex-start;
       overflow: hidden;
     }
     .scale-container {
       transform-origin: top center;
+      flex-shrink: 0;
     }
     #cv-sheet {
       width: 210mm;
@@ -410,44 +436,38 @@
       left: 0;
       right: 0;
       z-index: 100;
+      width: 100%;
       background: var(--bg-header);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border-top: 0.5px solid var(--border-hairline);
-      padding: 12px 16px;
+      padding: 10px 12px;
       display: flex;
-      gap: 10px;
       justify-content: center;
     }
     .bottom-inner {
       width: 100%;
-      max-width: 680px;
+      max-width: 600px;
       display: flex;
-      gap: 10px;
+      gap: 8px;
     }
     .btn-ios-primary {
       flex: 2;
       background: var(--ios-blue);
       color: #FFFFFF;
       border: none;
-      padding: 14px 18px;
-      border-radius: 14px;
-      font-size: 16px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s;
-    }
-    .btn-ios-primary:active {
-      opacity: 0.8;
     }
     .btn-ios-download {
       flex: 2;
       background: var(--ios-green);
       color: #FFFFFF;
       border: none;
-      padding: 14px 18px;
-      border-radius: 14px;
-      font-size: 16px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -456,9 +476,9 @@
       background: var(--bg-input);
       color: var(--text-primary);
       border: none;
-      padding: 14px 14px;
-      border-radius: 14px;
-      font-size: 15px;
+      padding: 13px 10px;
+      border-radius: 12px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -632,9 +652,13 @@
     // ================= INITIALIZATION & THEME =================
     function init() {
       const savedTheme = localStorage.getItem('cv_app_theme') || 'light';
+      const isDark = (savedTheme === 'dark');
       document.documentElement.setAttribute('data-theme', savedTheme);
-      document.getElementById('themeToggle').checked = (savedTheme === 'dark');
-      document.getElementById('theme-text').innerText = (savedTheme === 'dark') ? 'Dark' : 'Light';
+      document.getElementById('themeToggle').checked = isDark;
+      document.getElementById('theme-text').innerText = isDark ? 'Dark' : 'Light';
+      if (window.AndroidTheme && typeof window.AndroidTheme.setDarkMode === 'function') {
+        window.AndroidTheme.setDarkMode(isDark);
+      }
 
       document.getElementById('fullName').value = cvData.fullName;
       document.getElementById('jobTitle').value = cvData.jobTitle;
@@ -657,6 +681,9 @@
       document.documentElement.setAttribute('data-theme', theme);
       document.getElementById('theme-text').innerText = isDark ? 'Dark' : 'Light';
       localStorage.setItem('cv_app_theme', theme);
+      if (window.AndroidTheme && typeof window.AndroidTheme.setDarkMode === 'function') {
+        window.AndroidTheme.setDarkMode(isDark);
+      }
     }
 
     function applyDynamicStyles() {
@@ -673,7 +700,10 @@
             localStorage.setItem('cached_remote_layouts', JSON.stringify(LAYOUTS));
             applyDynamicStyles();
             renderStyleGrid();
-            if (currentStep === 3) renderCV();
+            if (currentStep === 3) {
+              renderCV();
+              scalePreviewToFit();
+            }
           }
         }
       } catch (e) {}
@@ -708,7 +738,7 @@
       } else if (step === 3) {
         sub.innerText = "Step 3 of 3 • Preview & Download";
         renderCV();
-        scalePreviewToFit();
+        setTimeout(scalePreviewToFit, 50);
         const layoutObj = LAYOUTS.find(l => l.id === selectedLayout) || LAYOUTS[0];
         const needsAd = !(layoutObj && layoutObj.locked === false);
         bar.innerHTML = `
@@ -833,13 +863,13 @@
       const sheet = document.getElementById('cv-sheet');
       if (!stage || !sheet) return;
 
-      const availableWidth = stage.clientWidth - 24;
-      const sheetWidthPx = sheet.offsetWidth || 794; // 210mm in px
+      const availableWidth = stage.clientWidth - 16;
+      const sheetWidthPx = sheet.offsetWidth || 794;
       const scale = Math.min(1, availableWidth / sheetWidthPx);
 
       container.style.transform = `scale(${scale})`;
       container.style.width = `${sheetWidthPx}px`;
-      stage.style.height = `${(sheet.offsetHeight * scale) + 24}px`;
+      stage.style.height = `${(sheet.offsetHeight * scale) + 16}px`;
     }
 
     window.addEventListener('resize', () => {
@@ -855,7 +885,6 @@
         return;
       }
 
-      // Play AdMob Rewarded Ad before downloading PDF
       if (window.AndroidAdMob && typeof window.AndroidAdMob.showRewardedAd === 'function') {
         window.AndroidAdMob.showRewardedAd(selectedLayout);
       } else {
@@ -866,7 +895,6 @@
       }
     }
 
-    // Native Android calls this immediately after user finishes the Rewarded Ad
     window.onAdRewardEarned = function(layoutId) {
       triggerActualDownload();
     };
