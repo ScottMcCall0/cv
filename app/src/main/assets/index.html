@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CV Maker Lanka</title>
+  <style>
+    /* ================= APPLE (iOS) THEME VARIABLES ================= */
+    :root {
+      --bg-page: #F2F2F7;
+      --bg-card: #FFFFFF;
+      --bg-input: #F2F2F7;
+      --bg-header: rgba(249, 249, 251, 0.85);
+      --text-primary: #000000;
+      --text-secondary: #6E6E73;
+      --border-hairline: rgba(60, 60, 67, 0.14);
+      --ios-blue: #007AFF;
+      --ios-green: #34C759;
+      --ios-red: #FF3B30;
+      --ios-orange: #FF9500;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #000000;
+      --bg-card: #1C1C1E;
+      --bg-input: #2C2C2E;
+      --bg-header: rgba(28, 28, 30, 0.85);
+      --text-primary: #FFFFFF;
+      --text-secondary: #98989D;
+      --border-hairline: rgba(255, 255, 255, 0.14);
+      --ios-blue: #0A84FF;
+      --ios-green: #30D158;
+      --ios-red: #FF453A;
+      --ios-orange: #FF9F0A;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-primary);
+      padding-bottom: 96px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* ================= iOS FROSTED GLASS TOP BAR ================= */
+    .ios-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 0.5px solid var(--border-hairline);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-wrap h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .step-indicator {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* iOS Dark/Light Toggle Switch */
+    .theme-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+    }
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #E5E5EA;
+      transition: 0.3s;
+      border-radius: 34px;
+    }
+    .ios-slider:before {
+      position: absolute;
+      content: "☀️";
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 24px;
+      width: 24px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    input:checked + .ios-slider {
+      background-color: #34C759;
+    }
+    input:checked + .ios-slider:before {
+      content: "🌙";
+      transform: translateX(20px);
+      background-color: #1C1C1E;
+    }
+
+    /* ================= CONTAINER & STEP VIEWS ================= */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    .step-view {
+      display: none;
+      animation: fadeSlide 0.25s ease;
+    }
+    .step-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-secondary);
+      margin: 18px 0 8px 12px;
+    }
+
+    /* iOS Grouped Card */
+    .ios-card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      border: 0.5px solid var(--border-hairline);
+      margin-bottom: 12px;
+    }
+
+    .field-row {
+      margin-bottom: 12px;
+    }
+    .field-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-row label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .ios-input, .ios-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .ios-input:focus, .ios-textarea:focus {
+      border-color: var(--ios-blue);
+    }
+    .ios-textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* Photo Picker Row */
+    .photo-picker-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .photo-thumb {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--bg-input);
+      object-fit: cover;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .btn-photo-upload {
+      background: rgba(0, 122, 255, 0.12);
+      color: var(--ios-blue);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Dynamic Repeater Cards */
+    .sub-card {
+      background: var(--bg-input);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .sub-card .ios-input, .sub-card .ios-textarea {
+      background: var(--bg-card);
+      margin-bottom: 8px;
+    }
+    .btn-del-item {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 59, 48, 0.15);
+      color: var(--ios-red);
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-add-row {
+      width: 100%;
+      background: rgba(0, 122, 255, 0.1);
+      color: var(--ios-blue);
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= STEP 2: STYLE SELECTOR GRID ================= */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .style-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+    .style-card.selected {
+      border-color: var(--ios-blue);
+      background: rgba(0, 122, 255, 0.06);
+      transform: scale(0.99);
+    }
+    .style-icon {
+      width: 48px;
+      height: 62px;
+      margin: 0 auto 10px;
+      border-radius: 6px;
+      border: 1.5px solid var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 5px;
+      opacity: 0.75;
+    }
+    .style-card.selected .style-icon {
+      border-color: var(--ios-blue);
+      opacity: 1;
+    }
+    .style-icon-bar {
+      height: 8px;
+      background: currentColor;
+      border-radius: 2px;
+      width: 70%;
+    }
+    .style-icon-lines {
+      height: 3px;
+      background: currentColor;
+      border-radius: 2px;
+      width: 100%;
+      opacity: 0.5;
+    }
+    .style-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .pill-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+    .pill-ad {
+      background: rgba(255, 149, 0, 0.15);
+      color: var(--ios-orange);
+    }
+    .pill-free {
+      background: rgba(52, 199, 89, 0.15);
+      color: var(--ios-green);
+    }
+    .check-circle {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ios-blue);
+      color: #fff;
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    .style-card.selected .check-circle {
+      display: flex;
+    }
+
+    /* ================= STEP 3: SCALED A4 PREVIEW ================= */
+    .preview-stage {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 12px;
+      border: 0.5px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .scale-container {
+      transform-origin: top center;
+    }
+    #cv-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #FFFFFF;
+      color: #1e293b;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+
+    /* Shared CV Document Internal Styles */
+    .cv-photo { width: 95px; height: 95px; object-fit: cover; border-radius: 50%; border: 3px solid #fff; }
+    .cv-sec-title { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin: 14px 0 6px; padding-bottom: 3px; }
+    .cv-entry { margin-bottom: 10px; }
+    .cv-entry h4 { font-size: 14px; font-weight: 700; }
+    .cv-entry span { font-size: 12px; color: #64748b; }
+    .cv-entry p { font-size: 13px; margin-top: 3px; line-height: 1.4; }
+    .skill-tag { display: inline-block; background: #e2e8f0; color: #1e293b; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin: 2px; }
+
+    /* ================= BOTTOM FIXED iOS ACTION BAR ================= */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 0.5px solid var(--border-hairline);
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .bottom-inner {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      gap: 10px;
+    }
+    .btn-ios-primary {
+      flex: 2;
+      background: var(--ios-blue);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-ios-primary:active {
+      opacity: 0.8;
+    }
+    .btn-ios-download {
+      flex: 2;
+      background: var(--ios-green);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ios-secondary {
+      flex: 1;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: none;
+      padding: 14px 14px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= PRINT / PDF EXPORT ================= */
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .ios-header, .bottom-bar, #step-1, #step-2, .no-print { display: none !important; }
+      .container, .preview-stage { padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; background: none !important; }
+      #step-3 { display: block !important; }
+      .scale-container { transform: none !important; width: 100% !important; height: auto !important; }
+      #cv-sheet { box-shadow: none !important; width: 100% !important; min-height: auto !important; }
+    }
+  </style>
+  <!-- Dynamic CSS injected from Admin Control Panel -->
+  <style id="dynamic-layout-styles"></style>
+</head>
+<body>
+
+  <!-- TOP iOS BAR WITH DARK/LIGHT SWITCH -->
+  <header class="ios-header">
+    <div class="brand-wrap">
+      <h1>CV Maker Lanka</h1>
+      <div class="step-indicator" id="step-subtitle">Step 1 of 3 • Fill Your Details</div>
+    </div>
+    <div class="theme-toggle-wrap">
+      <span class="theme-label" id="theme-text">Light</span>
+      <label class="ios-switch" aria-label="Toggle Dark Mode">
+        <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)" />
+        <span class="ios-slider"></span>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= STEP 1: FILL DETAILS ================= -->
+    <section id="step-1" class="step-view active">
+      <div class="section-header">Profile Photo & Personal Info</div>
+      <div class="ios-card">
+        <div class="field-row photo-picker-box">
+          <div class="photo-thumb" id="photo-preview-box">👤</div>
+          <div>
+            <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhoto(event)" />
+            <button type="button" class="btn-photo-upload" onclick="document.getElementById('photoInput').click()">Choose Photo</button>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Optional • Auto-resized for CV</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label>Full Name</label>
+          <input type="text" class="ios-input" id="fullName" placeholder="e.g. Kasun Perera" oninput="saveDetails()" />
+        </div>
+        <div class="field-row">
+          <label>Job Title / Target Role</label>
+          <input type="text" class="ios-input" id="jobTitle" placeholder="e.g. Accounts Executive" oninput="saveDetails()" />
+        </div>
+        <div class="field-row">
+          <label>Phone Number</label>
+          <input type="tel" class="ios-input" id="phone" placeholder="e.g. 077 123 4567" oninput="saveDetails()" />
+        </div>
+        <div class="field-row">
+          <label>Email Address</label>
+          <input type="email" class="ios-input" id="email" placeholder="e.g. kasun@email.com" oninput="saveDetails()" />
+        </div>
+        <div class="field-row">
+          <label>Address / City</label>
+          <input type="text" class="ios-input" id="address" placeholder="e.g. Kandy, Sri Lanka" oninput="saveDetails()" />
+        </div>
+        <div class="field-row">
+          <label>Career Objective / Summary</label>
+          <textarea class="ios-textarea" id="summary" placeholder="Write a brief summary about yourself..." oninput="saveDetails()"></textarea>
+        </div>
+      </div>
+
+      <div class="section-header">Work Experience</div>
+      <div class="ios-card">
+        <div id="exp-list"></div>
+        <button type="button" class="btn-add-row" onclick="addExperience()">+ Add Experience</button>
+      </div>
+
+      <div class="section-header">Education</div>
+      <div class="ios-card">
+        <div id="edu-list"></div>
+        <button type="button" class="btn-add-row" onclick="addEducation()">+ Add Education</button>
+      </div>
+
+      <div class="section-header">Skills</div>
+      <div class="ios-card">
+        <div class="field-row">
+          <label>Key Skills (Separate with commas)</label>
+          <input type="text" class="ios-input" id="skills" placeholder="e.g. MS Office, Communication, Teamwork" oninput="saveDetails()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 2: SELECT CV STYLE ================= -->
+    <section id="step-2" class="step-view">
+      <div class="section-header">Choose a CV Template Style</div>
+      <div class="style-grid" id="style-grid"></div>
+    </section>
+
+    <!-- ================= STEP 3: PREVIEW & DOWNLOAD ================= -->
+    <section id="step-3" class="step-view">
+      <div class="section-header no-print">Final CV Preview (A4 Format)</div>
+      <div class="preview-stage" id="preview-stage">
+        <div class="scale-container" id="scale-container">
+          <div id="cv-sheet"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= BOTTOM WIZARD NAVIGATION BAR ================= -->
+  <div class="bottom-bar" id="bottom-bar"></div>
+
+  <script>
+    // ================= GITHUB CONTROL PANEL URL =================
+    const REMOTE_LAYOUTS_URL = "https://scottmccall0.github.io/cv/layouts.json";
+
+    // Built-in Offline Layouts
+    const DEFAULT_LAYOUTS = [
+      {
+        id: 'classic',
+        name: 'Classic Clean',
+        locked: true,
+        css: '.classic { padding: 20mm; } .classic .header { text-align: center; border-bottom: 2px solid #1e293b; padding-bottom: 12px; margin-bottom: 12px; } .classic .cv-sec-title { border-bottom: 1px solid #94a3b8; color: #1e293b; }',
+        html: '<div class="header">{{photoHTML}}<h1>{{fullName}}</h1><p style="color:#475569;font-weight:600;">{{jobTitle}}</p><p style="font-size:12px;margin-top:4px;">{{phone}} | {{email}} | {{address}}</p></div><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div>'
+      },
+      {
+        id: 'modern',
+        name: 'Modern Sidebar',
+        locked: true,
+        css: '.modern { display: flex; min-height: 297mm; } .modern .sidebar { width: 34%; background: #1e293b; color: #f8fafc; padding: 16mm 10mm; } .modern .main { width: 66%; padding: 16mm 12mm; } .modern .sidebar .cv-sec-title { color: #38bdf8; border-bottom: 1px solid #334155; } .modern .main .cv-sec-title { color: #1e293b; border-bottom: 2px solid #1e293b; } .modern .skill-tag { background: #334155; color: #fff; }',
+        html: '<div class="sidebar"><div style="text-align:center;margin-bottom:14px;">{{photoHTML}}</div><h2 style="font-size:20px;">{{fullName}}</h2><p style="font-size:13px;color:#94a3b8;margin-bottom:14px;">{{jobTitle}}</p><div class="cv-sec-title">Contact</div><p style="font-size:12px;margin-bottom:4px;">{{phone}}</p><p style="font-size:12px;margin-bottom:4px;">{{email}}</p><p style="font-size:12px;margin-bottom:12px;">{{address}}</p><div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div></div><div class="main"><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}</div>'
+      },
+      {
+        id: 'executive',
+        name: 'Executive Teal',
+        locked: true,
+        css: '.executive .top-banner { background: #0f766e; color: #fff; padding: 16mm 18mm; display: flex; align-items: center; gap: 16px; } .executive .body-content { padding: 14mm 18mm; } .executive .cv-sec-title { color: #0f766e; border-left: 4px solid #0f766e; padding-left: 8px; }',
+        html: '<div class="top-banner">{{photoHTML}}<div><h1>{{fullName}}</h1><p style="opacity:0.9;">{{jobTitle}}</p><p style="font-size:12px;margin-top:6px;">{{phone}} • {{email}} • {{address}}</p></div></div><div class="body-content"><div class="cv-sec-title">Professional Summary</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Work Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Key Skills</div><div>{{skillsHTML}}</div></div>'
+      },
+      {
+        id: 'minimal',
+        name: 'Minimalist Grid',
+        locked: true,
+        css: '.minimal { padding: 20mm; font-family: Georgia, serif; } .minimal .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 14px; } .minimal .cv-sec-title { color: #475569; border-bottom: 1px solid #e2e8f0; }',
+        html: '<div class="header"><div><h1>{{fullName}}</h1><p style="color:#64748b;">{{jobTitle}}</p><p style="font-size:12px;margin-top:4px;">{{phone}} | {{email}} | {{address}}</p></div>{{photoHTML}}</div><div class="cv-sec-title">Summary</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div>'
+      }
+    ];
+
+    let LAYOUTS = JSON.parse(localStorage.getItem('cached_remote_layouts')) || DEFAULT_LAYOUTS;
+    let currentStep = 1;
+    let selectedLayout = localStorage.getItem('selected_layout_v1') || LAYOUTS[0].id;
+
+    let cvData = JSON.parse(localStorage.getItem('cv_data_v1')) || {
+      photo: '',
+      fullName: '',
+      jobTitle: '',
+      phone: '',
+      email: '',
+      address: '',
+      summary: '',
+      experiences: [{ role: '', company: '', year: '', desc: '' }],
+      educations: [{ degree: '', school: '', year: '' }],
+      skills: ''
+    };
+
+    // ================= INITIALIZATION & THEME =================
+    function init() {
+      const savedTheme = localStorage.getItem('cv_app_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.getElementById('themeToggle').checked = (savedTheme === 'dark');
+      document.getElementById('theme-text').innerText = (savedTheme === 'dark') ? 'Dark' : 'Light';
+
+      document.getElementById('fullName').value = cvData.fullName;
+      document.getElementById('jobTitle').value = cvData.jobTitle;
+      document.getElementById('phone').value = cvData.phone;
+      document.getElementById('email').value = cvData.email;
+      document.getElementById('address').value = cvData.address;
+      document.getElementById('summary').value = cvData.summary;
+      document.getElementById('skills').value = cvData.skills;
+      updatePhotoThumb();
+
+      applyDynamicStyles();
+      renderFormLists();
+      renderStyleGrid();
+      goToStep(1);
+      syncRemoteLayouts();
+    }
+
+    function toggleTheme(isDark) {
+      const theme = isDark ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('theme-text').innerText = isDark ? 'Dark' : 'Light';
+      localStorage.setItem('cv_app_theme', theme);
+    }
+
+    function applyDynamicStyles() {
+      document.getElementById('dynamic-layout-styles').innerHTML = LAYOUTS.map(l => l.css || '').join('\n');
+    }
+
+    async function syncRemoteLayouts() {
+      try {
+        const res = await fetch(REMOTE_LAYOUTS_URL + '?t=' + Date.now());
+        if (res.ok) {
+          const remoteData = await res.json();
+          if (Array.isArray(remoteData) && remoteData.length > 0) {
+            LAYOUTS = remoteData;
+            localStorage.setItem('cached_remote_layouts', JSON.stringify(LAYOUTS));
+            applyDynamicStyles();
+            renderStyleGrid();
+            if (currentStep === 3) renderCV();
+          }
+        }
+      } catch (e) {}
+    }
+
+    // ================= 3-STEP WIZARD NAVIGATION =================
+    function goToStep(step) {
+      currentStep = step;
+      document.querySelectorAll('.step-view').forEach(el => el.classList.remove('active'));
+      document.getElementById('step-' + step).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const sub = document.getElementById('step-subtitle');
+      const bar = document.getElementById('bottom-bar');
+
+      if (step === 1) {
+        sub.innerText = "Step 1 of 3 • Fill Your Details";
+        bar.innerHTML = `
+          <div class="bottom-inner">
+            <button type="button" class="btn-ios-primary" onclick="goToStep(2)">Next: Select CV Style →</button>
+          </div>
+        `;
+      } else if (step === 2) {
+        sub.innerText = "Step 2 of 3 • Choose CV Style";
+        renderStyleGrid();
+        bar.innerHTML = `
+          <div class="bottom-inner">
+            <button type="button" class="btn-ios-secondary" onclick="goToStep(1)">← Back</button>
+            <button type="button" class="btn-ios-primary" onclick="goToStep(3)">Next: Preview & Download →</button>
+          </div>
+        `;
+      } else if (step === 3) {
+        sub.innerText = "Step 3 of 3 • Preview & Download";
+        renderCV();
+        scalePreviewToFit();
+        const layoutObj = LAYOUTS.find(l => l.id === selectedLayout) || LAYOUTS[0];
+        const needsAd = !(layoutObj && layoutObj.locked === false);
+        bar.innerHTML = `
+          <div class="bottom-inner">
+            <button type="button" class="btn-ios-secondary" onclick="goToStep(2)">← Change Style</button>
+            <button type="button" class="btn-ios-download" onclick="handleDownloadClick()">
+              ${needsAd ? 'Watch Ad & Download PDF' : 'Download PDF'}
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // ================= PHOTO AUTO-COMPRESSOR =================
+    function handlePhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxSize = 320;
+          let w = img.width, h = img.height;
+          if (w > h) { if (w > maxSize) { h *= maxSize / w; w = maxSize; } }
+          else { if (h > maxSize) { w *= maxSize / h; h = maxSize; } }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          cvData.photo = canvas.toDataURL('image/jpeg', 0.85);
+          updatePhotoThumb();
+          saveDetails();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updatePhotoThumb() {
+      const box = document.getElementById('photo-preview-box');
+      box.innerHTML = cvData.photo ? `<img src="${cvData.photo}" alt="Profile" />` : '👤';
+    }
+
+    // ================= FORM LISTS & SAVING =================
+    function renderFormLists() {
+      document.getElementById('exp-list').innerHTML = cvData.experiences.map((item, i) => `
+        <div class="sub-card">
+          ${cvData.experiences.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeExp(${i})">✕</button>` : ''}
+          <input type="text" class="ios-input" placeholder="Job Title (e.g. Sales Executive)" value="${item.role}" oninput="updateExp(${i}, 'role', this.value)" />
+          <input type="text" class="ios-input" placeholder="Company Name" value="${item.company}" oninput="updateExp(${i}, 'company', this.value)" />
+          <input type="text" class="ios-input" placeholder="Duration (e.g. 2022 - Present)" value="${item.year}" oninput="updateExp(${i}, 'year', this.value)" />
+          <textarea class="ios-textarea" placeholder="Key responsibilities..." oninput="updateExp(${i}, 'desc', this.value)">${item.desc}</textarea>
+        </div>
+      `).join('');
+
+      document.getElementById('edu-list').innerHTML = cvData.educations.map((item, i) => `
+        <div class="sub-card">
+          ${cvData.educations.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeEdu(${i})">✕</button>` : ''}
+          <input type="text" class="ios-input" placeholder="Qualification (e.g. G.C.E. A/L or Diploma)" value="${item.degree}" oninput="updateEdu(${i}, 'degree', this.value)" />
+          <input type="text" class="ios-input" placeholder="School / Institute" value="${item.school}" oninput="updateEdu(${i}, 'school', this.value)" />
+          <input type="text" class="ios-input" placeholder="Year (e.g. 2021)" value="${item.year}" oninput="updateEdu(${i}, 'year', this.value)" />
+        </div>
+      `).join('');
+    }
+
+    function addExperience() { cvData.experiences.push({ role: '', company: '', year: '', desc: '' }); renderFormLists(); saveDetails(); }
+    function removeExp(i) { cvData.experiences.splice(i, 1); renderFormLists(); saveDetails(); }
+    function updateExp(i, k, v) { cvData.experiences[i][k] = v; saveDetails(); }
+
+    function addEducation() { cvData.educations.push({ degree: '', school: '', year: '' }); renderFormLists(); saveDetails(); }
+    function removeEdu(i) { cvData.educations.splice(i, 1); renderFormLists(); saveDetails(); }
+    function updateEdu(i, k, v) { cvData.educations[i][k] = v; saveDetails(); }
+
+    function saveDetails() {
+      cvData.fullName = document.getElementById('fullName').value;
+      cvData.jobTitle = document.getElementById('jobTitle').value;
+      cvData.phone = document.getElementById('phone').value;
+      cvData.email = document.getElementById('email').value;
+      cvData.address = document.getElementById('address').value;
+      cvData.summary = document.getElementById('summary').value;
+      cvData.skills = document.getElementById('skills').value;
+      localStorage.setItem('cv_data_v1', JSON.stringify(cvData));
+    }
+
+    // ================= STEP 2: STYLE SELECTION =================
+    function renderStyleGrid() {
+      const grid = document.getElementById('style-grid');
+      if (!LAYOUTS.some(l => l.id === selectedLayout)) {
+        selectedLayout = LAYOUTS[0].id;
+      }
+      grid.innerHTML = LAYOUTS.map(l => {
+        const isSelected = l.id === selectedLayout;
+        const isFree = l.locked === false;
+        return `
+          <div class="style-card ${isSelected ? 'selected' : ''}" onclick="chooseStyle('${l.id}')">
+            <div class="check-circle">✓</div>
+            <div class="style-icon">
+              <div class="style-icon-bar"></div>
+              <div class="style-icon-lines"></div>
+              <div class="style-icon-lines"></div>
+              <div class="style-icon-lines"></div>
+            </div>
+            <h3>${l.name}</h3>
+            ${isFree
+              ? '<span class="pill-badge pill-free">Free Download</span>'
+              : '<span class="pill-badge pill-ad">Ad Supported</span>'}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function chooseStyle(id) {
+      selectedLayout = id;
+      localStorage.setItem('selected_layout_v1', id);
+      renderStyleGrid();
+    }
+
+    // ================= STEP 3: PREVIEW SCALING & ADMOB DOWNLOAD =================
+    function scalePreviewToFit() {
+      const stage = document.getElementById('preview-stage');
+      const container = document.getElementById('scale-container');
+      const sheet = document.getElementById('cv-sheet');
+      if (!stage || !sheet) return;
+
+      const availableWidth = stage.clientWidth - 24;
+      const sheetWidthPx = sheet.offsetWidth || 794; // 210mm in px
+      const scale = Math.min(1, availableWidth / sheetWidthPx);
+
+      container.style.transform = `scale(${scale})`;
+      container.style.width = `${sheetWidthPx}px`;
+      stage.style.height = `${(sheet.offsetHeight * scale) + 24}px`;
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentStep === 3) scalePreviewToFit();
+    });
+
+    function handleDownloadClick() {
+      const layoutObj = LAYOUTS.find(l => l.id === selectedLayout) || LAYOUTS[0];
+      const isFree = layoutObj && layoutObj.locked === false;
+
+      if (isFree) {
+        triggerActualDownload();
+        return;
+      }
+
+      // Play AdMob Rewarded Ad before downloading PDF
+      if (window.AndroidAdMob && typeof window.AndroidAdMob.showRewardedAd === 'function') {
+        window.AndroidAdMob.showRewardedAd(selectedLayout);
+      } else {
+        const ok = confirm("AdMob Test Mode: Watch Rewarded Ad to download your CV PDF?");
+        if (ok) {
+          window.onAdRewardEarned(selectedLayout);
+        }
+      }
+    }
+
+    // Native Android calls this immediately after user finishes the Rewarded Ad
+    window.onAdRewardEarned = function(layoutId) {
+      triggerActualDownload();
+    };
+
+    function triggerActualDownload() {
+      if (window.AndroidPrint && typeof window.AndroidPrint.printPage === 'function') {
+        window.AndroidPrint.printPage();
+      } else {
+        window.print();
+      }
+    }
+
+    // ================= RENDER CV DOCUMENT =================
+    function renderCV() {
+      const sheet = document.getElementById('cv-sheet');
+      const layoutObj = LAYOUTS.find(l => l.id === selectedLayout) || LAYOUTS[0];
+      if (!layoutObj) return;
+
+      const name = cvData.fullName.trim() || 'Your Full Name';
+      const title = cvData.jobTitle.trim() || 'Professional Title';
+      const phone = cvData.phone.trim() || '+94 77 000 0000';
+      const email = cvData.email.trim() || 'email@example.com';
+      const address = cvData.address.trim() || 'Sri Lanka';
+      const summary = cvData.summary.trim() || 'Motivated and dedicated professional seeking new opportunities.';
+
+      const photoHTML = cvData.photo ? `<img src="${cvData.photo}" class="cv-photo" />` : '';
+      const skillsHTML = cvData.skills.split(',').filter(s => s.trim()).map(s => `<span class="skill-tag">${s.trim()}</span>`).join('');
+      const expHTML = cvData.experiences.filter(e => e.role || e.company).map(e => `
+        <div class="cv-entry">
+          <h4>${e.role} ${e.company ? '- ' + e.company : ''}</h4>
+          <span>${e.year}</span>
+          <p>${e.desc}</p>
+        </div>
+      `).join('');
+      const eduHTML = cvData.educations.filter(e => e.degree || e.school).map(e => `
+        <div class="cv-entry">
+          <h4>${e.degree}</h4>
+          <span>${e.school} ${e.year ? '(' + e.year + ')' : ''}</span>
+        </div>
+      `).join('');
+
+      sheet.className = layoutObj.id;
+      sheet.innerHTML = layoutObj.html
+        .replace(/{{fullName}}/g, name)
+        .replace(/{{jobTitle}}/g, title)
+        .replace(/{{phone}}/g, phone)
+        .replace(/{{email}}/g, email)
+        .replace(/{{address}}/g, address)
+        .replace(/{{summary}}/g, summary)
+        .replace(/{{photoHTML}}/g, photoHTML)
+        .replace(/{{expHTML}}/g, expHTML)
+        .replace(/{{eduHTML}}/g, eduHTML)
+        .replace(/{{skillsHTML}}/g, skillsHTML);
+    }
+
+    init();
+  </script>
+</body>
+</html>
