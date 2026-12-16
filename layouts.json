@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "tpl-1797432355272",
+    "name": "New",
+    "locked": true,
+    "css": ".tpl-1797432355272 .top-bar { background: #1e40af; color: #fff; padding: 16mm 18mm; display: flex; align-items: center; gap: 16px; } .tpl-1797432355272 .body { padding: 14mm 18mm; } .tpl-1797432355272 .cv-sec-title { color: #1e40af; border-left: 4px solid #1e40af; padding-left: 8px; }",
+    "html": "<div class=\"top-bar\">{{photoHTML}}<div><h1>{{fullName}}</h1><p>{{jobTitle}}</p><p style=\"font-size:12px;margin-top:5px;\">{{phone}} | {{email}} | {{address}}</p></div></div><div class=\"body\"><div class=\"cv-sec-title\">Profile</div><p style=\"font-size:13px;\">{{summary}}</p><div class=\"cv-sec-title\">Experience</div>{{expHTML}}<div class=\"cv-sec-title\">Education</div>{{eduHTML}}<div class=\"cv-sec-title\">Skills</div><div>{{skillsHTML}}</div></div>"
+  }
+]
