@@ -18,6 +18,7 @@
       --ios-green: #34C759;
       --ios-red: #FF3B30;
       --ios-orange: #FF9500;
+      --slider-track: #D1D1D6;
       --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
@@ -33,6 +34,7 @@
       --ios-green: #30D158;
       --ios-red: #FF453A;
       --ios-orange: #FF9F0A;
+      --slider-track: #3A3A3C;
       --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
 
@@ -406,6 +408,85 @@
       cursor: pointer;
     }
 
+    /* ================= iOS DRAGGABLE RANGE SLIDER FOR SKILLS & LANGUAGES ================= */
+    .slider-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .slider-card-header .ios-input {
+      margin-bottom: 0;
+      flex: 1;
+    }
+    .btn-del-inline {
+      background: rgba(255, 59, 48, 0.18);
+      color: var(--ios-red);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .range-control-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+    .range-dots-hint {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .ios-range {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      outline: none;
+      cursor: pointer;
+    }
+    .ios-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ios-blue);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    .ios-range::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ios-blue);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    .range-pct-badge {
+      min-width: 48px;
+      text-align: center;
+      background: rgba(0, 122, 255, 0.14);
+      color: var(--ios-blue);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
     /* ================= STEP 3: STYLE SELECTOR & SYNC BAR ================= */
     .sync-bar {
       display: flex;
@@ -543,6 +624,8 @@
       color: #1e293b;
       box-shadow: 0 6px 24px rgba(0,0,0,0.12);
       overflow: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     /* Shared CV Document Internal Styles */
@@ -556,6 +639,67 @@
     .cv-bio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 14px; font-size: 12.5px; margin-top: 4px; }
     .cv-ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 6px; }
     .cv-ref-item { font-size: 12.5px; line-height: 1.4; }
+
+    /* CV Visual Percentage Progress Bars (Adapts to Light & Dark Sidebars) */
+    .cv-bars-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 18px;
+      margin-top: 4px;
+    }
+    .sidebar .cv-bars-wrap,
+    .mtc-sidebar .cv-bars-wrap {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .cv-skill-item {
+      width: 100%;
+    }
+    .cv-skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #1e293b;
+    }
+    .cv-skill-pct {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0284c7;
+    }
+    .cv-skill-track {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cv-skill-fill {
+      height: 100%;
+      background: #0284c7;
+      border-radius: 999px;
+    }
+
+    /* Dark Sidebar Overrides for Skill & Language Bars */
+    .sidebar .cv-skill-top,
+    .mtc-sidebar .cv-skill-top {
+      color: #f8fafc;
+      font-size: 12px;
+    }
+    .sidebar .cv-skill-pct,
+    .mtc-sidebar .cv-skill-pct {
+      color: #38bdf8;
+    }
+    .sidebar .cv-skill-track,
+    .mtc-sidebar .cv-skill-track {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .sidebar .cv-skill-fill,
+    .mtc-sidebar .cv-skill-fill {
+      background: #38bdf8;
+    }
 
     /* ================= BOTTOM FIXED iOS ACTION BAR ================= */
     .bottom-bar {
@@ -768,16 +912,18 @@
         </div>
       </div>
 
-      <div class="section-header">Skills & Languages</div>
+      <!-- Skills with Draggable Percentage Sliders -->
+      <div class="section-header">Key Skills (Drag Bar to Set Level %)</div>
       <div class="ios-card">
-        <div class="field-row">
-          <label>Key Skills (Separate with commas)</label>
-          <input type="text" class="ios-input" id="skills" placeholder="e.g. MS Office, Communication, Accounting" oninput="saveDetails()" />
-        </div>
-        <div class="field-row">
-          <label>Languages Known</label>
-          <input type="text" class="ios-input" id="languages" placeholder="e.g. Sinhala (Native), English (Fluent)" oninput="saveDetails()" />
-        </div>
+        <div id="skill-list"></div>
+        <button type="button" class="btn-add-row" onclick="addSkill()">+ Add Skill</button>
+      </div>
+
+      <!-- Languages with Draggable Percentage Sliders -->
+      <div class="section-header">Languages Known (Drag Bar to Set Level %)</div>
+      <div class="ios-card">
+        <div id="lang-list"></div>
+        <button type="button" class="btn-add-row" onclick="addLanguage()">+ Add Language</button>
       </div>
 
       <!-- Referees Section (Hidden for Western) -->
@@ -833,7 +979,7 @@
         id: 'modern',
         name: 'Modern Sidebar',
         locked: true,
-        css: '.modern { display: flex; min-height: 297mm; } .modern .sidebar { width: 34%; background: #1e293b; color: #f8fafc; padding: 16mm 10mm; } .modern .main { width: 66%; padding: 16mm 12mm; } .modern .sidebar .cv-sec-title { color: #38bdf8; border-bottom: 1px solid #334155; } .modern .main .cv-sec-title { color: #1e293b; border-bottom: 2px solid #1e293b; } .modern .skill-tag { background: #334155; color: #fff; }',
+        css: '.modern { display: flex; min-height: 297mm; } .modern .sidebar { width: 34%; background: #1e293b; color: #f8fafc; padding: 16mm 10mm; } .modern .main { width: 66%; padding: 16mm 12mm; } .modern .sidebar .cv-sec-title { color: #38bdf8; border-bottom: 1px solid #334155; } .modern .main .cv-sec-title { color: #1e293b; border-bottom: 2px solid #1e293b; }',
         html: '<div class="sidebar"><div style="text-align:center;margin-bottom:14px;">{{photoHTML}}</div><h2 style="font-size:20px;">{{fullName}}</h2><p style="font-size:13px;color:#94a3b8;margin-bottom:14px;">{{jobTitle}}</p><div class="cv-sec-title">Contact</div><p style="font-size:12px;margin-bottom:4px;">{{phone}}</p><p style="font-size:12px;margin-bottom:4px;">{{email}}</p><p style="font-size:12px;margin-bottom:12px;">{{address}}</p><div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div></div><div class="main"><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div><div>{{expHTML}}</div><div class="cv-sec-title">Education</div><div>{{eduHTML}}</div></div>'
       }
     ];
@@ -853,31 +999,57 @@
     let currentStep = 1;
     let selectedLayoutUid = localStorage.getItem('selected_layout_uid') || LAYOUTS[0]._uid;
 
-    let cvData = JSON.parse(localStorage.getItem('cv_data_v2')) || {
-      region: 'srilanka',
-      photo: '',
-      fullName: '',
-      jobTitle: '',
-      phone: '',
-      email: '',
-      address: '',
-      linkedin: '',
-      summary: '',
-      dob: '',
-      nic: '',
-      gender: '',
-      civilStatus: '',
-      nationality: '',
-      passport: '',
-      visaStatus: '',
-      drivingLicense: '',
-      experiences: [{ role: '', company: '', year: '', desc: '' }],
-      educations: [{ degree: '', school: '', year: '' }],
-      exams: [{ level: '', school: '', year: '', results: '' }],
-      skills: '',
-      languages: '',
-      referees: [{ name: '', role: '', org: '', phone: '' }]
-    };
+    // Load and migrate saved CV data smoothly
+    function loadInitialCvData() {
+      const saved = JSON.parse(localStorage.getItem('cv_data_v2')) || {};
+      let skillsList = saved.skillsList;
+      if (!Array.isArray(skillsList)) {
+        if (typeof saved.skills === 'string' && saved.skills.trim()) {
+          skillsList = saved.skills.split(',').map(s => ({ name: s.trim(), level: 80 })).filter(s => s.name);
+        } else {
+          skillsList = [{ name: '', level: 80 }];
+        }
+      }
+      if (skillsList.length === 0) skillsList = [{ name: '', level: 80 }];
+
+      let languagesList = saved.languagesList;
+      if (!Array.isArray(languagesList)) {
+        if (typeof saved.languages === 'string' && saved.languages.trim()) {
+          languagesList = saved.languages.split(',').map(l => ({ name: l.trim(), level: 80 })).filter(l => l.name);
+        } else {
+          languagesList = [{ name: '', level: 80 }];
+        }
+      }
+      if (languagesList.length === 0) languagesList = [{ name: '', level: 80 }];
+
+      return {
+        region: saved.region || 'srilanka',
+        photo: saved.photo || '',
+        fullName: saved.fullName || '',
+        jobTitle: saved.jobTitle || '',
+        phone: saved.phone || '',
+        email: saved.email || '',
+        address: saved.address || '',
+        linkedin: saved.linkedin || '',
+        summary: saved.summary || '',
+        dob: saved.dob || '',
+        nic: saved.nic || '',
+        gender: saved.gender || '',
+        civilStatus: saved.civilStatus || '',
+        nationality: saved.nationality || '',
+        passport: saved.passport || '',
+        visaStatus: saved.visaStatus || '',
+        drivingLicense: saved.drivingLicense || '',
+        experiences: Array.isArray(saved.experiences) && saved.experiences.length ? saved.experiences : [{ role: '', company: '', year: '', desc: '' }],
+        educations: Array.isArray(saved.educations) && saved.educations.length ? saved.educations : [{ degree: '', school: '', year: '' }],
+        exams: Array.isArray(saved.exams) && saved.exams.length ? saved.exams : [{ level: '', school: '', year: '', results: '' }],
+        skillsList: skillsList,
+        languagesList: languagesList,
+        referees: Array.isArray(saved.referees) && saved.referees.length ? saved.referees : [{ name: '', role: '', org: '', phone: '' }]
+      };
+    }
+
+    let cvData = loadInitialCvData();
 
     // ================= INITIALIZATION & THEME =================
     function init() {
@@ -890,18 +1062,16 @@
         window.AndroidTheme.setDarkMode(isDark);
       }
 
-      document.getElementById('fullName').value = cvData.fullName || '';
-      document.getElementById('jobTitle').value = cvData.jobTitle || '';
-      document.getElementById('phone').value = cvData.phone || '';
-      document.getElementById('email').value = cvData.email || '';
-      document.getElementById('address').value = cvData.address || '';
-      document.getElementById('linkedin').value = cvData.linkedin || '';
-      document.getElementById('summary').value = cvData.summary || '';
-      document.getElementById('skills').value = cvData.skills || '';
-      document.getElementById('languages').value = cvData.languages || '';
+      document.getElementById('fullName').value = cvData.fullName;
+      document.getElementById('jobTitle').value = cvData.jobTitle;
+      document.getElementById('phone').value = cvData.phone;
+      document.getElementById('email').value = cvData.email;
+      document.getElementById('address').value = cvData.address;
+      document.getElementById('linkedin').value = cvData.linkedin;
+      document.getElementById('summary').value = cvData.summary;
       updatePhotoThumb();
 
-      selectRegion(cvData.region || 'srilanka', false);
+      selectRegion(cvData.region, false);
       applyDynamicStyles();
       renderFormLists();
       renderStyleGrid();
@@ -1056,7 +1226,6 @@
           </div>
         `;
       } else {
-        // international
         photoWrap.style.display = 'block';
         bioWrap.style.display = 'block';
         examsWrap.style.display = 'none';
@@ -1174,7 +1343,12 @@
       }
     }
 
-    // ================= FORM LISTS & SAVING =================
+    // ================= FORM LISTS & DRAGGABLE SLIDERS =================
+    function getSliderBg(val) {
+      const pct = Math.min(100, Math.max(5, Number(val) || 80));
+      return `linear-gradient(to right, var(--ios-blue) 0%, var(--ios-blue) ${pct}%, var(--slider-track) ${pct}%, var(--slider-track) 100%)`;
+    }
+
     function renderFormLists() {
       document.getElementById('exp-list').innerHTML = cvData.experiences.map((item, i) => `
         <div class="sub-card">
@@ -1205,6 +1379,40 @@
         </div>
       `).join('');
 
+      document.getElementById('skill-list').innerHTML = cvData.skillsList.map((item, i) => {
+        const lvl = Math.min(100, Math.max(5, Number(item.level) || 80));
+        return `
+          <div class="sub-card">
+            <div class="slider-card-header">
+              <input type="text" class="ios-input" placeholder="Skill (e.g. MS Office, Accounting)" value="${item.name || ''}" oninput="updateSkillName(${i}, this.value)" />
+              ${cvData.skillsList.length > 1 ? `<button type="button" class="btn-del-inline" onclick="removeSkill(${i})">✕</button>` : ''}
+            </div>
+            <div class="range-control-row">
+              <span class="range-dots-hint">•••••</span>
+              <input type="range" class="ios-range" min="5" max="100" step="5" value="${lvl}" style="background:${getSliderBg(lvl)};" oninput="updateSkillLevel(${i}, this.value, this)" />
+              <span class="range-pct-badge" id="skill-pct-${i}">${lvl}%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('lang-list').innerHTML = cvData.languagesList.map((item, i) => {
+        const lvl = Math.min(100, Math.max(5, Number(item.level) || 80));
+        return `
+          <div class="sub-card">
+            <div class="slider-card-header">
+              <input type="text" class="ios-input" placeholder="Language (e.g. Sinhala, English, Tamil)" value="${item.name || ''}" oninput="updateLangName(${i}, this.value)" />
+              ${cvData.languagesList.length > 1 ? `<button type="button" class="btn-del-inline" onclick="removeLanguage(${i})">✕</button>` : ''}
+            </div>
+            <div class="range-control-row">
+              <span class="range-dots-hint">•••••</span>
+              <input type="range" class="ios-range" min="5" max="100" step="5" value="${lvl}" style="background:${getSliderBg(lvl)};" oninput="updateLangLevel(${i}, this.value, this)" />
+              <span class="range-pct-badge" id="lang-pct-${i}">${lvl}%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
       document.getElementById('ref-list').innerHTML = cvData.referees.map((item, i) => `
         <div class="sub-card">
           ${cvData.referees.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeRef(${i})">✕</button>` : ''}
@@ -1228,6 +1436,30 @@
     function removeExam(i) { cvData.exams.splice(i, 1); renderFormLists(); saveDetails(); }
     function updateExam(i, k, v) { cvData.exams[i][k] = v; saveDetails(); }
 
+    function addSkill() { cvData.skillsList.push({ name: '', level: 75 }); renderFormLists(); saveDetails(); }
+    function removeSkill(i) { cvData.skillsList.splice(i, 1); renderFormLists(); saveDetails(); }
+    function updateSkillName(i, v) { cvData.skillsList[i].name = v; saveDetails(); }
+    function updateSkillLevel(i, val, el) {
+      const num = Number(val);
+      cvData.skillsList[i].level = num;
+      el.style.background = getSliderBg(num);
+      const badge = document.getElementById('skill-pct-' + i);
+      if (badge) badge.innerText = num + '%';
+      saveDetails();
+    }
+
+    function addLanguage() { cvData.languagesList.push({ name: '', level: 80 }); renderFormLists(); saveDetails(); }
+    function removeLanguage(i) { cvData.languagesList.splice(i, 1); renderFormLists(); saveDetails(); }
+    function updateLangName(i, v) { cvData.languagesList[i].name = v; saveDetails(); }
+    function updateLangLevel(i, val, el) {
+      const num = Number(val);
+      cvData.languagesList[i].level = num;
+      el.style.background = getSliderBg(num);
+      const badge = document.getElementById('lang-pct-' + i);
+      if (badge) badge.innerText = num + '%';
+      saveDetails();
+    }
+
     function addReferee() { cvData.referees.push({ name: '', role: '', org: '', phone: '' }); renderFormLists(); saveDetails(); }
     function removeRef(i) { cvData.referees.splice(i, 1); renderFormLists(); saveDetails(); }
     function updateRef(i, k, v) { cvData.referees[i][k] = v; saveDetails(); }
@@ -1240,8 +1472,6 @@
       cvData.address = document.getElementById('address').value;
       cvData.linkedin = document.getElementById('linkedin').value;
       cvData.summary = document.getElementById('summary').value;
-      cvData.skills = document.getElementById('skills').value;
-      cvData.languages = document.getElementById('languages').value;
 
       const optIds = ['dob', 'nic', 'gender', 'civilStatus', 'nationality', 'passport', 'visaStatus', 'drivingLicense'];
       optIds.forEach(id => {
@@ -1341,6 +1571,25 @@
       return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    function buildPercentageBarsHTML(items) {
+      const valid = (items || []).filter(item => item.name && item.name.trim());
+      if (valid.length === 0) return '';
+      return `<div class="cv-bars-wrap">` + valid.map(item => {
+        const pct = Math.min(100, Math.max(5, Number(item.level) || 80));
+        return `
+          <div class="cv-skill-item">
+            <div class="cv-skill-top">
+              <span>${esc(item.name.trim())}</span>
+              <span class="cv-skill-pct">${pct}%</span>
+            </div>
+            <div class="cv-skill-track">
+              <div class="cv-skill-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
     function renderCV() {
       const sheet = document.getElementById('cv-sheet');
       const layoutObj = LAYOUTS.find(l => l._uid === selectedLayoutUid) || LAYOUTS[0];
@@ -1362,8 +1611,9 @@
 
       const photoHTML = (!isWestern && cvData.photo) ? `<img src="${cvData.photo}" class="cv-photo" />` : '';
 
-      const skillsList = (cvData.skills || '').split(',').map(s => s.trim()).filter(Boolean);
-      const skillsHTML = skillsList.map(s => `<span class="skill-tag">${esc(s)}</span>`).join('');
+      // Skills & Languages rendered with visual percentage bars
+      const skillsHTML = buildPercentageBarsHTML(cvData.skillsList);
+      const langHTML = buildPercentageBarsHTML(cvData.languagesList);
 
       const validExps = (cvData.experiences || []).filter(e =>
         (e.role && e.role.trim()) || (e.company && e.company.trim()) || (e.year && e.year.trim()) || (e.desc && e.desc.trim())
@@ -1432,11 +1682,6 @@
           `;
         }).join('');
       }
-
-      // Languages
-      const langHTML = (cvData.languages && cvData.languages.trim())
-        ? `<p style="font-size:13px;line-height:1.45;">${esc(cvData.languages.trim())}</p>`
-        : '';
 
       // Referees
       let refHTML = '';
@@ -1522,7 +1767,7 @@
         }
       });
 
-      // Remove empty leaf paragraphs/headings (h1, h2, p) that have no images and no text
+      // Remove empty leaf paragraphs/headings that have no images and no text
       root.querySelectorAll('h1, h2, p, .ng-role, .mtc-job-badge, .ng-contact, .mtc-contact-item').forEach(el => {
         if (!el.querySelector('img') && el.textContent.replace(/[📞✉️📍]/g, '').trim() === '') {
           el.remove();
