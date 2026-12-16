@@ -54,7 +54,7 @@
     }
 
     body {
-      padding-bottom: 84px;
+      padding-bottom: 86px;
     }
 
     /* ================= iOS TOP BAR ================= */
@@ -154,7 +154,7 @@
       width: 100%;
       max-width: 600px;
       margin: 0 auto;
-      padding: 6px 12px 24px;
+      padding: 8px 12px 24px;
     }
 
     .step-view {
@@ -180,7 +180,98 @@
       margin: 14px 0 6px 4px;
     }
 
-    /* iOS Grouped Card */
+    /* ================= STEP 1: REGION SELECTOR CARDS ================= */
+    .region-hero {
+      padding: 8px 4px 12px;
+    }
+    .region-hero h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+    .region-hero p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .region-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .region-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: all 0.2s ease;
+    }
+    .region-card.selected {
+      border-color: var(--ios-blue);
+      background: rgba(0, 122, 255, 0.08);
+    }
+    .region-flag {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .region-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .region-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .region-info p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+    .region-radio {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .region-card.selected .region-radio {
+      background: var(--ios-blue);
+      border-color: var(--ios-blue);
+    }
+
+    /* ================= STEP 2: iOS GROUPED FORM CARDS ================= */
+    .ats-notice {
+      background: rgba(0, 122, 255, 0.1);
+      color: var(--ios-blue);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.4;
+      margin: 6px 0 10px;
+      font-weight: 500;
+    }
+
     .ios-card {
       width: 100%;
       background: var(--bg-card);
@@ -206,7 +297,7 @@
       margin-bottom: 4px;
     }
 
-    .ios-input, .ios-textarea {
+    .ios-input, .ios-textarea, .ios-select {
       width: 100%;
       background: var(--bg-input);
       color: var(--text-primary);
@@ -217,7 +308,7 @@
       outline: none;
       transition: border-color 0.2s;
     }
-    .ios-input:focus, .ios-textarea:focus {
+    .ios-input:focus, .ios-textarea:focus, .ios-select:focus {
       border-color: var(--ios-blue);
     }
     .ios-textarea {
@@ -255,11 +346,22 @@
       background: rgba(0, 122, 255, 0.14);
       color: var(--ios-blue);
       border: none;
-      padding: 10px 14px;
+      padding: 9px 13px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+    }
+    .btn-photo-clear {
+      background: rgba(255, 59, 48, 0.14);
+      color: var(--ios-red);
+      border: none;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 6px;
     }
 
     /* Dynamic Repeater Cards */
@@ -304,7 +406,30 @@
       cursor: pointer;
     }
 
-    /* ================= STEP 2: STYLE SELECTOR GRID ================= */
+    /* ================= STEP 3: STYLE SELECTOR & SYNC BAR ================= */
+    .sync-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      border: 0.5px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin: 6px 0 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .btn-sync-refresh {
+      background: rgba(0, 122, 255, 0.14);
+      color: var(--ios-blue);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .style-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -394,7 +519,7 @@
       display: flex;
     }
 
-    /* ================= STEP 3: SCALED A4 PREVIEW ================= */
+    /* ================= STEP 4: SCALED A4 PREVIEW ================= */
     .preview-stage {
       width: 100%;
       background: var(--bg-card);
@@ -428,6 +553,9 @@
     .cv-entry span { font-size: 12px; color: #64748b; }
     .cv-entry p { font-size: 13px; margin-top: 3px; line-height: 1.4; }
     .skill-tag { display: inline-block; background: #e2e8f0; color: #1e293b; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin: 2px; }
+    .cv-bio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 14px; font-size: 12.5px; margin-top: 4px; }
+    .cv-ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 6px; }
+    .cv-ref-item { font-size: 12.5px; line-height: 1.4; }
 
     /* ================= BOTTOM FIXED iOS ACTION BAR ================= */
     .bottom-bar {
@@ -486,9 +614,9 @@
     /* ================= PRINT / PDF EXPORT ================= */
     @media print {
       body { background: #fff !important; padding: 0 !important; }
-      .ios-header, .bottom-bar, #step-1, #step-2, .no-print { display: none !important; }
+      .ios-header, .bottom-bar, #step-1, #step-2, #step-3, .no-print { display: none !important; }
       .container, .preview-stage { padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; background: none !important; }
-      #step-3 { display: block !important; }
+      #step-4 { display: block !important; }
       .scale-container { transform: none !important; width: 100% !important; height: auto !important; }
       #cv-sheet { box-shadow: none !important; width: 100% !important; min-height: auto !important; }
     }
@@ -502,7 +630,7 @@
   <header class="ios-header">
     <div class="brand-wrap">
       <h1>CV Maker Lanka</h1>
-      <div class="step-indicator" id="step-subtitle">Step 1 of 3 • Fill Your Details</div>
+      <div class="step-indicator" id="step-subtitle">Step 1 of 4 • Select Target Region</div>
     </div>
     <div class="theme-toggle-wrap">
       <span class="theme-label" id="theme-text">Light</span>
@@ -515,19 +643,74 @@
 
   <main class="container">
 
-    <!-- ================= STEP 1: FILL DETAILS ================= -->
+    <!-- ================= STEP 1: CHOOSE TARGET REGION ================= -->
     <section id="step-1" class="step-view active">
-      <div class="section-header">Profile Photo & Personal Info</div>
-      <div class="ios-card">
-        <div class="field-row photo-picker-box">
-          <div class="photo-thumb" id="photo-preview-box">👤</div>
-          <div>
-            <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhoto(event)" />
-            <button type="button" class="btn-photo-upload" onclick="document.getElementById('photoInput').click()">Choose Photo</button>
-            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Optional • Auto-resized for CV</div>
+      <div class="region-hero">
+        <h2>Where will you use this CV?</h2>
+        <p>Select your target job market. Only the fields required for that region will appear, and any field you leave empty will stay hidden on your CV.</p>
+      </div>
+
+      <div class="region-list" id="region-list">
+        <div class="region-card" data-region="srilanka" onclick="selectRegion('srilanka')">
+          <div class="region-flag">🇱🇰</div>
+          <div class="region-info">
+            <h3>Sri Lanka (Local Jobs)</h3>
+            <p>Includes Photo, NIC, DOB, Civil Status, O/L & A/L results, and Referees.</p>
           </div>
+          <div class="region-radio">✓</div>
         </div>
 
+        <div class="region-card" data-region="middleeast" onclick="selectRegion('middleeast')">
+          <div class="region-flag">🇦🇪</div>
+          <div class="region-info">
+            <h3>Middle East (UAE, Qatar, Saudi, Oman)</h3>
+            <p>Includes Photo, Nationality, Age/DOB, Passport, Visa Status & Driving License.</p>
+          </div>
+          <div class="region-radio">✓</div>
+        </div>
+
+        <div class="region-card" data-region="western" onclick="selectRegion('western')">
+          <div class="region-flag">🇨🇦</div>
+          <div class="region-info">
+            <h3>Canada / Australia / UK / Europe</h3>
+            <p>International ATS standard (Automatically hides Photo, NIC, DOB & Marital Status).</p>
+          </div>
+          <div class="region-radio">✓</div>
+        </div>
+
+        <div class="region-card" data-region="international" onclick="selectRegion('international')">
+          <div class="region-flag">🌍</div>
+          <div class="region-info">
+            <h3>International / General</h3>
+            <p>Flexible global format with optional photo, personal details & referees.</p>
+          </div>
+          <div class="region-radio">✓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 2: SMART DETAILS FORM ================= -->
+    <section id="step-2" class="step-view">
+      <div id="region-banner"></div>
+
+      <!-- Photo Card (Hidden for Canada/Australia/UK) -->
+      <div id="card-photo-wrap">
+        <div class="section-header">Profile Photo</div>
+        <div class="ios-card">
+          <div class="field-row photo-picker-box">
+            <div class="photo-thumb" id="photo-preview-box">👤</div>
+            <div>
+              <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhoto(event)" />
+              <button type="button" class="btn-photo-upload" onclick="document.getElementById('photoInput').click()">Choose Photo</button>
+              <button type="button" class="btn-photo-clear" id="btn-clear-photo" style="display:none;" onclick="clearPhoto()">Remove</button>
+              <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Leave empty if you don't want a photo on your CV</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">Basic Contact Details</div>
+      <div class="ios-card">
         <div class="field-row">
           <label>Full Name</label>
           <input type="text" class="ios-input" id="fullName" placeholder="e.g. Kasun Perera" oninput="saveDetails()" />
@@ -538,7 +721,7 @@
         </div>
         <div class="field-row">
           <label>Phone Number</label>
-          <input type="tel" class="ios-input" id="phone" placeholder="e.g. 077 123 4567" oninput="saveDetails()" />
+          <input type="tel" class="ios-input" id="phone" placeholder="e.g. +94 77 123 4567" oninput="saveDetails()" />
         </div>
         <div class="field-row">
           <label>Email Address</label>
@@ -546,12 +729,22 @@
         </div>
         <div class="field-row">
           <label>Address / City</label>
-          <input type="text" class="ios-input" id="address" placeholder="e.g. Kandy, Sri Lanka" oninput="saveDetails()" />
+          <input type="text" class="ios-input" id="address" placeholder="e.g. Colombo, Sri Lanka" oninput="saveDetails()" />
         </div>
         <div class="field-row">
-          <label>Career Objective / Summary</label>
-          <textarea class="ios-textarea" id="summary" placeholder="Write a brief summary about yourself..." oninput="saveDetails()"></textarea>
+          <label>LinkedIn / Portfolio Link</label>
+          <input type="url" class="ios-input" id="linkedin" placeholder="e.g. linkedin.com/in/kasun" oninput="saveDetails()" />
         </div>
+        <div class="field-row">
+          <label>Career Summary / Objective</label>
+          <textarea class="ios-textarea" id="summary" placeholder="Write a short summary about your background..." oninput="saveDetails()"></textarea>
+        </div>
+      </div>
+
+      <!-- Region-Specific Personal Bio-Data -->
+      <div id="card-biodata-wrap">
+        <div class="section-header" id="biodata-heading">Personal Details</div>
+        <div class="ios-card" id="biodata-fields"></div>
       </div>
 
       <div class="section-header">Work Experience</div>
@@ -560,29 +753,54 @@
         <button type="button" class="btn-add-row" onclick="addExperience()">+ Add Experience</button>
       </div>
 
-      <div class="section-header">Education</div>
+      <div class="section-header">Education & Qualifications</div>
       <div class="ios-card">
         <div id="edu-list"></div>
-        <button type="button" class="btn-add-row" onclick="addEducation()">+ Add Education</button>
+        <button type="button" class="btn-add-row" onclick="addEducation()">+ Add Education / Course</button>
       </div>
 
-      <div class="section-header">Skills</div>
+      <!-- Sri Lanka O/L & A/L Section -->
+      <div id="card-exams-wrap">
+        <div class="section-header">G.C.E. O/L & A/L Results</div>
+        <div class="ios-card">
+          <div id="exam-list"></div>
+          <button type="button" class="btn-add-row" onclick="addExam()">+ Add O/L or A/L Result</button>
+        </div>
+      </div>
+
+      <div class="section-header">Skills & Languages</div>
       <div class="ios-card">
         <div class="field-row">
           <label>Key Skills (Separate with commas)</label>
-          <input type="text" class="ios-input" id="skills" placeholder="e.g. MS Office, Communication, Teamwork" oninput="saveDetails()" />
+          <input type="text" class="ios-input" id="skills" placeholder="e.g. MS Office, Communication, Accounting" oninput="saveDetails()" />
+        </div>
+        <div class="field-row">
+          <label>Languages Known</label>
+          <input type="text" class="ios-input" id="languages" placeholder="e.g. Sinhala (Native), English (Fluent)" oninput="saveDetails()" />
+        </div>
+      </div>
+
+      <!-- Referees Section (Hidden for Western) -->
+      <div id="card-referees-wrap">
+        <div class="section-header">Non-Related Referees</div>
+        <div class="ios-card">
+          <div id="ref-list"></div>
+          <button type="button" class="btn-add-row" onclick="addReferee()">+ Add Referee</button>
         </div>
       </div>
     </section>
 
-    <!-- ================= STEP 2: SELECT CV STYLE ================= -->
-    <section id="step-2" class="step-view">
-      <div class="section-header">Choose a CV Template Style</div>
+    <!-- ================= STEP 3: SELECT CV STYLE ================= -->
+    <section id="step-3" class="step-view">
+      <div class="sync-bar">
+        <span id="sync-status">Checking templates...</span>
+        <button type="button" class="btn-sync-refresh" onclick="syncRemoteLayouts(true)">↻ Refresh</button>
+      </div>
       <div class="style-grid" id="style-grid"></div>
     </section>
 
-    <!-- ================= STEP 3: PREVIEW & DOWNLOAD ================= -->
-    <section id="step-3" class="step-view">
+    <!-- ================= STEP 4: PREVIEW & DOWNLOAD ================= -->
+    <section id="step-4" class="step-view">
       <div class="section-header no-print">Final CV Preview (A4 Format)</div>
       <div class="preview-stage" id="preview-stage">
         <div class="scale-container" id="scale-container">
@@ -597,56 +815,68 @@
   <div class="bottom-bar" id="bottom-bar"></div>
 
   <script>
-    // ================= GITHUB CONTROL PANEL URL =================
-    const REMOTE_LAYOUTS_URL = "https://scottmccall0.github.io/cv/layouts.json";
+    // ================= DIRECT GITHUB & PAGES URLS =================
+    const REMOTE_URLS = [
+      "https://raw.githubusercontent.com/ScottMcCall0/cv/main/layouts.json",
+      "https://scottmccall0.github.io/cv/layouts.json"
+    ];
 
-    // Built-in Offline Layouts
     const DEFAULT_LAYOUTS = [
       {
         id: 'classic',
         name: 'Classic Clean',
         locked: true,
-        css: '.classic { padding: 20mm; } .classic .header { text-align: center; border-bottom: 2px solid #1e293b; padding-bottom: 12px; margin-bottom: 12px; } .classic .cv-sec-title { border-bottom: 1px solid #94a3b8; color: #1e293b; }',
-        html: '<div class="header">{{photoHTML}}<h1>{{fullName}}</h1><p style="color:#475569;font-weight:600;">{{jobTitle}}</p><p style="font-size:12px;margin-top:4px;">{{phone}} | {{email}} | {{address}}</p></div><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div>'
+        css: '.classic { padding: 18mm; } .classic .header { text-align: center; border-bottom: 2px solid #1e293b; padding-bottom: 12px; margin-bottom: 12px; } .classic .cv-sec-title { border-bottom: 1px solid #94a3b8; color: #1e293b; }',
+        html: '<div class="header">{{photoHTML}}<h1>{{fullName}}</h1><p style="color:#475569;font-weight:600;">{{jobTitle}}</p><p style="font-size:12px;margin-top:4px;">{{contactLine}}</p></div><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div><div>{{expHTML}}</div><div class="cv-sec-title">Education</div><div>{{eduHTML}}</div><div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div>'
       },
       {
         id: 'modern',
         name: 'Modern Sidebar',
         locked: true,
         css: '.modern { display: flex; min-height: 297mm; } .modern .sidebar { width: 34%; background: #1e293b; color: #f8fafc; padding: 16mm 10mm; } .modern .main { width: 66%; padding: 16mm 12mm; } .modern .sidebar .cv-sec-title { color: #38bdf8; border-bottom: 1px solid #334155; } .modern .main .cv-sec-title { color: #1e293b; border-bottom: 2px solid #1e293b; } .modern .skill-tag { background: #334155; color: #fff; }',
-        html: '<div class="sidebar"><div style="text-align:center;margin-bottom:14px;">{{photoHTML}}</div><h2 style="font-size:20px;">{{fullName}}</h2><p style="font-size:13px;color:#94a3b8;margin-bottom:14px;">{{jobTitle}}</p><div class="cv-sec-title">Contact</div><p style="font-size:12px;margin-bottom:4px;">{{phone}}</p><p style="font-size:12px;margin-bottom:4px;">{{email}}</p><p style="font-size:12px;margin-bottom:12px;">{{address}}</p><div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div></div><div class="main"><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}</div>'
-      },
-      {
-        id: 'executive',
-        name: 'Executive Teal',
-        locked: true,
-        css: '.executive .top-banner { background: #0f766e; color: #fff; padding: 16mm 18mm; display: flex; align-items: center; gap: 16px; } .executive .body-content { padding: 14mm 18mm; } .executive .cv-sec-title { color: #0f766e; border-left: 4px solid #0f766e; padding-left: 8px; }',
-        html: '<div class="top-banner">{{photoHTML}}<div><h1>{{fullName}}</h1><p style="opacity:0.9;">{{jobTitle}}</p><p style="font-size:12px;margin-top:6px;">{{phone}} • {{email}} • {{address}}</p></div></div><div class="body-content"><div class="cv-sec-title">Professional Summary</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Work Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Key Skills</div><div>{{skillsHTML}}</div></div>'
-      },
-      {
-        id: 'minimal',
-        name: 'Minimalist Grid',
-        locked: true,
-        css: '.minimal { padding: 20mm; font-family: Georgia, serif; } .minimal .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 14px; } .minimal .cv-sec-title { color: #475569; border-bottom: 1px solid #e2e8f0; }',
-        html: '<div class="header"><div><h1>{{fullName}}</h1><p style="color:#64748b;">{{jobTitle}}</p><p style="font-size:12px;margin-top:4px;">{{phone}} | {{email}} | {{address}}</p></div>{{photoHTML}}</div><div class="cv-sec-title">Summary</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div>'
+        html: '<div class="sidebar"><div style="text-align:center;margin-bottom:14px;">{{photoHTML}}</div><h2 style="font-size:20px;">{{fullName}}</h2><p style="font-size:13px;color:#94a3b8;margin-bottom:14px;">{{jobTitle}}</p><div class="cv-sec-title">Contact</div><p style="font-size:12px;margin-bottom:4px;">{{phone}}</p><p style="font-size:12px;margin-bottom:4px;">{{email}}</p><p style="font-size:12px;margin-bottom:12px;">{{address}}</p><div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div></div><div class="main"><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div><div>{{expHTML}}</div><div class="cv-sec-title">Education</div><div>{{eduHTML}}</div></div>'
       }
     ];
 
-    let LAYOUTS = JSON.parse(localStorage.getItem('cached_remote_layouts')) || DEFAULT_LAYOUTS;
-    let currentStep = 1;
-    let selectedLayout = localStorage.getItem('selected_layout_v1') || LAYOUTS[0].id;
+    function normalizeLayouts(list) {
+      return list.map((item, idx) => {
+        const baseId = (item.id || 'tpl').replace(/[^a-zA-Z0-9_-]/g, '');
+        return {
+          ...item,
+          _baseId: baseId,
+          _uid: `${baseId}_${idx}`
+        };
+      });
+    }
 
-    let cvData = JSON.parse(localStorage.getItem('cv_data_v1')) || {
+    let LAYOUTS = normalizeLayouts(JSON.parse(localStorage.getItem('cached_remote_layouts')) || DEFAULT_LAYOUTS);
+    let currentStep = 1;
+    let selectedLayoutUid = localStorage.getItem('selected_layout_uid') || LAYOUTS[0]._uid;
+
+    let cvData = JSON.parse(localStorage.getItem('cv_data_v2')) || {
+      region: 'srilanka',
       photo: '',
       fullName: '',
       jobTitle: '',
       phone: '',
       email: '',
       address: '',
+      linkedin: '',
       summary: '',
+      dob: '',
+      nic: '',
+      gender: '',
+      civilStatus: '',
+      nationality: '',
+      passport: '',
+      visaStatus: '',
+      drivingLicense: '',
       experiences: [{ role: '', company: '', year: '', desc: '' }],
       educations: [{ degree: '', school: '', year: '' }],
-      skills: ''
+      exams: [{ level: '', school: '', year: '', results: '' }],
+      skills: '',
+      languages: '',
+      referees: [{ name: '', role: '', org: '', phone: '' }]
     };
 
     // ================= INITIALIZATION & THEME =================
@@ -660,20 +890,23 @@
         window.AndroidTheme.setDarkMode(isDark);
       }
 
-      document.getElementById('fullName').value = cvData.fullName;
-      document.getElementById('jobTitle').value = cvData.jobTitle;
-      document.getElementById('phone').value = cvData.phone;
-      document.getElementById('email').value = cvData.email;
-      document.getElementById('address').value = cvData.address;
-      document.getElementById('summary').value = cvData.summary;
-      document.getElementById('skills').value = cvData.skills;
+      document.getElementById('fullName').value = cvData.fullName || '';
+      document.getElementById('jobTitle').value = cvData.jobTitle || '';
+      document.getElementById('phone').value = cvData.phone || '';
+      document.getElementById('email').value = cvData.email || '';
+      document.getElementById('address').value = cvData.address || '';
+      document.getElementById('linkedin').value = cvData.linkedin || '';
+      document.getElementById('summary').value = cvData.summary || '';
+      document.getElementById('skills').value = cvData.skills || '';
+      document.getElementById('languages').value = cvData.languages || '';
       updatePhotoThumb();
 
+      selectRegion(cvData.region || 'srilanka', false);
       applyDynamicStyles();
       renderFormLists();
       renderStyleGrid();
       goToStep(1);
-      syncRemoteLayouts();
+      syncRemoteLayouts(false);
     }
 
     function toggleTheme(isDark) {
@@ -686,30 +919,166 @@
       }
     }
 
-    function applyDynamicStyles() {
-      document.getElementById('dynamic-layout-styles').innerHTML = LAYOUTS.map(l => l.css || '').join('\n');
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
-    async function syncRemoteLayouts() {
-      try {
-        const res = await fetch(REMOTE_LAYOUTS_URL + '?t=' + Date.now());
-        if (res.ok) {
-          const remoteData = await res.json();
-          if (Array.isArray(remoteData) && remoteData.length > 0) {
-            LAYOUTS = remoteData;
-            localStorage.setItem('cached_remote_layouts', JSON.stringify(LAYOUTS));
-            applyDynamicStyles();
-            renderStyleGrid();
-            if (currentStep === 3) {
-              renderCV();
-              scalePreviewToFit();
+    function scopeCssToUid(css, baseId, uid) {
+      if (!css) return '';
+      if (!baseId) return css;
+      const regex = new RegExp('\\.' + escapeRegExp(baseId) + '(?![a-zA-Z0-9_-])', 'g');
+      return css.replace(regex, '.' + uid);
+    }
+
+    function applyDynamicStyles() {
+      document.getElementById('dynamic-layout-styles').innerHTML = LAYOUTS.map(l =>
+        scopeCssToUid(l.css || '', l._baseId, l._uid)
+      ).join('\n');
+    }
+
+    async function syncRemoteLayouts(manual = false) {
+      const statusEl = document.getElementById('sync-status');
+      if (statusEl) statusEl.innerText = "Syncing templates...";
+
+      for (const baseUrl of REMOTE_URLS) {
+        try {
+          const res = await fetch(baseUrl + '?t=' + Date.now(), { cache: 'no-store' });
+          if (res.ok) {
+            const rawText = await res.text();
+            const remoteData = JSON.parse(rawText);
+            if (Array.isArray(remoteData) && remoteData.length > 0) {
+              localStorage.setItem('cached_remote_layouts', JSON.stringify(remoteData));
+              LAYOUTS = normalizeLayouts(remoteData);
+              if (!LAYOUTS.some(l => l._uid === selectedLayoutUid)) {
+                selectedLayoutUid = LAYOUTS[0]._uid;
+              }
+              applyDynamicStyles();
+              renderStyleGrid();
+              if (currentStep === 4) {
+                renderCV();
+                scalePreviewToFit();
+              }
+              if (statusEl) statusEl.innerText = `✓ ${LAYOUTS.length} templates ready`;
+              if (manual) alert(`Updated! ${LAYOUTS.length} templates loaded.`);
+              return;
             }
           }
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
+
+      if (statusEl) statusEl.innerText = `Using ${LAYOUTS.length} saved templates`;
+      if (manual) {
+        alert("Server eken aluth templates ganna bari wuna. Internet check karala admin.html eke 'Publish Live to App' obala thiyenawada balanna.");
+      }
     }
 
-    // ================= 3-STEP WIZARD NAVIGATION =================
+    // ================= STEP 1: REGION CONFIGURATION =================
+    function selectRegion(region, save = true) {
+      cvData.region = region;
+      document.querySelectorAll('.region-card').forEach(card => {
+        card.classList.toggle('selected', card.getAttribute('data-region') === region);
+      });
+
+      const photoWrap = document.getElementById('card-photo-wrap');
+      const bioWrap = document.getElementById('card-biodata-wrap');
+      const bioHeading = document.getElementById('biodata-heading');
+      const bioFields = document.getElementById('biodata-fields');
+      const examsWrap = document.getElementById('card-exams-wrap');
+      const refWrap = document.getElementById('card-referees-wrap');
+      const banner = document.getElementById('region-banner');
+
+      if (region === 'western') {
+        photoWrap.style.display = 'none';
+        bioWrap.style.display = 'none';
+        examsWrap.style.display = 'none';
+        refWrap.style.display = 'none';
+        banner.innerHTML = `<div class="ats-notice">🇨🇦 🇦🇺 🇬🇧 <b>Canada / Australia / UK Mode:</b> Photo, NIC, Age/DOB, Marital Status & Referees are hidden to meet Western ATS hiring standards.</div>`;
+      } else if (region === 'middleeast') {
+        photoWrap.style.display = 'block';
+        bioWrap.style.display = 'block';
+        examsWrap.style.display = 'none';
+        refWrap.style.display = 'block';
+        banner.innerHTML = `<div class="ats-notice">🇦🇪 🇶🇦 🇸🇦 <b>Middle East Mode:</b> Includes Photo, Nationality, Passport & Visa Status fields.</div>`;
+        bioHeading.innerText = "Personal & Visa Details";
+        bioFields.innerHTML = `
+          <div class="field-row">
+            <label>Nationality</label>
+            <input type="text" class="ios-input" id="nationality" placeholder="e.g. Sri Lankan" value="${cvData.nationality || ''}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Date of Birth / Age</label>
+            <input type="text" class="ios-input" id="dob" placeholder="e.g. 1998-05-14 (28 Years)" value="${cvData.dob || ''}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Passport Number</label>
+            <input type="text" class="ios-input" id="passport" placeholder="e.g. N1234567" value="${cvData.passport || ''}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Visa Status / Availability</label>
+            <input type="text" class="ios-input" id="visaStatus" placeholder="e.g. Visit Visa / Ready to Join Immediately" value="${cvData.visaStatus || ''}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Driving License</label>
+            <input type="text" class="ios-input" id="drivingLicense" placeholder="e.g. UAE / Sri Lanka Light Vehicle" value="${cvData.drivingLicense || ''}" oninput="saveDetails()" />
+          </div>
+        `;
+      } else if (region === 'srilanka') {
+        photoWrap.style.display = 'block';
+        bioWrap.style.display = 'block';
+        examsWrap.style.display = 'block';
+        refWrap.style.display = 'block';
+        banner.innerHTML = `<div class="ats-notice">🇱🇰 <b>Sri Lanka Mode:</b> Includes NIC, DOB, O/L & A/L Results, and Referees. Leave any field blank to hide it from your CV.</div>`;
+        bioHeading.innerText = "Personal Bio-Data";
+        bioFields.innerHTML = `
+          <div class="field-row">
+            <label>Date of Birth</label>
+            <input type="text" class="ios-input" id="dob" placeholder="e.g. 1999.08.15" value="${cvData.dob || ''}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>NIC Number</label>
+            <input type="text" class="ios-input" id="nic" placeholder="e.g. 992281234V" value="${cvData.nic || ''}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Gender</label>
+            <select class="ios-select" id="gender" onchange="saveDetails()">
+              <option value="" ${!cvData.gender ? 'selected' : ''}>Leave Blank</option>
+              <option value="Male" ${cvData.gender === 'Male' ? 'selected' : ''}>Male</option>
+              <option value="Female" ${cvData.gender === 'Female' ? 'selected' : ''}>Female</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label>Civil Status</label>
+            <select class="ios-select" id="civilStatus" onchange="saveDetails()">
+              <option value="" ${!cvData.civilStatus ? 'selected' : ''}>Leave Blank</option>
+              <option value="Single" ${cvData.civilStatus === 'Single' ? 'selected' : ''}>Single</option>
+              <option value="Married" ${cvData.civilStatus === 'Married' ? 'selected' : ''}>Married</option>
+            </select>
+          </div>
+        `;
+      } else {
+        // international
+        photoWrap.style.display = 'block';
+        bioWrap.style.display = 'block';
+        examsWrap.style.display = 'none';
+        refWrap.style.display = 'block';
+        banner.innerHTML = `<div class="ats-notice">🌍 <b>International Mode:</b> Flexible global CV. Only filled fields will appear on your CV.</div>`;
+        bioHeading.innerText = "Additional Details (Optional)";
+        bioFields.innerHTML = `
+          <div class="field-row">
+            <label>Nationality</label>
+            <input type="text" class="ios-input" id="nationality" placeholder="e.g. Sri Lankan" value="${cvData.nationality || ''}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Date of Birth</label>
+            <input type="text" class="ios-input" id="dob" placeholder="e.g. 15 Aug 1999" value="${cvData.dob || ''}" oninput="saveDetails()" />
+          </div>
+        `;
+      }
+
+      if (save) localStorage.setItem('cv_data_v2', JSON.stringify(cvData));
+    }
+
+    // ================= 4-STEP WIZARD NAVIGATION =================
     function goToStep(step) {
       currentStep = step;
       document.querySelectorAll('.step-view').forEach(el => el.classList.remove('active'));
@@ -720,30 +1089,39 @@
       const bar = document.getElementById('bottom-bar');
 
       if (step === 1) {
-        sub.innerText = "Step 1 of 3 • Fill Your Details";
+        sub.innerText = "Step 1 of 4 • Target Region";
         bar.innerHTML = `
           <div class="bottom-inner">
-            <button type="button" class="btn-ios-primary" onclick="goToStep(2)">Next: Select CV Style →</button>
+            <button type="button" class="btn-ios-primary" onclick="goToStep(2)">Next: Fill Details →</button>
           </div>
         `;
       } else if (step === 2) {
-        sub.innerText = "Step 2 of 3 • Choose CV Style";
-        renderStyleGrid();
+        sub.innerText = "Step 2 of 4 • Fill Your Details";
         bar.innerHTML = `
           <div class="bottom-inner">
-            <button type="button" class="btn-ios-secondary" onclick="goToStep(1)">← Back</button>
-            <button type="button" class="btn-ios-primary" onclick="goToStep(3)">Next: Preview & Download →</button>
+            <button type="button" class="btn-ios-secondary" onclick="goToStep(1)">← Region</button>
+            <button type="button" class="btn-ios-primary" onclick="goToStep(3)">Next: Select CV Style →</button>
           </div>
         `;
       } else if (step === 3) {
-        sub.innerText = "Step 3 of 3 • Preview & Download";
+        sub.innerText = "Step 3 of 4 • Choose CV Style";
+        renderStyleGrid();
+        syncRemoteLayouts(false);
+        bar.innerHTML = `
+          <div class="bottom-inner">
+            <button type="button" class="btn-ios-secondary" onclick="goToStep(2)">← Details</button>
+            <button type="button" class="btn-ios-primary" onclick="goToStep(4)">Next: Preview & Download →</button>
+          </div>
+        `;
+      } else if (step === 4) {
+        sub.innerText = "Step 4 of 4 • Preview & Download";
         renderCV();
         setTimeout(scalePreviewToFit, 50);
-        const layoutObj = LAYOUTS.find(l => l.id === selectedLayout) || LAYOUTS[0];
+        const layoutObj = LAYOUTS.find(l => l._uid === selectedLayoutUid) || LAYOUTS[0];
         const needsAd = !(layoutObj && layoutObj.locked === false);
         bar.innerHTML = `
           <div class="bottom-inner">
-            <button type="button" class="btn-ios-secondary" onclick="goToStep(2)">← Change Style</button>
+            <button type="button" class="btn-ios-secondary" onclick="goToStep(3)">← Style</button>
             <button type="button" class="btn-ios-download" onclick="handleDownloadClick()">
               ${needsAd ? 'Watch Ad & Download PDF' : 'Download PDF'}
             </button>
@@ -777,9 +1155,23 @@
       reader.readAsDataURL(file);
     }
 
+    function clearPhoto() {
+      cvData.photo = '';
+      document.getElementById('photoInput').value = '';
+      updatePhotoThumb();
+      saveDetails();
+    }
+
     function updatePhotoThumb() {
       const box = document.getElementById('photo-preview-box');
-      box.innerHTML = cvData.photo ? `<img src="${cvData.photo}" alt="Profile" />` : '👤';
+      const clearBtn = document.getElementById('btn-clear-photo');
+      if (cvData.photo) {
+        box.innerHTML = `<img src="${cvData.photo}" alt="Profile" />`;
+        if (clearBtn) clearBtn.style.display = 'inline-block';
+      } else {
+        box.innerHTML = '👤';
+        if (clearBtn) clearBtn.style.display = 'none';
+      }
     }
 
     // ================= FORM LISTS & SAVING =================
@@ -787,19 +1179,39 @@
       document.getElementById('exp-list').innerHTML = cvData.experiences.map((item, i) => `
         <div class="sub-card">
           ${cvData.experiences.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeExp(${i})">✕</button>` : ''}
-          <input type="text" class="ios-input" placeholder="Job Title (e.g. Sales Executive)" value="${item.role}" oninput="updateExp(${i}, 'role', this.value)" />
-          <input type="text" class="ios-input" placeholder="Company Name" value="${item.company}" oninput="updateExp(${i}, 'company', this.value)" />
-          <input type="text" class="ios-input" placeholder="Duration (e.g. 2022 - Present)" value="${item.year}" oninput="updateExp(${i}, 'year', this.value)" />
-          <textarea class="ios-textarea" placeholder="Key responsibilities..." oninput="updateExp(${i}, 'desc', this.value)">${item.desc}</textarea>
+          <input type="text" class="ios-input" placeholder="Job Title (e.g. Sales Executive)" value="${item.role || ''}" oninput="updateExp(${i}, 'role', this.value)" />
+          <input type="text" class="ios-input" placeholder="Company Name" value="${item.company || ''}" oninput="updateExp(${i}, 'company', this.value)" />
+          <input type="text" class="ios-input" placeholder="Duration (e.g. 2022 - Present)" value="${item.year || ''}" oninput="updateExp(${i}, 'year', this.value)" />
+          <textarea class="ios-textarea" placeholder="Key responsibilities..." oninput="updateExp(${i}, 'desc', this.value)">${item.desc || ''}</textarea>
         </div>
       `).join('');
 
       document.getElementById('edu-list').innerHTML = cvData.educations.map((item, i) => `
         <div class="sub-card">
           ${cvData.educations.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeEdu(${i})">✕</button>` : ''}
-          <input type="text" class="ios-input" placeholder="Qualification (e.g. G.C.E. A/L or Diploma)" value="${item.degree}" oninput="updateEdu(${i}, 'degree', this.value)" />
-          <input type="text" class="ios-input" placeholder="School / Institute" value="${item.school}" oninput="updateEdu(${i}, 'school', this.value)" />
-          <input type="text" class="ios-input" placeholder="Year (e.g. 2021)" value="${item.year}" oninput="updateEdu(${i}, 'year', this.value)" />
+          <input type="text" class="ios-input" placeholder="Degree / Diploma / Course" value="${item.degree || ''}" oninput="updateEdu(${i}, 'degree', this.value)" />
+          <input type="text" class="ios-input" placeholder="University / Institute / School" value="${item.school || ''}" oninput="updateEdu(${i}, 'school', this.value)" />
+          <input type="text" class="ios-input" placeholder="Year (e.g. 2023)" value="${item.year || ''}" oninput="updateEdu(${i}, 'year', this.value)" />
+        </div>
+      `).join('');
+
+      document.getElementById('exam-list').innerHTML = cvData.exams.map((item, i) => `
+        <div class="sub-card">
+          ${cvData.exams.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeExam(${i})">✕</button>` : ''}
+          <input type="text" class="ios-input" placeholder="Exam (e.g. G.C.E. A/L - Commerce Stream)" value="${item.level || ''}" oninput="updateExam(${i}, 'level', this.value)" />
+          <input type="text" class="ios-input" placeholder="School Attended" value="${item.school || ''}" oninput="updateExam(${i}, 'school', this.value)" />
+          <input type="text" class="ios-input" placeholder="Year (e.g. 2022)" value="${item.year || ''}" oninput="updateExam(${i}, 'year', this.value)" />
+          <textarea class="ios-textarea" placeholder="Subjects & Grades (e.g. Accounting - A, Economics - B, Business Studies - A)" oninput="updateExam(${i}, 'results', this.value)">${item.results || ''}</textarea>
+        </div>
+      `).join('');
+
+      document.getElementById('ref-list').innerHTML = cvData.referees.map((item, i) => `
+        <div class="sub-card">
+          ${cvData.referees.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeRef(${i})">✕</button>` : ''}
+          <input type="text" class="ios-input" placeholder="Referee Name (e.g. Mr. Nimal Silva)" value="${item.name || ''}" oninput="updateRef(${i}, 'name', this.value)" />
+          <input type="text" class="ios-input" placeholder="Position / Title (e.g. Branch Manager)" value="${item.role || ''}" oninput="updateRef(${i}, 'role', this.value)" />
+          <input type="text" class="ios-input" placeholder="Company / Organization" value="${item.org || ''}" oninput="updateRef(${i}, 'org', this.value)" />
+          <input type="tel" class="ios-input" placeholder="Contact Number" value="${item.phone || ''}" oninput="updateRef(${i}, 'phone', this.value)" />
         </div>
       `).join('');
     }
@@ -812,28 +1224,45 @@
     function removeEdu(i) { cvData.educations.splice(i, 1); renderFormLists(); saveDetails(); }
     function updateEdu(i, k, v) { cvData.educations[i][k] = v; saveDetails(); }
 
+    function addExam() { cvData.exams.push({ level: '', school: '', year: '', results: '' }); renderFormLists(); saveDetails(); }
+    function removeExam(i) { cvData.exams.splice(i, 1); renderFormLists(); saveDetails(); }
+    function updateExam(i, k, v) { cvData.exams[i][k] = v; saveDetails(); }
+
+    function addReferee() { cvData.referees.push({ name: '', role: '', org: '', phone: '' }); renderFormLists(); saveDetails(); }
+    function removeRef(i) { cvData.referees.splice(i, 1); renderFormLists(); saveDetails(); }
+    function updateRef(i, k, v) { cvData.referees[i][k] = v; saveDetails(); }
+
     function saveDetails() {
       cvData.fullName = document.getElementById('fullName').value;
       cvData.jobTitle = document.getElementById('jobTitle').value;
       cvData.phone = document.getElementById('phone').value;
       cvData.email = document.getElementById('email').value;
       cvData.address = document.getElementById('address').value;
+      cvData.linkedin = document.getElementById('linkedin').value;
       cvData.summary = document.getElementById('summary').value;
       cvData.skills = document.getElementById('skills').value;
-      localStorage.setItem('cv_data_v1', JSON.stringify(cvData));
+      cvData.languages = document.getElementById('languages').value;
+
+      const optIds = ['dob', 'nic', 'gender', 'civilStatus', 'nationality', 'passport', 'visaStatus', 'drivingLicense'];
+      optIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) cvData[id] = el.value;
+      });
+
+      localStorage.setItem('cv_data_v2', JSON.stringify(cvData));
     }
 
-    // ================= STEP 2: STYLE SELECTION =================
+    // ================= STEP 3: STYLE SELECTION (UNIQUE UID FIX) =================
     function renderStyleGrid() {
       const grid = document.getElementById('style-grid');
-      if (!LAYOUTS.some(l => l.id === selectedLayout)) {
-        selectedLayout = LAYOUTS[0].id;
+      if (!LAYOUTS.some(l => l._uid === selectedLayoutUid)) {
+        selectedLayoutUid = LAYOUTS[0]._uid;
       }
       grid.innerHTML = LAYOUTS.map(l => {
-        const isSelected = l.id === selectedLayout;
+        const isSelected = l._uid === selectedLayoutUid;
         const isFree = l.locked === false;
         return `
-          <div class="style-card ${isSelected ? 'selected' : ''}" onclick="chooseStyle('${l.id}')">
+          <div class="style-card ${isSelected ? 'selected' : ''}" onclick="chooseStyle('${l._uid}')">
             <div class="check-circle">✓</div>
             <div class="style-icon">
               <div class="style-icon-bar"></div>
@@ -850,13 +1279,13 @@
       }).join('');
     }
 
-    function chooseStyle(id) {
-      selectedLayout = id;
-      localStorage.setItem('selected_layout_v1', id);
+    function chooseStyle(uid) {
+      selectedLayoutUid = uid;
+      localStorage.setItem('selected_layout_uid', uid);
       renderStyleGrid();
     }
 
-    // ================= STEP 3: PREVIEW SCALING & ADMOB DOWNLOAD =================
+    // ================= STEP 4: PREVIEW SCALING & ADMOB DOWNLOAD =================
     function scalePreviewToFit() {
       const stage = document.getElementById('preview-stage');
       const container = document.getElementById('scale-container');
@@ -873,11 +1302,11 @@
     }
 
     window.addEventListener('resize', () => {
-      if (currentStep === 3) scalePreviewToFit();
+      if (currentStep === 4) scalePreviewToFit();
     });
 
     function handleDownloadClick() {
-      const layoutObj = LAYOUTS.find(l => l.id === selectedLayout) || LAYOUTS[0];
+      const layoutObj = LAYOUTS.find(l => l._uid === selectedLayoutUid) || LAYOUTS[0];
       const isFree = layoutObj && layoutObj.locked === false;
 
       if (isFree) {
@@ -886,11 +1315,11 @@
       }
 
       if (window.AndroidAdMob && typeof window.AndroidAdMob.showRewardedAd === 'function') {
-        window.AndroidAdMob.showRewardedAd(selectedLayout);
+        window.AndroidAdMob.showRewardedAd(layoutObj._baseId);
       } else {
         const ok = confirm("AdMob Test Mode: Watch Rewarded Ad to download your CV PDF?");
         if (ok) {
-          window.onAdRewardEarned(selectedLayout);
+          window.onAdRewardEarned(layoutObj._baseId);
         }
       }
     }
@@ -907,47 +1336,212 @@
       }
     }
 
-    // ================= RENDER CV DOCUMENT =================
+    // ================= STRICT EMPTY-SAFE CV RENDERER =================
+    function esc(str) {
+      return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
     function renderCV() {
       const sheet = document.getElementById('cv-sheet');
-      const layoutObj = LAYOUTS.find(l => l.id === selectedLayout) || LAYOUTS[0];
+      const layoutObj = LAYOUTS.find(l => l._uid === selectedLayoutUid) || LAYOUTS[0];
       if (!layoutObj) return;
 
-      const name = cvData.fullName.trim() || 'Your Full Name';
-      const title = cvData.jobTitle.trim() || 'Professional Title';
-      const phone = cvData.phone.trim() || '+94 77 000 0000';
-      const email = cvData.email.trim() || 'email@example.com';
-      const address = cvData.address.trim() || 'Sri Lanka';
-      const summary = cvData.summary.trim() || 'Motivated and dedicated professional seeking new opportunities.';
+      const region = cvData.region || 'srilanka';
+      const isWestern = (region === 'western');
 
-      const photoHTML = cvData.photo ? `<img src="${cvData.photo}" class="cv-photo" />` : '';
-      const skillsHTML = cvData.skills.split(',').filter(s => s.trim()).map(s => `<span class="skill-tag">${s.trim()}</span>`).join('');
-      const expHTML = cvData.experiences.filter(e => e.role || e.company).map(e => `
-        <div class="cv-entry">
-          <h4>${e.role} ${e.company ? '- ' + e.company : ''}</h4>
-          <span>${e.year}</span>
-          <p>${e.desc}</p>
-        </div>
-      `).join('');
-      const eduHTML = cvData.educations.filter(e => e.degree || e.school).map(e => `
-        <div class="cv-entry">
-          <h4>${e.degree}</h4>
-          <span>${e.school} ${e.year ? '(' + e.year + ')' : ''}</span>
-        </div>
-      `).join('');
+      const name = esc(cvData.fullName.trim());
+      const title = esc(cvData.jobTitle.trim());
+      const phone = esc(cvData.phone.trim());
+      const email = esc(cvData.email.trim());
+      const address = esc(cvData.address.trim());
+      const linkedin = esc(cvData.linkedin.trim());
+      const summary = esc(cvData.summary.trim()).replace(/\n/g, '<br>');
 
-      sheet.className = layoutObj.id;
-      sheet.innerHTML = layoutObj.html
+      const contactParts = [phone, email, address, linkedin].filter(Boolean);
+      const contactLine = contactParts.join('  •  ');
+
+      const photoHTML = (!isWestern && cvData.photo) ? `<img src="${cvData.photo}" class="cv-photo" />` : '';
+
+      const skillsList = (cvData.skills || '').split(',').map(s => s.trim()).filter(Boolean);
+      const skillsHTML = skillsList.map(s => `<span class="skill-tag">${esc(s)}</span>`).join('');
+
+      const validExps = (cvData.experiences || []).filter(e =>
+        (e.role && e.role.trim()) || (e.company && e.company.trim()) || (e.year && e.year.trim()) || (e.desc && e.desc.trim())
+      );
+      const expHTML = validExps.map(e => {
+        const heading = [esc(e.role.trim()), esc(e.company.trim())].filter(Boolean).join(' — ');
+        return `
+          <div class="cv-entry">
+            ${heading ? `<h4>${heading}</h4>` : ''}
+            ${e.year && e.year.trim() ? `<span>${esc(e.year.trim())}</span>` : ''}
+            ${e.desc && e.desc.trim() ? `<p>${esc(e.desc.trim()).replace(/\n/g, '<br>')}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const validEdus = (cvData.educations || []).filter(e =>
+        (e.degree && e.degree.trim()) || (e.school && e.school.trim()) || (e.year && e.year.trim())
+      );
+      const eduHTML = validEdus.map(e => {
+        const sub = [esc(e.school.trim()), e.year && e.year.trim() ? `(${esc(e.year.trim())})` : ''].filter(Boolean).join(' ');
+        return `
+          <div class="cv-entry">
+            ${e.degree && e.degree.trim() ? `<h4>${esc(e.degree.trim())}</h4>` : ''}
+            ${sub ? `<span>${sub}</span>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Region-filtered Bio-Data
+      let bioItems = [];
+      if (!isWestern) {
+        if (region === 'srilanka') {
+          if (cvData.dob && cvData.dob.trim()) bioItems.push(['Date of Birth', cvData.dob.trim()]);
+          if (cvData.nic && cvData.nic.trim()) bioItems.push(['NIC Number', cvData.nic.trim()]);
+          if (cvData.gender && cvData.gender.trim()) bioItems.push(['Gender', cvData.gender.trim()]);
+          if (cvData.civilStatus && cvData.civilStatus.trim()) bioItems.push(['Civil Status', cvData.civilStatus.trim()]);
+        } else if (region === 'middleeast') {
+          if (cvData.nationality && cvData.nationality.trim()) bioItems.push(['Nationality', cvData.nationality.trim()]);
+          if (cvData.dob && cvData.dob.trim()) bioItems.push(['Date of Birth / Age', cvData.dob.trim()]);
+          if (cvData.passport && cvData.passport.trim()) bioItems.push(['Passport Number', cvData.passport.trim()]);
+          if (cvData.visaStatus && cvData.visaStatus.trim()) bioItems.push(['Visa Status', cvData.visaStatus.trim()]);
+          if (cvData.drivingLicense && cvData.drivingLicense.trim()) bioItems.push(['Driving License', cvData.drivingLicense.trim()]);
+        } else {
+          if (cvData.nationality && cvData.nationality.trim()) bioItems.push(['Nationality', cvData.nationality.trim()]);
+          if (cvData.dob && cvData.dob.trim()) bioItems.push(['Date of Birth', cvData.dob.trim()]);
+        }
+      }
+      const bioHTML = bioItems.length > 0
+        ? `<div class="cv-bio-grid">${bioItems.map(([k, v]) => `<div><strong>${esc(k)}:</strong> ${esc(v)}</div>`).join('')}</div>`
+        : '';
+
+      // Sri Lanka O/L & A/L
+      let examHTML = '';
+      if (region === 'srilanka') {
+        const validExams = (cvData.exams || []).filter(ex =>
+          (ex.level && ex.level.trim()) || (ex.school && ex.school.trim()) || (ex.results && ex.results.trim())
+        );
+        examHTML = validExams.map(ex => {
+          const meta = [esc(ex.school.trim()), ex.year && ex.year.trim() ? `(${esc(ex.year.trim())})` : ''].filter(Boolean).join(' ');
+          return `
+            <div class="cv-entry">
+              ${ex.level && ex.level.trim() ? `<h4>${esc(ex.level.trim())}</h4>` : ''}
+              ${meta ? `<span>${meta}</span>` : ''}
+              ${ex.results && ex.results.trim() ? `<p>${esc(ex.results.trim()).replace(/\n/g, '<br>')}</p>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Languages
+      const langHTML = (cvData.languages && cvData.languages.trim())
+        ? `<p style="font-size:13px;line-height:1.45;">${esc(cvData.languages.trim())}</p>`
+        : '';
+
+      // Referees
+      let refHTML = '';
+      if (!isWestern) {
+        const validRefs = (cvData.referees || []).filter(r =>
+          (r.name && r.name.trim()) || (r.role && r.role.trim()) || (r.org && r.org.trim()) || (r.phone && r.phone.trim())
+        );
+        if (validRefs.length > 0) {
+          refHTML = `<div class="cv-ref-grid">${validRefs.map(r => `
+            <div class="cv-ref-item">
+              ${r.name && r.name.trim() ? `<strong>${esc(r.name.trim())}</strong><br>` : ''}
+              ${r.role && r.role.trim() ? `${esc(r.role.trim())}<br>` : ''}
+              ${r.org && r.org.trim() ? `${esc(r.org.trim())}<br>` : ''}
+              ${r.phone && r.phone.trim() ? `${esc(r.phone.trim())}` : ''}
+            </div>
+          `).join('')}</div>`;
+        }
+      }
+
+      // Scope template HTML classes to unique UID so multiple custom templates never clash
+      let tplHtml = layoutObj.html || '';
+      if (layoutObj._baseId) {
+        const clsRegex = new RegExp('\\b' + escapeRegExp(layoutObj._baseId) + '\\b', 'g');
+        tplHtml = tplHtml.replace(clsRegex, layoutObj._uid);
+      }
+
+      tplHtml = tplHtml
         .replace(/{{fullName}}/g, name)
         .replace(/{{jobTitle}}/g, title)
+        .replace(/{{contactLine}}/g, contactLine)
         .replace(/{{phone}}/g, phone)
         .replace(/{{email}}/g, email)
         .replace(/{{address}}/g, address)
+        .replace(/{{linkedin}}/g, linkedin)
         .replace(/{{summary}}/g, summary)
         .replace(/{{photoHTML}}/g, photoHTML)
         .replace(/{{expHTML}}/g, expHTML)
         .replace(/{{eduHTML}}/g, eduHTML)
-        .replace(/{{skillsHTML}}/g, skillsHTML);
+        .replace(/{{skillsHTML}}/g, skillsHTML)
+        .replace(/{{bioHTML}}/g, bioHTML)
+        .replace(/{{examHTML}}/g, examHTML)
+        .replace(/{{langHTML}}/g, langHTML)
+        .replace(/{{refHTML}}/g, refHTML);
+
+      sheet.className = layoutObj._uid;
+      sheet.innerHTML = tplHtml;
+
+      // Append filled extra sections if the template didn't have dedicated placeholders
+      const mainContainer = sheet.querySelector('.main, .mtc-main, .body-content, .ng-body') || sheet.firstElementChild || sheet;
+      const sampleHeading = mainContainer.querySelector('.cv-sec-title, .mtc-main-title, .ng-sec');
+      const headingClass = sampleHeading ? sampleHeading.className : 'cv-sec-title';
+
+      const appendExtraSection = (titleText, contentHtml) => {
+        if (!contentHtml) return;
+        const secTitle = document.createElement('div');
+        secTitle.className = headingClass;
+        secTitle.textContent = titleText;
+        const secBody = document.createElement('div');
+        secBody.innerHTML = contentHtml;
+        mainContainer.appendChild(secTitle);
+        mainContainer.appendChild(secBody);
+      };
+
+      if (!layoutObj.html.includes('{{examHTML}}')) appendExtraSection('G.C.E. O/L & A/L Results', examHTML);
+      if (!layoutObj.html.includes('{{langHTML}}')) appendExtraSection('Languages', langHTML);
+      if (!layoutObj.html.includes('{{bioHTML}}')) appendExtraSection('Personal Details', bioHTML);
+      if (!layoutObj.html.includes('{{refHTML}}')) appendExtraSection('Non-Related Referees', refHTML);
+
+      // Strict DOM Cleanup: Remove empty headings, empty paragraphs, and dangling separators
+      cleanEmptyNodes(sheet);
+    }
+
+    function cleanEmptyNodes(root) {
+      // Clean dangling '|' or '•' in contact paragraphs
+      root.querySelectorAll('p, div, span').forEach(el => {
+        if (el.children.length === 0 && el.textContent) {
+          let txt = el.textContent
+            .replace(/^[\s|•\-]+|[\s|•\-]+$/g, '')
+            .replace(/\|\s*\|/g, '|')
+            .replace(/•\s*•/g, '•')
+            .replace(/^[\s|•\-]+|[\s|•\-]+$/g, '');
+          el.textContent = txt;
+        }
+      });
+
+      // Remove empty leaf paragraphs/headings (h1, h2, p) that have no images and no text
+      root.querySelectorAll('h1, h2, p, .ng-role, .mtc-job-badge, .ng-contact, .mtc-contact-item').forEach(el => {
+        if (!el.querySelector('img') && el.textContent.replace(/[📞✉️📍]/g, '').trim() === '') {
+          el.remove();
+        }
+      });
+
+      // Remove orphaned section titles whose following content is empty
+      const titleSelectors = '.cv-sec-title, .mtc-main-title, .mtc-side-title, .ng-sec';
+      root.querySelectorAll(titleSelectors).forEach(titleEl => {
+        let next = titleEl.nextElementSibling;
+        if (!next || next.matches(titleSelectors)) {
+          titleEl.remove();
+          return;
+        }
+        if (!next.querySelector('img') && next.textContent.trim() === '') {
+          next.remove();
+          titleEl.remove();
+        }
+      });
     }
 
     init();
