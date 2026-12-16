@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV App - Admin Control Panel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding-bottom: 50px; }
+    .topbar { background: #1e293b; padding: 14px 16px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+    .topbar h1 { font-size: 17px; color: #38bdf8; }
+    .container { max-width: 760px; margin: 16px auto; padding: 0 12px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .card h2 { font-size: 15px; color: #38bdf8; margin-bottom: 12px; border-bottom: 1px solid #334155; padding-bottom: 6px; }
+    label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 9px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13px; margin-bottom: 10px; }
+    textarea { font-family: monospace; min-height: 90px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { border: none; padding: 10px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; margin-bottom: 8px; }
+    .btn-blue { background: #0284c7; color: #fff; }
+    .btn-green { background: #10b981; color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; width: auto; padding: 4px 10px; font-size: 11px; }
+    .layout-item { background: #0f172a; border: 1px solid #334155; padding: 10px; border-radius: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 12px; margin-left: 6px; }
+    .badge-ad { background: #b45309; color: #fef3c7; }
+    .badge-free { background: #065f46; color: #d1fae5; }
+    .preview-box { background: #cbd5e1; padding: 10px; border-radius: 6px; overflow-x: auto; margin-top: 10px; }
+    #admin-preview { width: 210mm; min-height: 140mm; background: #fff; color: #1e293b; margin: 0 auto; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <h1>CV App Control Panel</h1>
+    <span style="font-size:12px;color:#94a3b8;" id="count-badge">0 Layouts</span>
+  </div>
+
+  <div class="container">
+    <!-- GITHUB AUTO-SYNC SETTINGS -->
+    <div class="card">
+      <h2>1. GitHub Connection (One-Time Setup)</h2>
+      <div class="row">
+        <div>
+          <label>GitHub Username</label>
+          <input type="text" id="ghUser" placeholder="e.g. kumara-dev" oninput="saveGH()" />
+        </div>
+        <div>
+          <label>Repository Name</label>
+          <input type="text" id="ghRepo" placeholder="e.g. cv-maker-app" oninput="saveGH()" />
+        </div>
+      </div>
+      <label>GitHub Personal Access Token (Fine-grained: Contents Read & Write)</label>
+      <input type="password" id="ghToken" placeholder="github_pat_..." oninput="saveGH()" />
+      <button class="btn btn-blue" onclick="loadFromGitHub()">Load Current Layouts from GitHub</button>
+    </div>
+
+    <!-- CREATE NEW LAYOUT -->
+    <div class="card">
+      <h2>2. Create / Add New Layout</h2>
+      <div class="row">
+        <div>
+          <label>Layout Name (App eke penena nama)</label>
+          <input type="text" id="layName" placeholder="e.g. Royal Blue Pro" />
+        </div>
+        <div>
+          <label>Unlock Type</label>
+          <select id="layLocked">
+            <option value="true">Watch Ad to Unlock (Locked)</option>
+            <option value="false">Free (No Ad Required)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Base Template Style</label>
+          <select id="baseStyle">
+            <option value="banner">Top Color Banner</option>
+            <option value="sidebar">Left Color Sidebar</option>
+            <option value="bordered">Top Accent Border</option>
+            <option value="centered">Classic Centered</option>
+          </select>
+        </div>
+        <div>
+          <label>Primary Theme Color</label>
+          <input type="color" id="themeColor" value="#1e40af" style="height:38px;padding:2px;" />
+        </div>
+      </div>
+
+      <button class="btn btn-amber" onclick="generateTemplateCode()">Auto-Generate HTML & CSS Code</button>
+
+      <label>CSS Code (Auto-generated or Custom)</label>
+      <textarea id="layCss" placeholder=".tpl-custom { padding: 20mm; }"></textarea>
+
+      <label>HTML Template (Placeholders: {{fullName}}, {{jobTitle}}, {{phone}}, {{email}}, {{address}}, {{summary}}, {{photoHTML}}, {{expHTML}}, {{eduHTML}}, {{skillsHTML}})</label>
+      <textarea id="layHtml" placeholder="<div>...</div>"></textarea>
+
+      <div class="row">
+        <button class="btn btn-blue" onclick="previewNewLayout()">Preview Layout</button>
+        <button class="btn btn-green" onclick="addLayoutToList()">+ Add to Layout List</button>
+      </div>
+
+      <div class="preview-box" id="preview-container" style="display:none;">
+        <style id="preview-style"></style>
+        <div id="admin-preview"></div>
+      </div>
+    </div>
+
+    <!-- MANAGE & PUBLISH -->
+    <div class="card">
+      <h2>3. Active App Layouts & Publish</h2>
+      <div id="active-list"></div>
+      <hr style="border-color:#334155;margin:12px 0;" />
+      <button class="btn btn-green" onclick="publishToGitHub()">Publish Live to App (Push to GitHub)</button>
+      <button class="btn btn-blue" onclick="copyJsonManual()">Copy layouts.json (Manual Upload)</button>
+    </div>
+  </div>
+
+  <script>
+    let layoutsData = JSON.parse(localStorage.getItem('admin_layouts_cache')) || [
+      {
+        id: 'classic',
+        name: 'Classic Clean',
+        locked: true,
+        css: '.tpl-classic { padding: 20mm; } .tpl-classic .header { text-align: center; border-bottom: 2px solid #1e293b; padding-bottom: 12px; margin-bottom: 12px; } .tpl-classic .cv-sec-title { border-bottom: 1px solid #94a3b8; color: #1e293b; }',
+        html: '<div class="header">{{photoHTML}}<h1>{{fullName}}</h1><p style="color:#475569;font-weight:600;">{{jobTitle}}</p><p style="font-size:12px;margin-top:4px;">{{phone}} | {{email}} | {{address}}</p></div><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div>'
+      }
+    ];
+
+    function initAdmin() {
+      document.getElementById('ghUser').value = localStorage.getItem('gh_user') || '';
+      document.getElementById('ghRepo').value = localStorage.getItem('gh_repo') || '';
+      document.getElementById('ghToken').value = localStorage.getItem('gh_token') || '';
+      renderActiveList();
+    }
+
+    function saveGH() {
+      localStorage.setItem('gh_user', document.getElementById('ghUser').value.trim());
+      localStorage.setItem('gh_repo', document.getElementById('ghRepo').value.trim());
+      localStorage.setItem('gh_token', document.getElementById('ghToken').value.trim());
+    }
+
+    function generateTemplateCode() {
+      const style = document.getElementById('baseStyle').value;
+      const color = document.getElementById('themeColor').value;
+      const id = 'tpl-' + Date.now();
+      let css = '', html = '';
+
+      if (style === 'banner') {
+        css = `.${id} .top-bar { background: ${color}; color: #fff; padding: 16mm 18mm; display: flex; align-items: center; gap: 16px; } .${id} .body { padding: 14mm 18mm; } .${id} .cv-sec-title { color: ${color}; border-left: 4px solid ${color}; padding-left: 8px; }`;
+        html = `<div class="top-bar">{{photoHTML}}<div><h1>{{fullName}}</h1><p>{{jobTitle}}</p><p style="font-size:12px;margin-top:5px;">{{phone}} | {{email}} | {{address}}</p></div></div><div class="body"><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div></div>`;
+      } else if (style === 'sidebar') {
+        css = `.${id} { display: flex; min-height: 297mm; } .${id} .side { width: 34%; background: ${color}; color: #fff; padding: 16mm 10mm; } .${id} .main { width: 66%; padding: 16mm 12mm; } .${id} .side .cv-sec-title { border-bottom: 1px solid rgba(255,255,255,0.4); color: #fff; } .${id} .main .cv-sec-title { border-bottom: 2px solid ${color}; color: ${color}; } .${id} .skill-tag { background: rgba(255,255,255,0.2); color: #fff; }`;
+        html = `<div class="side"><div style="text-align:center;margin-bottom:12px;">{{photoHTML}}</div><h2>{{fullName}}</h2><p style="font-size:13px;opacity:0.9;margin-bottom:14px;">{{jobTitle}}</p><div class="cv-sec-title">Contact</div><p style="font-size:12px;">{{phone}}</p><p style="font-size:12px;">{{email}}</p><p style="font-size:12px;margin-bottom:12px;">{{address}}</p><div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div></div><div class="main"><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}</div>`;
+      } else if (style === 'bordered') {
+        css = `.${id} { padding: 18mm; border-top: 14px solid ${color}; } .${id} .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid ${color}; padding-bottom: 12px; } .${id} .cv-sec-title { color: ${color}; border-bottom: 1px solid #cbd5e1; }`;
+        html = `<div class="head"><div><h1 style="color:${color};">{{fullName}}</h1><p style="font-weight:600;">{{jobTitle}}</p><p style="font-size:12px;margin-top:4px;">{{phone}} | {{email}} | {{address}}</p></div>{{photoHTML}}</div><div class="cv-sec-title">Summary</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div>`;
+      } else {
+        css = `.${id} { padding: 20mm; } .${id} .head { text-align: center; border-bottom: 2px solid ${color}; padding-bottom: 12px; } .${id} .cv-sec-title { color: ${color}; border-bottom: 1px solid ${color}; }`;
+        html = `<div class="head">{{photoHTML}}<h1 style="color:${color};">{{fullName}}</h1><p>{{jobTitle}}</p><p style="font-size:12px;margin-top:4px;">{{phone}} | {{email}} | {{address}}</p></div><div class="cv-sec-title">Summary</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div>`;
+      }
+
+      document.getElementById('layCss').value = css;
+      document.getElementById('layHtml').value = html;
+      document.getElementById('layCss').dataset.genId = id;
+      previewNewLayout();
+    }
+
+    function previewNewLayout() {
+      const css = document.getElementById('layCss').value;
+      const html = document.getElementById('layHtml').value;
+      const classId = document.getElementById('layCss').dataset.genId || 'tpl-preview';
+      if (!html) return alert("Generate or enter HTML first.");
+
+      document.getElementById('preview-container').style.display = 'block';
+      document.getElementById('preview-style').innerHTML = `
+        .cv-sec-title { font-size: 14px; text-transform: uppercase; font-weight: 700; margin: 12px 0 6px; padding-bottom: 3px; }
+        .skill-tag { display: inline-block; background: #e2e8f0; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin: 2px; }
+        ${css}
+      `;
+      const sample = html
+        .replace(/{{fullName}}/g, 'Kasun Perera')
+        .replace(/{{jobTitle}}/g, 'Senior Executive')
+        .replace(/{{phone}}/g, '+94 77 123 4567')
+        .replace(/{{email}}/g, 'kasun@email.com')
+        .replace(/{{address}}/g, 'Colombo, Sri Lanka')
+        .replace(/{{summary}}/g, 'Experienced professional skilled in operations and management.')
+        .replace(/{{photoHTML}}/g, '')
+        .replace(/{{expHTML}}/g, '<div><h4>Manager - ABC Ltd</h4><span style="font-size:12px;color:#64748b;">2022 - Present</span></div>')
+        .replace(/{{eduHTML}}/g, '<div><h4>BSc Management</h4><span style="font-size:12px;color:#64748b;">University of Colombo</span></div>')
+        .replace(/{{skillsHTML}}/g, '<span class="skill-tag">Leadership</span><span class="skill-tag">MS Excel</span>');
+
+      const box = document.getElementById('admin-preview');
+      box.className = classId;
+      box.innerHTML = sample;
+    }
+
+    function addLayoutToList() {
+      const name = document.getElementById('layName').value.trim();
+      const locked = document.getElementById('layLocked').value === 'true';
+      const css = document.getElementById('layCss').value.trim();
+      const html = document.getElementById('layHtml').value.trim();
+      const id = document.getElementById('layCss').dataset.genId || ('tpl-' + Date.now());
+
+      if (!name || !css || !html) return alert("Please fill Layout Name and generate HTML/CSS!");
+
+      layoutsData.push({ id, name, locked, css, html });
+      localStorage.setItem('admin_layouts_cache', JSON.stringify(layoutsData));
+      document.getElementById('layName').value = '';
+      document.getElementById('layCss').value = '';
+      document.getElementById('layHtml').value = '';
+      document.getElementById('preview-container').style.display = 'none';
+      renderActiveList();
+      alert("Added to list! Now click 'Publish Live to App' below.");
+    }
+
+    function toggleLock(idx) {
+      layoutsData[idx].locked = !layoutsData[idx].locked;
+      localStorage.setItem('admin_layouts_cache', JSON.stringify(layoutsData));
+      renderActiveList();
+    }
+
+    function deleteLayout(idx) {
+      if (!confirm("Delete '" + layoutsData[idx].name + "'?")) return;
+      layoutsData.splice(idx, 1);
+      localStorage.setItem('admin_layouts_cache', JSON.stringify(layoutsData));
+      renderActiveList();
+    }
+
+    function renderActiveList() {
+      document.getElementById('count-badge').innerText = layoutsData.length + ' Layouts';
+      document.getElementById('active-list').innerHTML = layoutsData.map((l, i) => `
+        <div class="layout-item">
+          <div>
+            <strong>${l.name}</strong>
+            <span class="badge ${l.locked ? 'badge-ad' : 'badge-free'}" onclick="toggleLock(${i})" style="cursor:pointer;">
+              ${l.locked ? 'Ad-Locked (Tap to make Free)' : 'Free (Tap to Lock)'}
+            </span>
+          </div>
+          <button class="btn btn-red" onclick="deleteLayout(${i})">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    async function loadFromGitHub() {
+      const user = localStorage.getItem('gh_user');
+      const repo = localStorage.getItem('gh_repo');
+      if (!user || !repo) return alert("Enter GitHub Username and Repo first.");
+      try {
+        const res = await fetch(`https://${user}.github.io/${repo}/layouts.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("layouts.json not found yet on GitHub Pages.");
+        layoutsData = await res.json();
+        localStorage.setItem('admin_layouts_cache', JSON.stringify(layoutsData));
+        renderActiveList();
+        alert("Loaded " + layoutsData.length + " live layouts from GitHub!");
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function publishToGitHub() {
+      const user = localStorage.getItem('gh_user');
+      const repo = localStorage.getItem('gh_repo');
+      const token = localStorage.getItem('gh_token');
+      if (!user || !repo || !token) return alert("Please fill GitHub Username, Repo, and Token in Section 1.");
+
+      const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/layouts.json`;
+      let sha = null;
+
+      try {
+        const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+
+        const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(layoutsData, null, 2))));
+        const body = { message: "Update CV layouts via Admin Control Panel", content: contentBase64 };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) throw new Error("GitHub API Error: " + putRes.status);
+        alert("Published! Aluth layouts tika 1-2 minutes walin app eke live wenawa.");
+      } catch (e) {
+        alert("Publish failed: " + e.message);
+      }
+    }
+
+    function copyJsonManual() {
+      navigator.clipboard.writeText(JSON.stringify(layoutsData, null, 2));
+      alert("layouts.json copied to clipboard!");
+    }
+
+    initAdmin();
+  </script>
+</body>
+</html>
