@@ -3,18 +3,24 @@ package com.kumara.cvmaker
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.print.PrintAttributes
 import android.print.PrintManager
+import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
@@ -25,6 +31,8 @@ import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var statusBarSpacer: View
+    private lateinit var navBarSpacer: View
     private lateinit var webView: WebView
     private var rewardedAd: RewardedAd? = null
     private var pendingLayoutId: String = ""
@@ -48,18 +56,75 @@ class MainActivity : AppCompatActivity() {
         MobileAds.initialize(this) {}
         loadRewardedAd()
 
-        webView = WebView(this)
-        setContentView(webView)
+        // Universal LinearLayout: Top Status Spacer + WebView + Bottom Nav Spacer
+        val rootLayout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.MATCH_PARENT
+            )
+        }
+
+        statusBarSpacer = View(this)
+        navBarSpacer = View(this)
+
+        webView = WebView(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                0,
+                1f
+            )
+        }
+
+        rootLayout.addView(statusBarSpacer)
+        rootLayout.addView(webView)
+        rootLayout.addView(navBarSpacer)
+        setContentView(rootLayout)
+
+        // Hama Android phone ekakama (Notch, Punch-hole, Navigation bar, Keyboard) hariyatama fit wenna
+        ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { _, windowInsets ->
+            val topInsets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            val bottomInsets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.navigationBars()
+            )
+            val imeInsets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.ime()
+            )
+
+            statusBarSpacer.layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                topInsets.top
+            )
+
+            val bottomHeight = maxOf(bottomInsets.bottom, imeInsets.bottom)
+            navBarSpacer.layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                bottomHeight
+            )
+
+            windowInsets
+        }
+
+        applySystemBarTheme(false)
 
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
             allowFileAccess = true
             allowContentAccess = true
+            useWideViewPort = true
+            loadWithOverviewMode = true
+            setSupportZoom(false)
         }
+
+        webView.overScrollMode = WebView.OVER_SCROLL_NEVER
+        webView.isHorizontalScrollBarEnabled = false
 
         webView.addJavascriptInterface(AdMobBridge(), "AndroidAdMob")
         webView.addJavascriptInterface(PrintBridge(), "AndroidPrint")
+        webView.addJavascriptInterface(ThemeBridge(), "AndroidTheme")
 
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = object : WebChromeClient() {
@@ -79,6 +144,19 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.loadUrl("file:///android_asset/index.html")
+    }
+
+    @Suppress("DEPRECATION")
+    private fun applySystemBarTheme(isDark: Boolean) {
+        val barColor = if (isDark) Color.parseColor("#1C1C1E") else Color.parseColor("#F9F9FB")
+        statusBarSpacer.setBackgroundColor(barColor)
+        navBarSpacer.setBackgroundColor(barColor)
+        window.statusBarColor = barColor
+        window.navigationBarColor = barColor
+
+        val controller = WindowCompat.getInsetsController(window, window.decorView)
+        controller.isAppearanceLightStatusBars = !isDark
+        controller.isAppearanceLightNavigationBars = !isDark
     }
 
     private fun loadRewardedAd() {
@@ -128,6 +206,15 @@ class MainActivity : AppCompatActivity() {
                 val printManager = getSystemService(Context.PRINT_SERVICE) as PrintManager
                 val printAdapter = webView.createPrintDocumentAdapter("CV_Maker_Lanka")
                 printManager.print("CV_Document", printAdapter, PrintAttributes.Builder().build())
+            }
+        }
+    }
+
+    inner class ThemeBridge {
+        @JavascriptInterface
+        fun setDarkMode(isDark: Boolean) {
+            runOnUiThread {
+                applySystemBarTheme(isDark)
             }
         }
     }
