@@ -3,28 +3,51 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+def keystoreFile = file('upload-keystore.jks')
+def hasReleaseKeystore = keystoreFile.exists() &&
+        (System.getenv('KEYSTORE_PASSWORD') ?: '') != '' &&
+        (System.getenv('KEY_ALIAS') ?: '') != '' &&
+        (System.getenv('KEY_PASSWORD') ?: '') != ''
+
 android {
     namespace 'com.kumara.cvmaker'
     compileSdk 35
 
     defaultConfig {
         applicationId "com.kumara.cvmaker"
-        minSdk 24
+        minSdk 23
         targetSdk 35
         versionCode 1
         versionName "1.0"
     }
 
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+    if (hasReleaseKeystore) {
+        signingConfigs {
+            release {
+                storeFile keystoreFile
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
         }
     }
+
+    buildTypes {
+        release {
+            // Keep false for safest initial build; switch to true later if you want R8 shrinking
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseKeystore) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
     kotlinOptions {
         jvmTarget = '17'
     }
