@@ -6,14 +6,16 @@
 
     <application
         android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="CV Maker Lanka"
         android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat.Light.NoActionBar">
 
-        <!-- Google AdMob App ID (Test ID - Play Store danna kalin oyage Real ID eka danna) -->
+        <!-- Real Google AdMob App ID -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-1706345090319837~7515989249" />
 
         <activity
             android:name=".MainActivity"
