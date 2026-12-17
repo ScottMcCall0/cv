@@ -22,16 +22,154 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Generate Android & Play Store Icons
+        run: |
+          SRC_ICON=$(find . -maxdepth 1 -type f \( -iname "app_icon.png" -o -iname "app_icon.jpg" -o -iname "app_icon.jpeg" -o -iname "app_icon.webp" \) | head -n 1)
+          if [ -n "$SRC_ICON" ]; then
+            echo "Found icon: $SRC_ICON"
+            python3 -c "import PIL" 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
+            SRC_ICON="$SRC_ICON" python3 - << 'EOF'
+          import os
+          from PIL import Image, ImageDraw, ImageFilter
+
+          RESAMPLE = getattr(Image, "Resampling", Image).LANCZOS
+          src_path = os.environ["SRC_ICON"]
+          img = Image.open(src_path).convert("RGBA")
+          w, h = img.size
+          side = min(w, h)
+          left = (w - side) // 2
+          top = (h - side) // 2
+          img = img.crop((left, top, left + side, top + side))
+
+          # Play Store 512x512 PNG
+          img.resize((512, 512), RESAMPLE).convert("RGB").save("playstore_icon_512.png", "PNG")
+
+          res_dir = "app/src/main/res"
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          for folder, sz in sizes.items():
+              out_dir = os.path.join(res_dir, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              old_xml = os.path.join(out_dir, "ic_launcher.xml")
+              if os.path.exists(old_xml):
+                  os.remove(old_xml)
+              resized = img.resize((sz, sz), RESAMPLE)
+              resized.save(os.path.join(out_dir, "ic_launcher.png"), "PNG")
+
+              mask = Image.new("L", (sz * 4, sz * 4), 0)
+              draw = ImageDraw.Draw(mask)
+              draw.ellipse((0, 0, sz * 4 - 1, sz * 4 - 1), fill=255)
+              mask = mask.resize((sz, sz), RESAMPLE)
+              round_img = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+              round_img.paste(resized, (0, 0), mask)
+              round_img.save(os.path.join(out_dir, "ic_launcher_round.png"), "PNG")
+
+          # Clean up old vector icon files if present
+          for old_file in [
+              os.path.join(res_dir, "drawable", "ic_launcher_bg.xml"),
+              os.path.join(res_dir, "drawable", "ic_launcher_fg.xml"),
+          ]:
+              if os.path.exists(old_file):
+                  os.remove(old_file)
+
+          nodpi_dir = os.path.join(res_dir, "drawable-nodpi")
+          os.makedirs(nodpi_dir, exist_ok=True)
+          anydpi_dir = os.path.join(res_dir, "mipmap-anydpi-v26")
+          os.makedirs(anydpi_dir, exist_ok=True)
+
+          # Seamless 4-corner gradient background for Adaptive Icon
+          canvas_sz = 432
+          sample = img.resize((32, 32), RESAMPLE).convert("RGB")
+          c_tl = sample.getpixel((0, 0))
+          c_tr = sample.getpixel((31, 0))
+          c_bl = sample.getpixel((0, 31))
+          c_br = sample.getpixel((31, 31))
+          bg = Image.new("RGBA", (canvas_sz, canvas_sz))
+          bg_px = bg.load()
+          for y in range(canvas_sz):
+              ty = y / (canvas_sz - 1)
+              for x in range(canvas_sz):
+                  tx = x / (canvas_sz - 1)
+                  r = int((1 - tx) * (1 - ty) * c_tl[0] + tx * (1 - ty) * c_tr[0] + (1 - tx) * ty * c_bl[0] + tx * ty * c_br[0])
+                  g = int((1 - tx) * (1 - ty) * c_tl[1] + tx * (1 - ty) * c_tr[1] + (1 - tx) * ty * c_bl[1] + tx * ty * c_br[1])
+                  b = int((1 - tx) * (1 - ty) * c_tl[2] + tx * (1 - ty) * c_tr[2] + (1 - tx) * ty * c_bl[2] + tx * ty * c_br[2])
+                  bg_px[x, y] = (r, g, b, 255)
+          bg.save(os.path.join(nodpi_dir, "ic_launcher_background.png"), "PNG")
+
+          # Foreground scaled safely inside adaptive icon circle with feathered edge
+          fg_sz = 312
+          fg_src = img.resize((fg_sz, fg_sz), RESAMPLE)
+          pad = (canvas_sz - fg_sz) // 2
+          fg_mask = Image.new("L", (fg_sz, fg_sz), 0)
+          mdraw = ImageDraw.Draw(fg_mask)
+          mdraw.rectangle((28, 28, fg_sz - 28, fg_sz - 28), fill=255)
+          fg_mask = fg_mask.filter(ImageFilter.GaussianBlur(8))
+          fg_canvas = Image.new("RGBA", (canvas_sz, canvas_sz), (0, 0, 0, 0))
+          fg_canvas.paste(fg_src, (pad, pad), fg_mask)
+          fg_canvas.save(os.path.join(nodpi_dir, "ic_launcher_foreground.png"), "PNG")
+
+          adaptive_xml = """<?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@drawable/ic_launcher_background" />
+              <foreground android:drawable="@drawable/ic_launcher_foreground" />
+          </adaptive-icon>
+          """
+          with open(os.path.join(anydpi_dir, "ic_launcher.xml"), "w") as f:
+              f.write(adaptive_xml)
+          with open(os.path.join(anydpi_dir, "ic_launcher_round.xml"), "w") as f:
+              f.write(adaptive_xml)
+
+          print("Generated Android launcher icons & playstore_icon_512.png from", src_path)
+          EOF
+          else
+            echo "No app_icon image found in repo root. Skipping icon generation."
+          fi
+
+      - name: Decode Release Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > app/upload-keystore.jks
+          fi
+
       - name: Build Debug APK
         run: gradle assembleDebug
 
-      - name: Build Release AAB
-        run: gradle bundleRelease
+      - name: Build Signed Release AAB
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            gradle bundleRelease
+          fi
 
-      - name: Upload Build Files
+      - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: CV-Maker-Lanka-Build
-          path: |
-            app/build/outputs/apk/debug/app-debug.apk
-            app/build/outputs/bundle/release/app-release.aab
+          name: CV-Maker-Lanka-Debug-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: ignore
+
+      - name: Upload Play Store AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: CV-Maker-Lanka-PlayStore-AAB
+          path: app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: ignore
+
+      - name: Upload Play Store 512x512 Icon
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlayStore-Icon-512x512
+          path: playstore_icon_512.png
+          if-no-files-found: ignore
