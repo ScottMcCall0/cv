@@ -38,11 +38,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private var printWebView: WebView? = null
     private var rewardedAd: RewardedAd? = null
+    private var isLoadingAd: Boolean = false
+    private var rewardEarned: Boolean = false
     private var pendingLayoutId: String = ""
     private var fileUploadCallback: ValueCallback<Array<Uri>>? = null
 
-    // Google Test Rewarded Ad Unit ID (Oyage real ID eka dala thiyenawa nam eka methana thiyanna)
-    private val REWARDED_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917"
+    // Real Google AdMob Rewarded Ad Unit ID
+    private val REWARDED_AD_UNIT_ID = "ca-app-pub-1706345090319837/8831060011"
 
     private val fileChooserLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -56,8 +58,9 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        MobileAds.initialize(this) {}
-        loadRewardedAd()
+        MobileAds.initialize(this) {
+            runOnUiThread { loadRewardedAd() }
+        }
 
         outerContainer = FrameLayout(this).apply {
             layoutParams = FrameLayout.LayoutParams(
@@ -169,13 +172,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadRewardedAd() {
+        if (isLoadingAd || rewardedAd != null) return
+        isLoadingAd = true
         val adRequest = AdRequest.Builder().build()
         RewardedAd.load(this, REWARDED_AD_UNIT_ID, adRequest, object : RewardedAdLoadCallback() {
             override fun onAdLoaded(ad: RewardedAd) {
                 rewardedAd = ad
+                isLoadingAd = false
             }
+
             override fun onAdFailedToLoad(error: LoadAdError) {
                 rewardedAd = null
+                isLoadingAd = false
             }
         })
     }
@@ -199,7 +207,8 @@ class MainActivity : AppCompatActivity() {
     inner class AdMobBridge {
         @JavascriptInterface
         fun showRewardedAd(layoutId: String) {
-            pendingLayoutId = layoutId
+            pendingLayoutId = layoutId.replace(Regex("[^a-zA-Z0-9_-]"), "")
+            rewardEarned = false
             runOnUiThread {
                 val ad = rewardedAd
                 if (ad != null) {
@@ -207,14 +216,21 @@ class MainActivity : AppCompatActivity() {
                         override fun onAdDismissedFullScreenContent() {
                             rewardedAd = null
                             loadRewardedAd()
+                            if (rewardEarned) {
+                                rewardEarned = false
+                                webView.evaluateJavascript("window.onAdRewardEarned('$pendingLayoutId')", null)
+                            }
                         }
+
                         override fun onAdFailedToShowFullScreenContent(error: AdError) {
                             rewardedAd = null
+                            rewardEarned = false
+                            Toast.makeText(this@MainActivity, "Could not show ad. Please try again.", Toast.LENGTH_SHORT).show()
                             loadRewardedAd()
                         }
                     }
                     ad.show(this@MainActivity) {
-                        webView.evaluateJavascript("window.onAdRewardEarned('$pendingLayoutId')", null)
+                        rewardEarned = true
                     }
                 } else {
                     Toast.makeText(this@MainActivity, "Ad loading... Please tap again in a moment.", Toast.LENGTH_SHORT).show()
