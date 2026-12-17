@@ -12,6 +12,7 @@ import android.print.PrintAttributes
 import android.print.PrintManager
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -22,6 +23,7 @@ import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -41,6 +43,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var statusBarSpacer: View
     private lateinit var navBarSpacer: View
     private lateinit var webView: WebView
+    private lateinit var backCallback: OnBackPressedCallback
     private var printWebView: WebView? = null
     private var rewardedAd: RewardedAd? = null
     private var isLoadingAd: Boolean = false
@@ -70,18 +73,37 @@ class MainActivity : AppCompatActivity() {
     private val fileChooserLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        val uris = WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data)
-        fileUploadCallback?.onReceiveValue(uris)
+        val callback = fileUploadCallback
         fileUploadCallback = null
+        if (callback == null) return@registerForActivityResult
+
+        val singleUri = result.data?.data
+        val uris = try {
+            val parsed = WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data)
+            when {
+                parsed != null && parsed.isNotEmpty() -> parsed
+                result.resultCode == RESULT_OK && singleUri != null -> arrayOf(singleUri)
+                else -> null
+            }
+        } catch (e: Exception) {
+            null
+        }
+        callback.onReceiveValue(uris)
     }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        checkLegacyWebViewVersion()
+
         try {
             MobileAds.initialize(this) {
-                runOnUiThread { loadRewardedAd() }
+                runOnUiThread {
+                    if (!isFinishing && !isDestroyed) {
+                        loadRewardedAd()
+                    }
+                }
             }
         } catch (e: Exception) {
             Log.e("CVMakerAdMob", "AdMob init error: ${e.message}")
@@ -103,7 +125,7 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        // Explicit height 0 so spacers never expand and hide the WebView
+        // Explicit height 0 so spacers never expand and cover the WebView
         statusBarSpacer = View(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -173,6 +195,9 @@ class MainActivity : AppCompatActivity() {
             useWideViewPort = true
             loadWithOverviewMode = true
             setSupportZoom(false)
+            builtInZoomControls = false
+            displayZoomControls = false
+            textZoom = 100
         }
 
         webView.overScrollMode = WebView.OVER_SCROLL_NEVER
@@ -207,32 +232,104 @@ class MainActivity : AppCompatActivity() {
             ): Boolean {
                 fileUploadCallback?.onReceiveValue(null)
                 fileUploadCallback = filePathCallback
-                val intent = fileChooserParams?.createIntent() ?: Intent(Intent.ACTION_GET_CONTENT).apply {
+
+                val primaryIntent = try {
+                    fileChooserParams?.createIntent()
+                } catch (e: Exception) {
+                    null
+                } ?: Intent(Intent.ACTION_GET_CONTENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
                     type = "image/*"
                 }
-                fileChooserLauncher.launch(intent)
-                return true
+
+                return try {
+                    fileChooserLauncher.launch(primaryIntent)
+                    true
+                } catch (e: Exception) {
+                    try {
+                        val fallbackIntent = Intent(Intent.ACTION_GET_CONTENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = "image/*"
+                        }
+                        fileChooserLauncher.launch(fallbackIntent)
+                        true
+                    } catch (e2: Exception) {
+                        fileUploadCallback?.onReceiveValue(null)
+                        fileUploadCallback = null
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Could not open gallery. Please check your file manager app.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        true
+                    }
+                }
             }
         }
+
+        // Navigate back through Steps 4 -> 3 -> 2 -> 1 before exiting app
+        backCallback = object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (isFinishing || isDestroyed) return
+                try {
+                    webView.evaluateJavascript(
+                        "window.handleAndroidBack ? window.handleAndroidBack() : false"
+                    ) { result ->
+                        if (isFinishing || isDestroyed) return@evaluateJavascript
+                        if (result != "true") {
+                            isEnabled = false
+                            onBackPressedDispatcher.onBackPressed()
+                            isEnabled = true
+                        }
+                    }
+                } catch (e: Exception) {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                    isEnabled = true
+                }
+            }
+        }
+        onBackPressedDispatcher.addCallback(this, backCallback)
 
         webView.loadUrl("file:///android_asset/index.html")
     }
 
+    private fun checkLegacyWebViewVersion() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        try {
+            val pkg = WebView.getCurrentWebViewPackage() ?: return
+            val major = pkg.versionName?.substringBefore(".")?.toIntOrNull() ?: return
+            if (major in 1..69) {
+                Toast.makeText(
+                    this,
+                    "Please update Android System WebView from Play Store for best display.",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        } catch (e: Exception) {
+            // Ignore on devices without standard WebView package metadata
+        }
+    }
+
     @Suppress("DEPRECATION")
     private fun applySystemBarTheme(isDark: Boolean) {
-        val barColor = if (isDark) Color.parseColor("#1C1C1E") else Color.parseColor("#F9F9FB")
-        statusBarSpacer.setBackgroundColor(barColor)
-        navBarSpacer.setBackgroundColor(barColor)
-        window.statusBarColor = barColor
-        window.navigationBarColor = barColor
+        try {
+            val barColor = if (isDark) Color.parseColor("#1C1C1E") else Color.parseColor("#F9F9FB")
+            if (::statusBarSpacer.isInitialized) statusBarSpacer.setBackgroundColor(barColor)
+            if (::navBarSpacer.isInitialized) navBarSpacer.setBackgroundColor(barColor)
+            window.statusBarColor = barColor
+            window.navigationBarColor = barColor
 
-        val controller = WindowCompat.getInsetsController(window, window.decorView)
-        controller.isAppearanceLightStatusBars = !isDark
-        controller.isAppearanceLightNavigationBars = !isDark
+            val controller = WindowCompat.getInsetsController(window, window.decorView)
+            controller.isAppearanceLightStatusBars = !isDark
+            controller.isAppearanceLightNavigationBars = !isDark
+        } catch (e: Exception) {
+            Log.w("CVMakerTheme", "System bar theme warning: ${e.message}")
+        }
     }
 
     private fun loadRewardedAd() {
-        if (isLoadingAd || rewardedAd != null) return
+        if (isLoadingAd || rewardedAd != null || isFinishing || isDestroyed) return
         isLoadingAd = true
         try {
             val adUnitId = getActiveRewardedAdUnitId()
@@ -268,10 +365,40 @@ class MainActivity : AppCompatActivity() {
             .build()
     }
 
+    private fun cleanupPrintWebView() {
+        try {
+            printWebView?.let { old ->
+                if (::outerContainer.isInitialized) {
+                    outerContainer.removeView(old)
+                }
+                old.stopLoading()
+                old.destroy()
+            }
+        } catch (e: Exception) {
+            Log.w("CVMakerPrint", "cleanupPrintWebView warning: ${e.message}")
+        } finally {
+            printWebView = null
+        }
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+        cleanupPrintWebView()
+    }
+
     override fun onDestroy() {
-        printWebView?.destroy()
-        printWebView = null
-        webView.destroy()
+        fileUploadCallback?.onReceiveValue(null)
+        fileUploadCallback = null
+        cleanupPrintWebView()
+        if (::webView.isInitialized) {
+            try {
+                (webView.parent as? ViewGroup)?.removeView(webView)
+                webView.stopLoading()
+                webView.destroy()
+            } catch (e: Exception) {
+                Log.w("CVMakerWebView", "destroy warning: ${e.message}")
+            }
+        }
         super.onDestroy()
     }
 
@@ -281,31 +408,43 @@ class MainActivity : AppCompatActivity() {
             pendingLayoutId = layoutId.replace(Regex("[^a-zA-Z0-9_-]"), "")
             rewardEarned = false
             runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
                 val ad = rewardedAd
                 if (ad != null) {
-                    ad.fullScreenContentCallback = object : FullScreenContentCallback() {
-                        override fun onAdDismissedFullScreenContent() {
-                            rewardedAd = null
-                            loadRewardedAd()
-                            if (rewardEarned) {
+                    try {
+                        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+                            override fun onAdDismissedFullScreenContent() {
+                                rewardedAd = null
+                                loadRewardedAd()
+                                if (rewardEarned && !isFinishing && !isDestroyed && ::webView.isInitialized) {
+                                    rewardEarned = false
+                                    try {
+                                        webView.evaluateJavascript("window.onAdRewardEarned('$pendingLayoutId')", null)
+                                    } catch (e: Exception) {
+                                        Log.e("CVMakerAdMob", "evaluateJavascript error: ${e.message}")
+                                    }
+                                }
+                            }
+
+                            override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                                rewardedAd = null
                                 rewardEarned = false
-                                webView.evaluateJavascript("window.onAdRewardEarned('$pendingLayoutId')", null)
+                                Toast.makeText(
+                                    this@MainActivity,
+                                    "Ad show error (${error.code}). Please try again.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                loadRewardedAd()
                             }
                         }
-
-                        override fun onAdFailedToShowFullScreenContent(error: AdError) {
-                            rewardedAd = null
-                            rewardEarned = false
-                            Toast.makeText(
-                                this@MainActivity,
-                                "Ad show error (${error.code}). Please try again.",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                            loadRewardedAd()
+                        ad.show(this@MainActivity) {
+                            rewardEarned = true
                         }
-                    }
-                    ad.show(this@MainActivity) {
-                        rewardEarned = true
+                    } catch (e: Exception) {
+                        rewardedAd = null
+                        rewardEarned = false
+                        Toast.makeText(this@MainActivity, "Could not open ad. Retrying...", Toast.LENGTH_SHORT).show()
+                        loadRewardedAd()
                     }
                 } else {
                     if (isLoadingAd) {
@@ -332,11 +471,9 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun printCvHtml(htmlContent: String) {
             runOnUiThread {
+                if (isFinishing || isDestroyed || !::outerContainer.isInitialized) return@runOnUiThread
                 try {
-                    printWebView?.let { old ->
-                        outerContainer.removeView(old)
-                        old.destroy()
-                    }
+                    cleanupPrintWebView()
 
                     val pdfWebView = WebView(this@MainActivity).apply {
                         visibility = View.INVISIBLE
@@ -347,6 +484,7 @@ class MainActivity : AppCompatActivity() {
                             allowContentAccess = true
                             useWideViewPort = false
                             loadWithOverviewMode = false
+                            textZoom = 100
                         }
                     }
 
@@ -367,9 +505,17 @@ class MainActivity : AppCompatActivity() {
                                 if (this@MainActivity.isFinishing || this@MainActivity.isDestroyed || view !== printWebView) {
                                     return@postDelayed
                                 }
-                                val printManager = getSystemService(Context.PRINT_SERVICE) as PrintManager
-                                val printAdapter = view.createPrintDocumentAdapter("CV_Maker_Lanka")
-                                printManager.print("CV_Document", printAdapter, buildA4PrintAttributes())
+                                try {
+                                    val printManager = getSystemService(Context.PRINT_SERVICE) as? PrintManager
+                                    if (printManager == null) {
+                                        Toast.makeText(this@MainActivity, "PDF print service unavailable on this device.", Toast.LENGTH_LONG).show()
+                                        return@postDelayed
+                                    }
+                                    val printAdapter = view.createPrintDocumentAdapter("CV_Maker_Lanka")
+                                    printManager.print("CV_Document", printAdapter, buildA4PrintAttributes())
+                                } catch (e: Exception) {
+                                    Toast.makeText(this@MainActivity, "PDF Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                                }
                             }, 350)
                         }
                     }
@@ -390,9 +536,18 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun printPage() {
             runOnUiThread {
-                val printManager = getSystemService(Context.PRINT_SERVICE) as PrintManager
-                val printAdapter = webView.createPrintDocumentAdapter("CV_Maker_Lanka")
-                printManager.print("CV_Document", printAdapter, buildA4PrintAttributes())
+                if (isFinishing || isDestroyed || !::webView.isInitialized) return@runOnUiThread
+                try {
+                    val printManager = getSystemService(Context.PRINT_SERVICE) as? PrintManager
+                    if (printManager == null) {
+                        Toast.makeText(this@MainActivity, "PDF print service unavailable on this device.", Toast.LENGTH_LONG).show()
+                        return@runOnUiThread
+                    }
+                    val printAdapter = webView.createPrintDocumentAdapter("CV_Maker_Lanka")
+                    printManager.print("CV_Document", printAdapter, buildA4PrintAttributes())
+                } catch (e: Exception) {
+                    Toast.makeText(this@MainActivity, "PDF Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
@@ -401,7 +556,9 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun setDarkMode(isDark: Boolean) {
             runOnUiThread {
-                applySystemBarTheme(isDark)
+                if (!isFinishing && !isDestroyed) {
+                    applySystemBarTheme(isDark)
+                }
             }
         }
     }
