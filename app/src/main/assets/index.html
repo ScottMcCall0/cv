@@ -113,6 +113,7 @@
       display: inline-block;
       width: 46px;
       height: 26px;
+      flex-shrink: 0;
     }
     .ios-switch input {
       opacity: 0;
@@ -152,6 +153,46 @@
       background-color: #1C1C1E;
     }
 
+    /* Simple iOS Toggle (No emoji, for Declaration ON/OFF) */
+    .ios-switch-plain {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .ios-switch-plain input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ios-slider-plain {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--slider-track);
+      transition: 0.22s;
+      border-radius: 34px;
+    }
+    .ios-slider-plain:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 2px;
+      bottom: 2px;
+      background-color: #FFFFFF;
+      transition: 0.22s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .ios-switch-plain input:checked + .ios-slider-plain {
+      background-color: var(--ios-green);
+    }
+    .ios-switch-plain input:checked + .ios-slider-plain:before {
+      transform: translateX(20px);
+    }
+
     /* ================= CONTAINER & STEP VIEWS ================= */
     .container {
       width: 100%;
@@ -180,7 +221,7 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: var(--text-secondary);
-      margin: 14px 0 6px 4px;
+      margin: 16px 0 6px 4px;
     }
 
     /* ================= STEP 1: REGION SELECTOR CARDS ================= */
@@ -273,6 +314,37 @@
       line-height: 1.4;
       margin: 6px 0 10px;
       font-weight: 500;
+    }
+
+    .privacy-tip {
+      background: rgba(255, 149, 0, 0.12);
+      color: var(--ios-orange);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toggle-row-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .toggle-row-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.35;
     }
 
     .ios-card {
@@ -382,10 +454,13 @@
     .sub-card .ios-input:last-child, .sub-card .ios-textarea:last-child {
       margin-bottom: 0;
     }
+    .sub-card-has-del .ios-input:first-of-type {
+      padding-right: 40px;
+    }
     .btn-del-item {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 14px;
+      right: 14px;
       z-index: 2;
       background: rgba(255, 59, 48, 0.18);
       color: var(--ios-red);
@@ -747,10 +822,30 @@
     .cv-entry h4 { font-size: 14px; font-weight: 700; }
     .cv-entry span { font-size: 12px; color: #64748b; }
     .cv-entry p { font-size: 13px; margin-top: 3px; line-height: 1.4; }
+    .cv-entry-link { display: block; font-size: 11.5px; color: #0284c7; margin-top: 2px; word-break: break-all; }
     .skill-tag { display: inline-block; background: #e2e8f0; color: #1e293b; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin: 2px; }
     .cv-bio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 14px; font-size: 12.5px; margin-top: 4px; }
     .cv-ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 6px; }
-    .cv-ref-item { font-size: 12.5px; line-height: 1.4; }
+    .cv-ref-item { font-size: 12.5px; line-height: 1.4; word-break: break-word; }
+    .cv-hobbies-text { font-size: 12.5px; line-height: 1.45; color: #334155; margin-top: 2px; }
+    .cv-decl-box {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 11.5px;
+      color: #334155;
+      line-height: 1.45;
+      font-style: italic;
+    }
+    .cv-decl-meta {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 11.5px;
+      color: #0f172a;
+    }
 
     /* CV Visual Percentage Progress Bars */
     .cv-bars-wrap {
@@ -829,7 +924,7 @@
           <div class="region-flag">🇱🇰</div>
           <div class="region-info">
             <h3>Sri Lanka (Local Jobs)</h3>
-            <p>Includes Photo, NIC, DOB, Civil Status, O/L & A/L results, and Referees.</p>
+            <p>Includes Photo, NIC, optional TIN, DOB, Civil Status, O/L & A/L results, Driving License, Referees & Declaration.</p>
           </div>
           <div class="region-radio">✓</div>
         </div>
@@ -838,7 +933,7 @@
           <div class="region-flag">🇦🇪</div>
           <div class="region-info">
             <h3>Middle East (UAE, Qatar, Saudi, Oman)</h3>
-            <p>Includes Photo, Nationality, Age/DOB, Passport, Visa Status & Driving License.</p>
+            <p>Includes Photo, Nationality, Age/DOB, Passport & Expiry, Visa Status, Driving License & Expected Salary.</p>
           </div>
           <div class="region-radio">✓</div>
         </div>
@@ -847,7 +942,7 @@
           <div class="region-flag">🇨🇦</div>
           <div class="region-info">
             <h3>Canada / Australia / UK / Europe</h3>
-            <p>International ATS standard (Automatically hides Photo, NIC, DOB & Marital Status).</p>
+            <p>International ATS standard (Automatically hides Photo, NIC, TIN, DOB, Marital Status, Referees & Declaration).</p>
           </div>
           <div class="region-radio">✓</div>
         </div>
@@ -856,7 +951,7 @@
           <div class="region-flag">🌍</div>
           <div class="region-info">
             <h3>International / General</h3>
-            <p>Flexible global format with optional photo, personal details & referees.</p>
+            <p>Flexible global format with optional photo, personal details, work authorization & referees.</p>
           </div>
           <div class="region-radio">✓</div>
         </div>
@@ -897,6 +992,10 @@
           <label>Phone Number</label>
           <input type="tel" class="ios-input" id="phone" placeholder="e.g. +94 77 123 4567" oninput="saveDetails()" />
         </div>
+        <div class="field-row" id="row-whatsapp">
+          <label>WhatsApp Number (Optional — if different)</label>
+          <input type="tel" class="ios-input" id="whatsapp" placeholder="e.g. +94 71 987 6543" oninput="saveDetails()" />
+        </div>
         <div class="field-row">
           <label>Email Address</label>
           <input type="email" class="ios-input" id="email" placeholder="e.g. kasun@email.com" oninput="saveDetails()" />
@@ -906,12 +1005,12 @@
           <input type="text" class="ios-input" id="address" placeholder="e.g. Colombo, Sri Lanka" oninput="saveDetails()" />
         </div>
         <div class="field-row">
-          <label>LinkedIn / Portfolio Link</label>
+          <label>LinkedIn / Portfolio / Website (Optional)</label>
           <input type="url" class="ios-input" id="linkedin" placeholder="e.g. linkedin.com/in/kasun" oninput="saveDetails()" />
         </div>
         <div class="field-row">
           <label>Career Summary / Objective</label>
-          <textarea class="ios-textarea" id="summary" placeholder="Write a short summary about your background..." oninput="saveDetails()"></textarea>
+          <textarea class="ios-textarea" id="summary" placeholder="Write a short summary about your background and career goal..." oninput="saveDetails()"></textarea>
         </div>
       </div>
 
@@ -930,7 +1029,7 @@
       <div class="section-header">Education & Qualifications</div>
       <div class="ios-card">
         <div id="edu-list"></div>
-        <button type="button" class="btn-add-row" onclick="addEducation()">+ Add Education / Course</button>
+        <button type="button" class="btn-add-row" onclick="addEducation()">+ Add Education / Degree</button>
       </div>
 
       <!-- Sri Lanka O/L & A/L Section -->
@@ -940,6 +1039,20 @@
           <div id="exam-list"></div>
           <button type="button" class="btn-add-row" onclick="addExam()">+ Add O/L or A/L Result</button>
         </div>
+      </div>
+
+      <!-- Certifications & Short Courses -->
+      <div class="section-header">Certifications & Short Courses (Optional)</div>
+      <div class="ios-card">
+        <div id="cert-list"></div>
+        <button type="button" class="btn-add-row" onclick="addCert()">+ Add Certificate / Course</button>
+      </div>
+
+      <!-- Projects & Key Achievements -->
+      <div class="section-header">Projects & Key Achievements (Optional)</div>
+      <div class="ios-card">
+        <div id="proj-list"></div>
+        <button type="button" class="btn-add-row" onclick="addProject()">+ Add Project / Achievement</button>
       </div>
 
       <!-- Skills with Draggable Percentage Sliders -->
@@ -956,12 +1069,55 @@
         <button type="button" class="btn-add-row" onclick="addLanguage()">+ Add Language</button>
       </div>
 
+      <!-- Extra-Curricular Activities / Volunteering -->
+      <div class="section-header" id="act-heading">Extra-Curricular Activities & Volunteering (Optional)</div>
+      <div class="ios-card">
+        <div id="act-list"></div>
+        <button type="button" class="btn-add-row" id="act-add-btn" onclick="addActivity()">+ Add Activity / Volunteering</button>
+      </div>
+
+      <!-- Hobbies & Interests -->
+      <div class="section-header">Hobbies & Interests (Optional)</div>
+      <div class="ios-card">
+        <div class="field-row">
+          <label>Hobbies / Interests (Leave blank to hide)</label>
+          <input type="text" class="ios-input" id="hobbies" placeholder="e.g. Reading, Cricket, Photography, Traveling" oninput="saveDetails()" />
+        </div>
+      </div>
+
       <!-- Referees Section (Hidden for Western) -->
       <div id="card-referees-wrap">
         <div class="section-header">Non-Related Referees</div>
         <div class="ios-card">
           <div id="ref-list"></div>
           <button type="button" class="btn-add-row" onclick="addReferee()">+ Add Referee</button>
+        </div>
+      </div>
+
+      <!-- Declaration Toggle (Hidden for Western, Default OFF) -->
+      <div id="card-decl-wrap">
+        <div class="section-header">Declaration (Optional)</div>
+        <div class="ios-card">
+          <div class="toggle-row">
+            <div class="toggle-row-text">
+              <strong>Add Declaration at Bottom</strong>
+              <span>"I hereby certify that the above information is true and accurate..."</span>
+            </div>
+            <label class="ios-switch-plain" aria-label="Toggle Declaration">
+              <input type="checkbox" id="declEnabled" onchange="toggleDeclFields(this.checked, true)" />
+              <span class="ios-slider-plain"></span>
+            </label>
+          </div>
+          <div id="decl-extra-fields" style="display:none;margin-top:12px;">
+            <div class="field-row">
+              <label>Place / City (Optional)</label>
+              <input type="text" class="ios-input" id="declPlace" placeholder="e.g. Colombo" oninput="saveDetails()" />
+            </div>
+            <div class="field-row">
+              <label>Date (Optional)</label>
+              <input type="text" class="ios-input" id="declDate" placeholder="e.g. 2026-12-17" oninput="saveDetails()" />
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1021,6 +1177,15 @@
       }
     ];
 
+    function safeJsonParse(raw, fallback) {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed == null ? fallback : parsed;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
     function normalizeLayouts(list) {
       return list.map((item, idx) => {
         const baseId = (item.id || 'tpl').replace(/[^a-zA-Z0-9_-]/g, '');
@@ -1032,12 +1197,14 @@
       });
     }
 
-    let LAYOUTS = normalizeLayouts(JSON.parse(localStorage.getItem('cached_remote_layouts')) || DEFAULT_LAYOUTS);
+    const cachedRemote = safeJsonParse(localStorage.getItem('cached_remote_layouts'), null);
+    let LAYOUTS = normalizeLayouts(Array.isArray(cachedRemote) && cachedRemote.length ? cachedRemote : DEFAULT_LAYOUTS);
     let currentStep = 1;
     let selectedLayoutUid = localStorage.getItem('selected_layout_uid') || LAYOUTS[0]._uid;
 
     function loadInitialCvData() {
-      const saved = JSON.parse(localStorage.getItem('cv_data_v2')) || {};
+      const saved = safeJsonParse(localStorage.getItem('cv_data_v2'), {});
+
       let skillsList = saved.skillsList;
       if (!Array.isArray(skillsList)) {
         if (typeof saved.skills === 'string' && saved.skills.trim()) {
@@ -1064,24 +1231,50 @@
         fullName: saved.fullName || '',
         jobTitle: saved.jobTitle || '',
         phone: saved.phone || '',
+        whatsapp: saved.whatsapp || '',
         email: saved.email || '',
         address: saved.address || '',
         linkedin: saved.linkedin || '',
         summary: saved.summary || '',
         dob: saved.dob || '',
         nic: saved.nic || '',
+        tin: saved.tin || '',
         gender: saved.gender || '',
         civilStatus: saved.civilStatus || '',
         nationality: saved.nationality || '',
         passport: saved.passport || '',
+        passportExpiry: saved.passportExpiry || '',
         visaStatus: saved.visaStatus || '',
         drivingLicense: saved.drivingLicense || '',
-        experiences: Array.isArray(saved.experiences) && saved.experiences.length ? saved.experiences : [{ role: '', company: '', year: '', desc: '' }],
-        educations: Array.isArray(saved.educations) && saved.educations.length ? saved.educations : [{ degree: '', school: '', year: '' }],
-        exams: Array.isArray(saved.exams) && saved.exams.length ? saved.exams : [{ level: '', school: '', year: '', results: '' }],
+        noticePeriod: saved.noticePeriod || '',
+        expectedSalary: saved.expectedSalary || '',
+        hobbies: saved.hobbies || '',
+        declEnabled: Boolean(saved.declEnabled),
+        declPlace: saved.declPlace || '',
+        declDate: saved.declDate || '',
+        experiences: Array.isArray(saved.experiences) && saved.experiences.length
+          ? saved.experiences.map(e => ({ role: e.role || '', company: e.company || '', location: e.location || '', year: e.year || '', desc: e.desc || '' }))
+          : [{ role: '', company: '', location: '', year: '', desc: '' }],
+        educations: Array.isArray(saved.educations) && saved.educations.length
+          ? saved.educations.map(e => ({ degree: e.degree || '', school: e.school || '', year: e.year || '', grade: e.grade || '' }))
+          : [{ degree: '', school: '', year: '', grade: '' }],
+        exams: Array.isArray(saved.exams) && saved.exams.length
+          ? saved.exams.map(x => ({ level: x.level || '', school: x.school || '', year: x.year || '', results: x.results || '' }))
+          : [{ level: '', school: '', year: '', results: '' }],
+        certs: Array.isArray(saved.certs) && saved.certs.length
+          ? saved.certs.map(c => ({ name: c.name || '', issuer: c.issuer || '', year: c.year || '', credId: c.credId || '' }))
+          : [{ name: '', issuer: '', year: '', credId: '' }],
+        projects: Array.isArray(saved.projects) && saved.projects.length
+          ? saved.projects.map(p => ({ title: p.title || '', role: p.role || '', year: p.year || '', link: p.link || '', desc: p.desc || '' }))
+          : [{ title: '', role: '', year: '', link: '', desc: '' }],
         skillsList: skillsList,
         languagesList: languagesList,
-        referees: Array.isArray(saved.referees) && saved.referees.length ? saved.referees : [{ name: '', role: '', org: '', phone: '' }]
+        activities: Array.isArray(saved.activities) && saved.activities.length
+          ? saved.activities.map(a => ({ title: a.title || '', org: a.org || '', year: a.year || '', desc: a.desc || '' }))
+          : [{ title: '', org: '', year: '', desc: '' }],
+        referees: Array.isArray(saved.referees) && saved.referees.length
+          ? saved.referees.map(r => ({ name: r.name || '', role: r.role || '', org: r.org || '', phone: r.phone || '', email: r.email || '' }))
+          : [{ name: '', role: '', org: '', phone: '', email: '' }]
       };
     }
 
@@ -1101,10 +1294,16 @@
       document.getElementById('fullName').value = cvData.fullName;
       document.getElementById('jobTitle').value = cvData.jobTitle;
       document.getElementById('phone').value = cvData.phone;
+      document.getElementById('whatsapp').value = cvData.whatsapp;
       document.getElementById('email').value = cvData.email;
       document.getElementById('address').value = cvData.address;
       document.getElementById('linkedin').value = cvData.linkedin;
       document.getElementById('summary').value = cvData.summary;
+      document.getElementById('hobbies').value = cvData.hobbies;
+      document.getElementById('declEnabled').checked = cvData.declEnabled;
+      document.getElementById('declPlace').value = cvData.declPlace;
+      document.getElementById('declDate').value = cvData.declDate;
+      toggleDeclFields(cvData.declEnabled, false);
       updatePhotoThumb();
 
       selectRegion(cvData.region, false);
@@ -1122,6 +1321,13 @@
       if (window.AndroidTheme && typeof window.AndroidTheme.setDarkMode === 'function') {
         window.AndroidTheme.setDarkMode(isDark);
       }
+    }
+
+    function toggleDeclFields(enabled, shouldSave = true) {
+      cvData.declEnabled = Boolean(enabled);
+      const wrap = document.getElementById('decl-extra-fields');
+      if (wrap) wrap.style.display = enabled ? 'block' : 'none';
+      if (shouldSave) saveDetails();
     }
 
     function escapeRegExp(str) {
@@ -1179,6 +1385,15 @@
       }
     }
 
+    // ================= ESCAPING HELPERS =================
+    function esc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function escAttr(str) {
+      return esc(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     // ================= STEP 1: REGION CONFIGURATION =================
     function selectRegion(region, save = true) {
       cvData.region = region;
@@ -1187,63 +1402,47 @@
       });
 
       const photoWrap = document.getElementById('card-photo-wrap');
+      const whatsappRow = document.getElementById('row-whatsapp');
       const bioWrap = document.getElementById('card-biodata-wrap');
       const bioHeading = document.getElementById('biodata-heading');
       const bioFields = document.getElementById('biodata-fields');
       const examsWrap = document.getElementById('card-exams-wrap');
       const refWrap = document.getElementById('card-referees-wrap');
+      const declWrap = document.getElementById('card-decl-wrap');
+      const actHeading = document.getElementById('act-heading');
+      const actAddBtn = document.getElementById('act-add-btn');
       const banner = document.getElementById('region-banner');
 
       if (region === 'western') {
         photoWrap.style.display = 'none';
+        whatsappRow.style.display = 'none';
         bioWrap.style.display = 'none';
         examsWrap.style.display = 'none';
         refWrap.style.display = 'none';
-        banner.innerHTML = `<div class="ats-notice">🇨🇦 🇦🇺 🇬🇧 <b>Canada / Australia / UK Mode:</b> Photo, NIC, Age/DOB, Marital Status & Referees are hidden to meet Western ATS hiring standards.</div>`;
+        declWrap.style.display = 'none';
+        actHeading.innerText = "Volunteering & Leadership (Optional)";
+        actAddBtn.innerText = "+ Add Volunteering / Leadership";
+        banner.innerHTML = `<div class="ats-notice">🇨🇦 🇦🇺 🇬🇧 <b>Canada / Australia / UK Mode:</b> Photo, WhatsApp, NIC, TIN, Age/DOB, Marital Status, Referees & Declaration are hidden to meet Western ATS hiring standards.</div>`;
       } else if (region === 'middleeast') {
         photoWrap.style.display = 'block';
+        whatsappRow.style.display = 'block';
         bioWrap.style.display = 'block';
         examsWrap.style.display = 'none';
         refWrap.style.display = 'block';
-        banner.innerHTML = `<div class="ats-notice">🇦🇪 🇶🇦 🇸🇦 <b>Middle East Mode:</b> Includes Photo, Nationality, Passport & Visa Status fields.</div>`;
+        declWrap.style.display = 'block';
+        actHeading.innerText = "Extra-Curricular Activities & Volunteering (Optional)";
+        actAddBtn.innerText = "+ Add Activity / Volunteering";
+        banner.innerHTML = `<div class="ats-notice">🇦🇪 🇶🇦 🇸🇦 <b>Middle East Mode:</b> Includes Photo, Nationality, Passport & Expiry, Visa Status, Driving License & Expected Salary. Leave any field blank to hide it.</div>`;
         bioHeading.innerText = "Personal & Visa Details";
         bioFields.innerHTML = `
+          <div class="privacy-tip">Privacy Note: Only include Passport Number or Expected Salary when requested by a trusted employer or agency. Leave blank to hide them.</div>
           <div class="field-row">
             <label>Nationality</label>
-            <input type="text" class="ios-input" id="nationality" placeholder="e.g. Sri Lankan" value="${cvData.nationality || ''}" oninput="saveDetails()" />
+            <input type="text" class="ios-input" id="nationality" placeholder="e.g. Sri Lankan" value="${escAttr(cvData.nationality)}" oninput="saveDetails()" />
           </div>
           <div class="field-row">
             <label>Date of Birth / Age</label>
-            <input type="text" class="ios-input" id="dob" placeholder="e.g. 1998-05-14 (28 Years)" value="${cvData.dob || ''}" oninput="saveDetails()" />
-          </div>
-          <div class="field-row">
-            <label>Passport Number</label>
-            <input type="text" class="ios-input" id="passport" placeholder="e.g. N1234567" value="${cvData.passport || ''}" oninput="saveDetails()" />
-          </div>
-          <div class="field-row">
-            <label>Visa Status / Availability</label>
-            <input type="text" class="ios-input" id="visaStatus" placeholder="e.g. Visit Visa / Ready to Join Immediately" value="${cvData.visaStatus || ''}" oninput="saveDetails()" />
-          </div>
-          <div class="field-row">
-            <label>Driving License</label>
-            <input type="text" class="ios-input" id="drivingLicense" placeholder="e.g. UAE / Sri Lanka Light Vehicle" value="${cvData.drivingLicense || ''}" oninput="saveDetails()" />
-          </div>
-        `;
-      } else if (region === 'srilanka') {
-        photoWrap.style.display = 'block';
-        bioWrap.style.display = 'block';
-        examsWrap.style.display = 'block';
-        refWrap.style.display = 'block';
-        banner.innerHTML = `<div class="ats-notice">🇱🇰 <b>Sri Lanka Mode:</b> Includes NIC, DOB, O/L & A/L Results, and Referees. Leave any field blank to hide it from your CV.</div>`;
-        bioHeading.innerText = "Personal Bio-Data";
-        bioFields.innerHTML = `
-          <div class="field-row">
-            <label>Date of Birth</label>
-            <input type="text" class="ios-input" id="dob" placeholder="e.g. 1999.08.15" value="${cvData.dob || ''}" oninput="saveDetails()" />
-          </div>
-          <div class="field-row">
-            <label>NIC Number</label>
-            <input type="text" class="ios-input" id="nic" placeholder="e.g. 992281234V" value="${cvData.nic || ''}" oninput="saveDetails()" />
+            <input type="text" class="ios-input" id="dob" placeholder="e.g. 1998-05-14 (28 Years)" value="${escAttr(cvData.dob)}" oninput="saveDetails()" />
           </div>
           <div class="field-row">
             <label>Gender</label>
@@ -1261,22 +1460,121 @@
               <option value="Married" ${cvData.civilStatus === 'Married' ? 'selected' : ''}>Married</option>
             </select>
           </div>
+          <div class="field-row">
+            <label>Passport Number (Optional)</label>
+            <input type="text" class="ios-input" id="passport" placeholder="Leave blank if not required" value="${escAttr(cvData.passport)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Passport Expiry Date (Optional)</label>
+            <input type="text" class="ios-input" id="passportExpiry" placeholder="e.g. 2031-08-15" value="${escAttr(cvData.passportExpiry)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Visa Status / Availability</label>
+            <input type="text" class="ios-input" id="visaStatus" placeholder="e.g. Visit Visa / Ready to Join Immediately" value="${escAttr(cvData.visaStatus)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Driving License (Optional)</label>
+            <input type="text" class="ios-input" id="drivingLicense" placeholder="e.g. UAE / Sri Lanka Light Vehicle" value="${escAttr(cvData.drivingLicense)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Notice Period / Availability (Optional)</label>
+            <input type="text" class="ios-input" id="noticePeriod" placeholder="e.g. Immediately / 1 Month Notice" value="${escAttr(cvData.noticePeriod)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Expected Salary (Optional)</label>
+            <input type="text" class="ios-input" id="expectedSalary" placeholder="Leave blank unless requested" value="${escAttr(cvData.expectedSalary)}" oninput="saveDetails()" />
+          </div>
+        `;
+      } else if (region === 'srilanka') {
+        photoWrap.style.display = 'block';
+        whatsappRow.style.display = 'block';
+        bioWrap.style.display = 'block';
+        examsWrap.style.display = 'block';
+        refWrap.style.display = 'block';
+        declWrap.style.display = 'block';
+        actHeading.innerText = "Extra-Curricular Activities & Volunteering (Optional)";
+        actAddBtn.innerText = "+ Add Activity / Volunteering";
+        banner.innerHTML = `<div class="ats-notice">🇱🇰 <b>Sri Lanka Mode:</b> Includes NIC, optional TIN, DOB, Driving License, O/L & A/L Results, and Referees. Leave any field blank to hide it from your CV.</div>`;
+        bioHeading.innerText = "Personal Bio-Data";
+        bioFields.innerHTML = `
+          <div class="privacy-tip">Privacy Note: Avoid sharing NIC or TIN numbers on public job portals—leave them blank unless specifically requested by the employer.</div>
+          <div class="field-row">
+            <label>Date of Birth</label>
+            <input type="text" class="ios-input" id="dob" placeholder="e.g. 1999.08.15" value="${escAttr(cvData.dob)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>NIC Number (Optional)</label>
+            <input type="text" class="ios-input" id="nic" placeholder="e.g. 992281234V or 199922801234" value="${escAttr(cvData.nic)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>TIN Number (Optional)</label>
+            <input type="text" class="ios-input" id="tin" placeholder="Leave blank if you don't want it on your CV" value="${escAttr(cvData.tin)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Gender</label>
+            <select class="ios-select" id="gender" onchange="saveDetails()">
+              <option value="" ${!cvData.gender ? 'selected' : ''}>Leave Blank</option>
+              <option value="Male" ${cvData.gender === 'Male' ? 'selected' : ''}>Male</option>
+              <option value="Female" ${cvData.gender === 'Female' ? 'selected' : ''}>Female</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label>Civil Status</label>
+            <select class="ios-select" id="civilStatus" onchange="saveDetails()">
+              <option value="" ${!cvData.civilStatus ? 'selected' : ''}>Leave Blank</option>
+              <option value="Single" ${cvData.civilStatus === 'Single' ? 'selected' : ''}>Single</option>
+              <option value="Married" ${cvData.civilStatus === 'Married' ? 'selected' : ''}>Married</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label>Nationality (Optional)</label>
+            <input type="text" class="ios-input" id="nationality" placeholder="e.g. Sri Lankan" value="${escAttr(cvData.nationality)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Driving License (Optional)</label>
+            <input type="text" class="ios-input" id="drivingLicense" placeholder="e.g. Light Vehicle / Motorcycle" value="${escAttr(cvData.drivingLicense)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Notice Period / Availability (Optional)</label>
+            <input type="text" class="ios-input" id="noticePeriod" placeholder="e.g. Immediately / 1 Month Notice" value="${escAttr(cvData.noticePeriod)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Expected Salary (Optional)</label>
+            <input type="text" class="ios-input" id="expectedSalary" placeholder="Leave blank unless requested" value="${escAttr(cvData.expectedSalary)}" oninput="saveDetails()" />
+          </div>
         `;
       } else {
+        // international
         photoWrap.style.display = 'block';
+        whatsappRow.style.display = 'block';
         bioWrap.style.display = 'block';
         examsWrap.style.display = 'none';
         refWrap.style.display = 'block';
+        declWrap.style.display = 'block';
+        actHeading.innerText = "Extra-Curricular Activities & Volunteering (Optional)";
+        actAddBtn.innerText = "+ Add Activity / Volunteering";
         banner.innerHTML = `<div class="ats-notice">🌍 <b>International Mode:</b> Flexible global CV. Only filled fields will appear on your CV.</div>`;
         bioHeading.innerText = "Additional Details (Optional)";
         bioFields.innerHTML = `
           <div class="field-row">
             <label>Nationality</label>
-            <input type="text" class="ios-input" id="nationality" placeholder="e.g. Sri Lankan" value="${cvData.nationality || ''}" oninput="saveDetails()" />
+            <input type="text" class="ios-input" id="nationality" placeholder="e.g. Sri Lankan" value="${escAttr(cvData.nationality)}" oninput="saveDetails()" />
           </div>
           <div class="field-row">
             <label>Date of Birth</label>
-            <input type="text" class="ios-input" id="dob" placeholder="e.g. 15 Aug 1999" value="${cvData.dob || ''}" oninput="saveDetails()" />
+            <input type="text" class="ios-input" id="dob" placeholder="e.g. 15 Aug 1999" value="${escAttr(cvData.dob)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Work Authorization / Visa (Optional)</label>
+            <input type="text" class="ios-input" id="visaStatus" placeholder="e.g. Open to Relocation / Work Permit" value="${escAttr(cvData.visaStatus)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Driving License (Optional)</label>
+            <input type="text" class="ios-input" id="drivingLicense" placeholder="e.g. Valid International / Light Vehicle" value="${escAttr(cvData.drivingLicense)}" oninput="saveDetails()" />
+          </div>
+          <div class="field-row">
+            <label>Notice Period / Availability (Optional)</label>
+            <input type="text" class="ios-input" id="noticePeriod" placeholder="e.g. Immediately / 2 Weeks" value="${escAttr(cvData.noticePeriod)}" oninput="saveDetails()" />
           </div>
         `;
       }
@@ -1388,31 +1686,54 @@
 
     function renderFormLists() {
       document.getElementById('exp-list').innerHTML = cvData.experiences.map((item, i) => `
-        <div class="sub-card">
+        <div class="sub-card ${cvData.experiences.length > 1 ? 'sub-card-has-del' : ''}">
           ${cvData.experiences.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeExp(${i})">✕</button>` : ''}
-          <input type="text" class="ios-input" placeholder="Job Title (e.g. Sales Executive)" value="${item.role || ''}" oninput="updateExp(${i}, 'role', this.value)" />
-          <input type="text" class="ios-input" placeholder="Company Name" value="${item.company || ''}" oninput="updateExp(${i}, 'company', this.value)" />
-          <input type="text" class="ios-input" placeholder="Duration (e.g. 2022 - Present)" value="${item.year || ''}" oninput="updateExp(${i}, 'year', this.value)" />
-          <textarea class="ios-textarea" placeholder="Key responsibilities..." oninput="updateExp(${i}, 'desc', this.value)">${item.desc || ''}</textarea>
+          <input type="text" class="ios-input" placeholder="Job Title (e.g. Sales Executive)" value="${escAttr(item.role)}" oninput="updateExp(${i}, 'role', this.value)" />
+          <input type="text" class="ios-input" placeholder="Company Name" value="${escAttr(item.company)}" oninput="updateExp(${i}, 'company', this.value)" />
+          <input type="text" class="ios-input" placeholder="Location (Optional, e.g. Colombo / Dubai)" value="${escAttr(item.location)}" oninput="updateExp(${i}, 'location', this.value)" />
+          <input type="text" class="ios-input" placeholder="Duration (e.g. 2022 - Present)" value="${escAttr(item.year)}" oninput="updateExp(${i}, 'year', this.value)" />
+          <textarea class="ios-textarea" placeholder="Key responsibilities & achievements..." oninput="updateExp(${i}, 'desc', this.value)">${esc(item.desc)}</textarea>
         </div>
       `).join('');
 
       document.getElementById('edu-list').innerHTML = cvData.educations.map((item, i) => `
-        <div class="sub-card">
+        <div class="sub-card ${cvData.educations.length > 1 ? 'sub-card-has-del' : ''}">
           ${cvData.educations.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeEdu(${i})">✕</button>` : ''}
-          <input type="text" class="ios-input" placeholder="Degree / Diploma / Course" value="${item.degree || ''}" oninput="updateEdu(${i}, 'degree', this.value)" />
-          <input type="text" class="ios-input" placeholder="University / Institute / School" value="${item.school || ''}" oninput="updateEdu(${i}, 'school', this.value)" />
-          <input type="text" class="ios-input" placeholder="Year (e.g. 2023)" value="${item.year || ''}" oninput="updateEdu(${i}, 'year', this.value)" />
+          <input type="text" class="ios-input" placeholder="Degree / Diploma / Qualification" value="${escAttr(item.degree)}" oninput="updateEdu(${i}, 'degree', this.value)" />
+          <input type="text" class="ios-input" placeholder="University / Institute / School" value="${escAttr(item.school)}" oninput="updateEdu(${i}, 'school', this.value)" />
+          <input type="text" class="ios-input" placeholder="Year (e.g. 2023 or 2020 - 2023)" value="${escAttr(item.year)}" oninput="updateEdu(${i}, 'year', this.value)" />
+          <input type="text" class="ios-input" placeholder="Grade / GPA / Class (Optional, e.g. Distinction)" value="${escAttr(item.grade)}" oninput="updateEdu(${i}, 'grade', this.value)" />
         </div>
       `).join('');
 
       document.getElementById('exam-list').innerHTML = cvData.exams.map((item, i) => `
-        <div class="sub-card">
+        <div class="sub-card ${cvData.exams.length > 1 ? 'sub-card-has-del' : ''}">
           ${cvData.exams.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeExam(${i})">✕</button>` : ''}
-          <input type="text" class="ios-input" placeholder="Exam (e.g. G.C.E. A/L - Commerce Stream)" value="${item.level || ''}" oninput="updateExam(${i}, 'level', this.value)" />
-          <input type="text" class="ios-input" placeholder="School Attended" value="${item.school || ''}" oninput="updateExam(${i}, 'school', this.value)" />
-          <input type="text" class="ios-input" placeholder="Year (e.g. 2022)" value="${item.year || ''}" oninput="updateExam(${i}, 'year', this.value)" />
-          <textarea class="ios-textarea" placeholder="Subjects & Grades (e.g. Accounting - A, Economics - B, Business Studies - A)" oninput="updateExam(${i}, 'results', this.value)">${item.results || ''}</textarea>
+          <input type="text" class="ios-input" placeholder="Exam (e.g. G.C.E. A/L - Commerce Stream)" value="${escAttr(item.level)}" oninput="updateExam(${i}, 'level', this.value)" />
+          <input type="text" class="ios-input" placeholder="School Attended" value="${escAttr(item.school)}" oninput="updateExam(${i}, 'school', this.value)" />
+          <input type="text" class="ios-input" placeholder="Year (e.g. 2022)" value="${escAttr(item.year)}" oninput="updateExam(${i}, 'year', this.value)" />
+          <textarea class="ios-textarea" placeholder="Subjects & Grades (e.g. Accounting - A, Economics - B, Business Studies - A)" oninput="updateExam(${i}, 'results', this.value)">${esc(item.results)}</textarea>
+        </div>
+      `).join('');
+
+      document.getElementById('cert-list').innerHTML = cvData.certs.map((item, i) => `
+        <div class="sub-card ${cvData.certs.length > 1 ? 'sub-card-has-del' : ''}">
+          ${cvData.certs.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeCert(${i})">✕</button>` : ''}
+          <input type="text" class="ios-input" placeholder="Certificate / Course (e.g. NVQ Level 4, IELTS, First Aid)" value="${escAttr(item.name)}" oninput="updateCert(${i}, 'name', this.value)" />
+          <input type="text" class="ios-input" placeholder="Issuing Institute / Organization" value="${escAttr(item.issuer)}" oninput="updateCert(${i}, 'issuer', this.value)" />
+          <input type="text" class="ios-input" placeholder="Year (Optional, e.g. 2024)" value="${escAttr(item.year)}" oninput="updateCert(${i}, 'year', this.value)" />
+          <input type="text" class="ios-input" placeholder="Certificate / License ID (Optional)" value="${escAttr(item.credId)}" oninput="updateCert(${i}, 'credId', this.value)" />
+        </div>
+      `).join('');
+
+      document.getElementById('proj-list').innerHTML = cvData.projects.map((item, i) => `
+        <div class="sub-card ${cvData.projects.length > 1 ? 'sub-card-has-del' : ''}">
+          ${cvData.projects.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeProject(${i})">✕</button>` : ''}
+          <input type="text" class="ios-input" placeholder="Project / Achievement Title" value="${escAttr(item.title)}" oninput="updateProject(${i}, 'title', this.value)" />
+          <input type="text" class="ios-input" placeholder="Role or Type (Optional, e.g. Team Lead / Award)" value="${escAttr(item.role)}" oninput="updateProject(${i}, 'role', this.value)" />
+          <input type="text" class="ios-input" placeholder="Year (Optional, e.g. 2025)" value="${escAttr(item.year)}" oninput="updateProject(${i}, 'year', this.value)" />
+          <input type="url" class="ios-input" placeholder="Link / URL (Optional)" value="${escAttr(item.link)}" oninput="updateProject(${i}, 'link', this.value)" />
+          <textarea class="ios-textarea" placeholder="Short description or key result..." oninput="updateProject(${i}, 'desc', this.value)">${esc(item.desc)}</textarea>
         </div>
       `).join('');
 
@@ -1421,7 +1742,7 @@
         return `
           <div class="sub-card">
             <div class="slider-card-header">
-              <input type="text" class="ios-input" placeholder="Skill (e.g. MS Office, Accounting)" value="${item.name || ''}" oninput="updateSkillName(${i}, this.value)" />
+              <input type="text" class="ios-input" placeholder="Skill (e.g. MS Office, Accounting)" value="${escAttr(item.name)}" oninput="updateSkillName(${i}, this.value)" />
               ${cvData.skillsList.length > 1 ? `<button type="button" class="btn-del-inline" onclick="removeSkill(${i})">✕</button>` : ''}
             </div>
             <div class="range-control-row">
@@ -1438,7 +1759,7 @@
         return `
           <div class="sub-card">
             <div class="slider-card-header">
-              <input type="text" class="ios-input" placeholder="Language (e.g. Sinhala, English, Tamil)" value="${item.name || ''}" oninput="updateLangName(${i}, this.value)" />
+              <input type="text" class="ios-input" placeholder="Language (e.g. Sinhala, English, Tamil)" value="${escAttr(item.name)}" oninput="updateLangName(${i}, this.value)" />
               ${cvData.languagesList.length > 1 ? `<button type="button" class="btn-del-inline" onclick="removeLanguage(${i})">✕</button>` : ''}
             </div>
             <div class="range-control-row">
@@ -1450,28 +1771,47 @@
         `;
       }).join('');
 
+      document.getElementById('act-list').innerHTML = cvData.activities.map((item, i) => `
+        <div class="sub-card ${cvData.activities.length > 1 ? 'sub-card-has-del' : ''}">
+          ${cvData.activities.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeActivity(${i})">✕</button>` : ''}
+          <input type="text" class="ios-input" placeholder="Activity / Role (e.g. School Prefect, Sports Captain, Volunteer)" value="${escAttr(item.title)}" oninput="updateActivity(${i}, 'title', this.value)" />
+          <input type="text" class="ios-input" placeholder="School / Club / Organization (Optional)" value="${escAttr(item.org)}" oninput="updateActivity(${i}, 'org', this.value)" />
+          <input type="text" class="ios-input" placeholder="Year / Period (Optional, e.g. 2021 - 2022)" value="${escAttr(item.year)}" oninput="updateActivity(${i}, 'year', this.value)" />
+          <textarea class="ios-textarea" placeholder="Brief note (Optional)..." oninput="updateActivity(${i}, 'desc', this.value)">${esc(item.desc)}</textarea>
+        </div>
+      `).join('');
+
       document.getElementById('ref-list').innerHTML = cvData.referees.map((item, i) => `
-        <div class="sub-card">
+        <div class="sub-card ${cvData.referees.length > 1 ? 'sub-card-has-del' : ''}">
           ${cvData.referees.length > 1 ? `<button type="button" class="btn-del-item" onclick="removeRef(${i})">✕</button>` : ''}
-          <input type="text" class="ios-input" placeholder="Referee Name (e.g. Mr. Nimal Silva)" value="${item.name || ''}" oninput="updateRef(${i}, 'name', this.value)" />
-          <input type="text" class="ios-input" placeholder="Position / Title (e.g. Branch Manager)" value="${item.role || ''}" oninput="updateRef(${i}, 'role', this.value)" />
-          <input type="text" class="ios-input" placeholder="Company / Organization" value="${item.org || ''}" oninput="updateRef(${i}, 'org', this.value)" />
-          <input type="tel" class="ios-input" placeholder="Contact Number" value="${item.phone || ''}" oninput="updateRef(${i}, 'phone', this.value)" />
+          <input type="text" class="ios-input" placeholder="Referee Name (e.g. Mr. Nimal Silva)" value="${escAttr(item.name)}" oninput="updateRef(${i}, 'name', this.value)" />
+          <input type="text" class="ios-input" placeholder="Position / Title (e.g. Branch Manager)" value="${escAttr(item.role)}" oninput="updateRef(${i}, 'role', this.value)" />
+          <input type="text" class="ios-input" placeholder="Company / Organization" value="${escAttr(item.org)}" oninput="updateRef(${i}, 'org', this.value)" />
+          <input type="tel" class="ios-input" placeholder="Contact Number" value="${escAttr(item.phone)}" oninput="updateRef(${i}, 'phone', this.value)" />
+          <input type="email" class="ios-input" placeholder="Email Address (Optional)" value="${escAttr(item.email)}" oninput="updateRef(${i}, 'email', this.value)" />
         </div>
       `).join('');
     }
 
-    function addExperience() { cvData.experiences.push({ role: '', company: '', year: '', desc: '' }); renderFormLists(); saveDetails(); }
+    function addExperience() { cvData.experiences.push({ role: '', company: '', location: '', year: '', desc: '' }); renderFormLists(); saveDetails(); }
     function removeExp(i) { cvData.experiences.splice(i, 1); renderFormLists(); saveDetails(); }
     function updateExp(i, k, v) { cvData.experiences[i][k] = v; saveDetails(); }
 
-    function addEducation() { cvData.educations.push({ degree: '', school: '', year: '' }); renderFormLists(); saveDetails(); }
+    function addEducation() { cvData.educations.push({ degree: '', school: '', year: '', grade: '' }); renderFormLists(); saveDetails(); }
     function removeEdu(i) { cvData.educations.splice(i, 1); renderFormLists(); saveDetails(); }
     function updateEdu(i, k, v) { cvData.educations[i][k] = v; saveDetails(); }
 
     function addExam() { cvData.exams.push({ level: '', school: '', year: '', results: '' }); renderFormLists(); saveDetails(); }
     function removeExam(i) { cvData.exams.splice(i, 1); renderFormLists(); saveDetails(); }
     function updateExam(i, k, v) { cvData.exams[i][k] = v; saveDetails(); }
+
+    function addCert() { cvData.certs.push({ name: '', issuer: '', year: '', credId: '' }); renderFormLists(); saveDetails(); }
+    function removeCert(i) { cvData.certs.splice(i, 1); renderFormLists(); saveDetails(); }
+    function updateCert(i, k, v) { cvData.certs[i][k] = v; saveDetails(); }
+
+    function addProject() { cvData.projects.push({ title: '', role: '', year: '', link: '', desc: '' }); renderFormLists(); saveDetails(); }
+    function removeProject(i) { cvData.projects.splice(i, 1); renderFormLists(); saveDetails(); }
+    function updateProject(i, k, v) { cvData.projects[i][k] = v; saveDetails(); }
 
     function addSkill() { cvData.skillsList.push({ name: '', level: 75 }); renderFormLists(); saveDetails(); }
     function removeSkill(i) { cvData.skillsList.splice(i, 1); renderFormLists(); saveDetails(); }
@@ -1497,7 +1837,11 @@
       saveDetails();
     }
 
-    function addReferee() { cvData.referees.push({ name: '', role: '', org: '', phone: '' }); renderFormLists(); saveDetails(); }
+    function addActivity() { cvData.activities.push({ title: '', org: '', year: '', desc: '' }); renderFormLists(); saveDetails(); }
+    function removeActivity(i) { cvData.activities.splice(i, 1); renderFormLists(); saveDetails(); }
+    function updateActivity(i, k, v) { cvData.activities[i][k] = v; saveDetails(); }
+
+    function addReferee() { cvData.referees.push({ name: '', role: '', org: '', phone: '', email: '' }); renderFormLists(); saveDetails(); }
     function removeRef(i) { cvData.referees.splice(i, 1); renderFormLists(); saveDetails(); }
     function updateRef(i, k, v) { cvData.referees[i][k] = v; saveDetails(); }
 
@@ -1505,12 +1849,21 @@
       cvData.fullName = document.getElementById('fullName').value;
       cvData.jobTitle = document.getElementById('jobTitle').value;
       cvData.phone = document.getElementById('phone').value;
+      cvData.whatsapp = document.getElementById('whatsapp').value;
       cvData.email = document.getElementById('email').value;
       cvData.address = document.getElementById('address').value;
       cvData.linkedin = document.getElementById('linkedin').value;
       cvData.summary = document.getElementById('summary').value;
+      cvData.hobbies = document.getElementById('hobbies').value;
+      cvData.declEnabled = document.getElementById('declEnabled').checked;
+      cvData.declPlace = document.getElementById('declPlace').value;
+      cvData.declDate = document.getElementById('declDate').value;
 
-      const optIds = ['dob', 'nic', 'gender', 'civilStatus', 'nationality', 'passport', 'visaStatus', 'drivingLicense'];
+      const optIds = [
+        'dob', 'nic', 'tin', 'gender', 'civilStatus',
+        'nationality', 'passport', 'passportExpiry',
+        'visaStatus', 'drivingLicense', 'noticePeriod', 'expectedSalary'
+      ];
       optIds.forEach(id => {
         const el = document.getElementById(id);
         if (el) cvData[id] = el.value;
@@ -1703,10 +2056,6 @@
     }
 
     // ================= REUSABLE CV RENDERER (THUMBNAIL & FINAL) =================
-    function esc(str) {
-      return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
     function buildPercentageBarsHTML(items) {
       const valid = (items || []).filter(item => item.name && item.name.trim());
       if (valid.length === 0) return '';
@@ -1739,7 +2088,10 @@
 
       const name = esc(cvData.fullName.trim() || (isThumb ? 'Kasun Perera' : ''));
       const title = esc(cvData.jobTitle.trim() || (isThumb ? 'Accounts Executive' : ''));
-      const phone = esc(cvData.phone.trim() || (isThumb ? '+94 77 123 4567' : ''));
+      const phoneRaw = cvData.phone.trim();
+      const waRaw = (!isWestern && cvData.whatsapp) ? cvData.whatsapp.trim() : '';
+      const phoneCombined = [phoneRaw, waRaw ? `WhatsApp: ${waRaw}` : ''].filter(Boolean).join(' / ');
+      const phone = esc(phoneCombined || (isThumb ? '+94 77 123 4567' : ''));
       const email = esc(cvData.email.trim() || (isThumb ? 'kasun@email.com' : ''));
       const address = esc(cvData.address.trim() || (isThumb ? 'Colombo, Sri Lanka' : ''));
       const linkedin = esc(cvData.linkedin.trim() || (isThumb ? 'linkedin.com/in/kasun' : ''));
@@ -1765,31 +2117,38 @@
         : (isThumb ? [{ name: 'Sinhala', level: 95 }, { name: 'English', level: 80 }] : []);
       const langHTML = buildPercentageBarsHTML(langsToUse);
 
+      // Work Experience
       const validExps = (cvData.experiences || []).filter(e =>
-        (e.role && e.role.trim()) || (e.company && e.company.trim()) || (e.year && e.year.trim()) || (e.desc && e.desc.trim())
+        (e.role && e.role.trim()) || (e.company && e.company.trim()) || (e.location && e.location.trim()) || (e.year && e.year.trim()) || (e.desc && e.desc.trim())
       );
       const expsToUse = validExps.length > 0
         ? validExps
-        : (isThumb ? [{ role: 'Executive Officer', company: 'ABC Holdings', year: '2022 - Present', desc: 'Handled daily operations and team coordination.' }] : []);
+        : (isThumb ? [{ role: 'Executive Officer', company: 'ABC Holdings', location: '', year: '2022 - Present', desc: 'Handled daily operations and team coordination.' }] : []);
       const expHTML = expsToUse.map(e => {
         const heading = [esc((e.role || '').trim()), esc((e.company || '').trim())].filter(Boolean).join(' — ');
+        const meta = [esc((e.year || '').trim()), esc((e.location || '').trim())].filter(Boolean).join('  •  ');
         return `
           <div class="cv-entry">
             ${heading ? `<h4>${heading}</h4>` : ''}
-            ${e.year && e.year.trim() ? `<span>${esc(e.year.trim())}</span>` : ''}
+            ${meta ? `<span>${meta}</span>` : ''}
             ${e.desc && e.desc.trim() ? `<p>${esc(e.desc.trim()).replace(/\n/g, '<br>')}</p>` : ''}
           </div>
         `;
       }).join('');
 
+      // Education
       const validEdus = (cvData.educations || []).filter(e =>
-        (e.degree && e.degree.trim()) || (e.school && e.school.trim()) || (e.year && e.year.trim())
+        (e.degree && e.degree.trim()) || (e.school && e.school.trim()) || (e.year && e.year.trim()) || (e.grade && e.grade.trim())
       );
       const edusToUse = validEdus.length > 0
         ? validEdus
-        : (isThumb ? [{ degree: 'Diploma in Management', school: 'National Institute', year: '2021' }] : []);
+        : (isThumb ? [{ degree: 'Diploma in Management', school: 'National Institute', year: '2021', grade: '' }] : []);
       const eduHTML = edusToUse.map(e => {
-        const sub = [esc((e.school || '').trim()), e.year && e.year.trim() ? `(${esc(e.year.trim())})` : ''].filter(Boolean).join(' ');
+        const sub = [
+          esc((e.school || '').trim()),
+          e.year && e.year.trim() ? `(${esc(e.year.trim())})` : '',
+          e.grade && e.grade.trim() ? `— ${esc(e.grade.trim())}` : ''
+        ].filter(Boolean).join(' ');
         return `
           <div class="cv-entry">
             ${e.degree && e.degree.trim() ? `<h4>${esc(e.degree.trim())}</h4>` : ''}
@@ -1798,29 +2157,99 @@
         `;
       }).join('');
 
+      // Certifications & Short Courses (no fake fallback in thumb to keep thumbnails clean)
+      const validCerts = (cvData.certs || []).filter(c =>
+        (c.name && c.name.trim()) || (c.issuer && c.issuer.trim())
+      );
+      const certHTML = validCerts.map(c => {
+        const meta = [
+          esc((c.issuer || '').trim()),
+          c.year && c.year.trim() ? `(${esc(c.year.trim())})` : '',
+          c.credId && c.credId.trim() ? `• ID: ${esc(c.credId.trim())}` : ''
+        ].filter(Boolean).join(' ');
+        return `
+          <div class="cv-entry">
+            ${c.name && c.name.trim() ? `<h4>${esc(c.name.trim())}</h4>` : ''}
+            ${meta ? `<span>${meta}</span>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Projects & Key Achievements
+      const validProjects = (cvData.projects || []).filter(p =>
+        (p.title && p.title.trim()) || (p.desc && p.desc.trim())
+      );
+      const projHTML = validProjects.map(p => {
+        const heading = [esc((p.title || '').trim()), esc((p.role || '').trim())].filter(Boolean).join(' — ');
+        return `
+          <div class="cv-entry">
+            ${heading ? `<h4>${heading}</h4>` : ''}
+            ${p.year && p.year.trim() ? `<span>${esc(p.year.trim())}</span>` : ''}
+            ${p.desc && p.desc.trim() ? `<p>${esc(p.desc.trim()).replace(/\n/g, '<br>')}</p>` : ''}
+            ${p.link && p.link.trim() ? `<div class="cv-entry-link">${esc(p.link.trim())}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Extra-Curricular Activities & Volunteering
+      const validActs = (cvData.activities || []).filter(a =>
+        (a.title && a.title.trim()) || (a.org && a.org.trim()) || (a.desc && a.desc.trim())
+      );
+      const actHTML = validActs.map(a => {
+        const sub = [
+          esc((a.org || '').trim()),
+          a.year && a.year.trim() ? `(${esc(a.year.trim())})` : ''
+        ].filter(Boolean).join(' ');
+        return `
+          <div class="cv-entry">
+            ${a.title && a.title.trim() ? `<h4>${esc(a.title.trim())}</h4>` : ''}
+            ${sub ? `<span>${sub}</span>` : ''}
+            ${a.desc && a.desc.trim() ? `<p>${esc(a.desc.trim()).replace(/\n/g, '<br>')}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Hobbies & Interests
+      const hobbiesHTML = (cvData.hobbies && cvData.hobbies.trim())
+        ? `<p class="cv-hobbies-text">${esc(cvData.hobbies.trim())}</p>`
+        : '';
+
       // Region-filtered Bio-Data
       let bioItems = [];
       if (!isWestern) {
         if (region === 'srilanka') {
           if (cvData.dob && cvData.dob.trim()) bioItems.push(['Date of Birth', cvData.dob.trim()]);
           if (cvData.nic && cvData.nic.trim()) bioItems.push(['NIC Number', cvData.nic.trim()]);
+          if (cvData.tin && cvData.tin.trim()) bioItems.push(['TIN Number', cvData.tin.trim()]);
           if (cvData.gender && cvData.gender.trim()) bioItems.push(['Gender', cvData.gender.trim()]);
           if (cvData.civilStatus && cvData.civilStatus.trim()) bioItems.push(['Civil Status', cvData.civilStatus.trim()]);
+          if (cvData.nationality && cvData.nationality.trim()) bioItems.push(['Nationality', cvData.nationality.trim()]);
+          if (cvData.drivingLicense && cvData.drivingLicense.trim()) bioItems.push(['Driving License', cvData.drivingLicense.trim()]);
+          if (cvData.noticePeriod && cvData.noticePeriod.trim()) bioItems.push(['Availability / Notice', cvData.noticePeriod.trim()]);
+          if (cvData.expectedSalary && cvData.expectedSalary.trim()) bioItems.push(['Expected Salary', cvData.expectedSalary.trim()]);
           if (bioItems.length === 0 && isThumb) {
             bioItems = [['Date of Birth', '1999.08.15'], ['NIC Number', '992281234V'], ['Civil Status', 'Single']];
           }
         } else if (region === 'middleeast') {
           if (cvData.nationality && cvData.nationality.trim()) bioItems.push(['Nationality', cvData.nationality.trim()]);
           if (cvData.dob && cvData.dob.trim()) bioItems.push(['Date of Birth / Age', cvData.dob.trim()]);
+          if (cvData.gender && cvData.gender.trim()) bioItems.push(['Gender', cvData.gender.trim()]);
+          if (cvData.civilStatus && cvData.civilStatus.trim()) bioItems.push(['Civil Status', cvData.civilStatus.trim()]);
           if (cvData.passport && cvData.passport.trim()) bioItems.push(['Passport Number', cvData.passport.trim()]);
+          if (cvData.passportExpiry && cvData.passportExpiry.trim()) bioItems.push(['Passport Expiry', cvData.passportExpiry.trim()]);
           if (cvData.visaStatus && cvData.visaStatus.trim()) bioItems.push(['Visa Status', cvData.visaStatus.trim()]);
           if (cvData.drivingLicense && cvData.drivingLicense.trim()) bioItems.push(['Driving License', cvData.drivingLicense.trim()]);
+          if (cvData.noticePeriod && cvData.noticePeriod.trim()) bioItems.push(['Availability / Notice', cvData.noticePeriod.trim()]);
+          if (cvData.expectedSalary && cvData.expectedSalary.trim()) bioItems.push(['Expected Salary', cvData.expectedSalary.trim()]);
           if (bioItems.length === 0 && isThumb) {
             bioItems = [['Nationality', 'Sri Lankan'], ['Visa Status', 'Visit Visa']];
           }
         } else {
           if (cvData.nationality && cvData.nationality.trim()) bioItems.push(['Nationality', cvData.nationality.trim()]);
           if (cvData.dob && cvData.dob.trim()) bioItems.push(['Date of Birth', cvData.dob.trim()]);
+          if (cvData.visaStatus && cvData.visaStatus.trim()) bioItems.push(['Work Authorization', cvData.visaStatus.trim()]);
+          if (cvData.drivingLicense && cvData.drivingLicense.trim()) bioItems.push(['Driving License', cvData.drivingLicense.trim()]);
+          if (cvData.noticePeriod && cvData.noticePeriod.trim()) bioItems.push(['Availability / Notice', cvData.noticePeriod.trim()]);
           if (bioItems.length === 0 && isThumb) {
             bioItems = [['Nationality', 'Sri Lankan'], ['Date of Birth', '15 Aug 1999']];
           }
@@ -1855,21 +2284,33 @@
       let refHTML = '';
       if (!isWestern) {
         const validRefs = (cvData.referees || []).filter(r =>
-          (r.name && r.name.trim()) || (r.role && r.role.trim()) || (r.org && r.org.trim()) || (r.phone && r.phone.trim())
+          (r.name && r.name.trim()) || (r.role && r.role.trim()) || (r.org && r.org.trim()) || (r.phone && r.phone.trim()) || (r.email && r.email.trim())
         );
         const refsToUse = validRefs.length > 0
           ? validRefs
-          : (isThumb ? [{ name: 'Mr. Nimal Silva', role: 'Branch Manager', org: 'ABC Bank', phone: '077 000 0000' }] : []);
+          : (isThumb ? [{ name: 'Mr. Nimal Silva', role: 'Branch Manager', org: 'ABC Bank', phone: '077 000 0000', email: '' }] : []);
         if (refsToUse.length > 0) {
           refHTML = `<div class="cv-ref-grid">${refsToUse.map(r => `
             <div class="cv-ref-item">
               ${r.name && r.name.trim() ? `<strong>${esc(r.name.trim())}</strong><br>` : ''}
               ${r.role && r.role.trim() ? `${esc(r.role.trim())}<br>` : ''}
               ${r.org && r.org.trim() ? `${esc(r.org.trim())}<br>` : ''}
-              ${r.phone && r.phone.trim() ? `${esc(r.phone.trim())}` : ''}
+              ${r.phone && r.phone.trim() ? `${esc(r.phone.trim())}<br>` : ''}
+              ${r.email && r.email.trim() ? `${esc(r.email.trim())}` : ''}
             </div>
           `).join('')}</div>`;
         }
+      }
+
+      // Declaration (only if enabled & non-Western)
+      let declHTML = '';
+      if (!isWestern && cvData.declEnabled) {
+        const place = (cvData.declPlace || '').trim();
+        const dt = (cvData.declDate || '').trim();
+        const metaLine = (place || dt)
+          ? `<div class="cv-decl-meta"><span>${place ? 'Place: ' + esc(place) : ''}</span><span>${dt ? 'Date: ' + esc(dt) : ''}</span></div>`
+          : '';
+        declHTML = `<div class="cv-decl-box"><p>I hereby certify that the above information is true and accurate to the best of my knowledge.</p>${metaLine}</div>`;
       }
 
       // Scope template HTML classes cleanly without duplicating outer class padding
@@ -1900,8 +2341,13 @@
         .replace(/{{skillsHTML}}/g, skillsHTML)
         .replace(/{{bioHTML}}/g, bioHTML)
         .replace(/{{examHTML}}/g, examHTML)
+        .replace(/{{certHTML}}/g, certHTML)
+        .replace(/{{projHTML}}/g, projHTML)
+        .replace(/{{actHTML}}/g, actHTML)
+        .replace(/{{hobbiesHTML}}/g, hobbiesHTML)
         .replace(/{{langHTML}}/g, langHTML)
-        .replace(/{{refHTML}}/g, refHTML);
+        .replace(/{{refHTML}}/g, refHTML)
+        .replace(/{{declHTML}}/g, declHTML);
 
       if (isThumb) {
         targetEl.className = hasOuterClass ? 'style-thumb-scaler' : ('style-thumb-scaler ' + layoutObj._uid);
@@ -1910,38 +2356,63 @@
       }
       targetEl.innerHTML = tplHtml;
 
-      // Append filled extra sections if template lacks dedicated placeholders
-      const mainContainer = targetEl.querySelector('.main, .mtc-main, .body-content, .ng-body') || targetEl.firstElementChild || targetEl;
+      // Append filled extra sections cleanly (before Referees when a template already places Referees inside main)
+      const mainContainer = targetEl.querySelector('.main, .mtc-main, .body-content, .ng-body, .tw-main') || targetEl.firstElementChild || targetEl;
       const sampleHeading = mainContainer.querySelector('.cv-sec-title, .mtc-main-title, .ng-sec');
       const headingClass = sampleHeading ? sampleHeading.className : 'cv-sec-title';
 
-      const appendExtraSection = (titleText, contentHtml) => {
+      let refTitleEl = null;
+      mainContainer.querySelectorAll('.cv-sec-title, .mtc-main-title, .ng-sec').forEach(el => {
+        if (/referee|reference/i.test(el.textContent || '')) {
+          refTitleEl = el;
+        }
+      });
+
+      const appendExtraSection = (titleText, contentHtml, beforeRef = true) => {
         if (!contentHtml) return;
         const secTitle = document.createElement('div');
         secTitle.className = headingClass;
         secTitle.textContent = titleText;
         const secBody = document.createElement('div');
         secBody.innerHTML = contentHtml;
-        mainContainer.appendChild(secTitle);
-        mainContainer.appendChild(secBody);
+
+        if (beforeRef && refTitleEl && refTitleEl.parentNode === mainContainer) {
+          mainContainer.insertBefore(secTitle, refTitleEl);
+          mainContainer.insertBefore(secBody, refTitleEl);
+        } else {
+          mainContainer.appendChild(secTitle);
+          mainContainer.appendChild(secBody);
+        }
       };
 
-      if (!rawHtml.includes('{{examHTML}}')) appendExtraSection('G.C.E. O/L & A/L Results', examHTML);
-      if (!rawHtml.includes('{{langHTML}}')) appendExtraSection('Languages', langHTML);
-      if (!rawHtml.includes('{{bioHTML}}')) appendExtraSection('Personal Details', bioHTML);
-      if (!rawHtml.includes('{{refHTML}}')) appendExtraSection('Non-Related Referees', refHTML);
+      const actLabel = isWestern ? 'Volunteering & Leadership' : 'Extra-Curricular Activities & Volunteering';
+
+      if (!rawHtml.includes('{{examHTML}}')) appendExtraSection('G.C.E. O/L & A/L Results', examHTML, true);
+      if (!rawHtml.includes('{{certHTML}}')) appendExtraSection('Certifications & Courses', certHTML, true);
+      if (!rawHtml.includes('{{projHTML}}')) appendExtraSection('Projects & Key Achievements', projHTML, true);
+      if (!rawHtml.includes('{{langHTML}}')) appendExtraSection('Languages', langHTML, true);
+      if (!rawHtml.includes('{{actHTML}}')) appendExtraSection(actLabel, actHTML, true);
+      if (!rawHtml.includes('{{hobbiesHTML}}')) appendExtraSection('Hobbies & Interests', hobbiesHTML, true);
+      if (!rawHtml.includes('{{bioHTML}}')) appendExtraSection('Personal Details', bioHTML, true);
+      if (!rawHtml.includes('{{refHTML}}')) appendExtraSection('Non-Related Referees', refHTML, false);
+
+      if (!rawHtml.includes('{{declHTML}}') && declHTML) {
+        const declWrap = document.createElement('div');
+        declWrap.innerHTML = declHTML;
+        mainContainer.appendChild(declWrap);
+      }
 
       cleanEmptyNodes(targetEl);
     }
 
     function cleanEmptyNodes(root) {
       root.querySelectorAll('p, div, span').forEach(el => {
-        if (el.children.length === 0 && el.textContent) {
+        if (el.children.length === 0 && el.textContent && /[|•]/.test(el.textContent)) {
           let txt = el.textContent
-            .replace(/^[\s|•\-]+|[\s|•\-]+$/g, '')
+            .replace(/^[\s|•]+|[\s|•]+$/g, '')
             .replace(/\|\s*\|/g, '|')
             .replace(/•\s*•/g, '•')
-            .replace(/^[\s|•\-]+|[\s|•\-]+$/g, '');
+            .replace(/^[\s|•]+|[\s|•]+$/g, '');
           el.textContent = txt;
         }
       });
