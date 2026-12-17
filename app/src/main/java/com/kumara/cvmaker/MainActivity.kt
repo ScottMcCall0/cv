@@ -14,6 +14,7 @@ import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -31,14 +32,16 @@ import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var outerContainer: FrameLayout
     private lateinit var statusBarSpacer: View
     private lateinit var navBarSpacer: View
     private lateinit var webView: WebView
+    private var printWebView: WebView? = null
     private var rewardedAd: RewardedAd? = null
     private var pendingLayoutId: String = ""
     private var fileUploadCallback: ValueCallback<Array<Uri>>? = null
 
-    // Google Test Rewarded Ad Unit ID (Play Store danna kalin oyage Real Rewarded ID eka danna)
+    // Google Test Rewarded Ad Unit ID (Oyage real ID eka dala thiyenawa nam eka methana thiyanna)
     private val REWARDED_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917"
 
     private val fileChooserLauncher = registerForActivityResult(
@@ -56,12 +59,18 @@ class MainActivity : AppCompatActivity() {
         MobileAds.initialize(this) {}
         loadRewardedAd()
 
-        // Universal LinearLayout: Top Status Spacer + WebView + Bottom Nav Spacer
+        outerContainer = FrameLayout(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        }
+
         val rootLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.MATCH_PARENT
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
             )
         }
 
@@ -79,10 +88,10 @@ class MainActivity : AppCompatActivity() {
         rootLayout.addView(statusBarSpacer)
         rootLayout.addView(webView)
         rootLayout.addView(navBarSpacer)
-        setContentView(rootLayout)
+        outerContainer.addView(rootLayout)
+        setContentView(outerContainer)
 
-        // Hama Android phone ekakama (Notch, Punch-hole, Navigation bar, Keyboard) hariyatama fit wenna
-        ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { _, windowInsets ->
+        ViewCompat.setOnApplyWindowInsetsListener(outerContainer) { _, windowInsets ->
             val topInsets = windowInsets.getInsets(
                 WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()
             )
@@ -171,6 +180,22 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    private fun buildA4PrintAttributes(): PrintAttributes {
+        return PrintAttributes.Builder()
+            .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+            .setResolution(PrintAttributes.Resolution("pdf", "pdf", 300, 300))
+            .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+            .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
+            .build()
+    }
+
+    override fun onDestroy() {
+        printWebView?.destroy()
+        printWebView = null
+        webView.destroy()
+        super.onDestroy()
+    }
+
     inner class AdMobBridge {
         @JavascriptInterface
         fun showRewardedAd(layoutId: String) {
@@ -201,11 +226,69 @@ class MainActivity : AppCompatActivity() {
 
     inner class PrintBridge {
         @JavascriptInterface
+        fun printCvHtml(htmlContent: String) {
+            runOnUiThread {
+                try {
+                    printWebView?.let { old ->
+                        outerContainer.removeView(old)
+                        old.destroy()
+                    }
+
+                    val pdfWebView = WebView(this@MainActivity).apply {
+                        visibility = View.INVISIBLE
+                        setBackgroundColor(Color.WHITE)
+                        settings.apply {
+                            javaScriptEnabled = false
+                            allowFileAccess = true
+                            allowContentAccess = true
+                            useWideViewPort = false
+                            loadWithOverviewMode = false
+                        }
+                    }
+
+                    printWebView = pdfWebView
+                    outerContainer.addView(
+                        pdfWebView,
+                        0,
+                        FrameLayout.LayoutParams(
+                            FrameLayout.LayoutParams.MATCH_PARENT,
+                            FrameLayout.LayoutParams.MATCH_PARENT
+                        )
+                    )
+
+                    pdfWebView.webViewClient = object : WebViewClient() {
+                        override fun onPageFinished(view: WebView?, url: String?) {
+                            if (view == null || view !== printWebView) return
+                            view.postDelayed({
+                                if (this@MainActivity.isFinishing || this@MainActivity.isDestroyed || view !== printWebView) {
+                                    return@postDelayed
+                                }
+                                val printManager = getSystemService(Context.PRINT_SERVICE) as PrintManager
+                                val printAdapter = view.createPrintDocumentAdapter("CV_Maker_Lanka")
+                                printManager.print("CV_Document", printAdapter, buildA4PrintAttributes())
+                            }, 350)
+                        }
+                    }
+
+                    pdfWebView.loadDataWithBaseURL(
+                        "file:///android_asset/",
+                        htmlContent,
+                        "text/html",
+                        "UTF-8",
+                        null
+                    )
+                } catch (e: Exception) {
+                    Toast.makeText(this@MainActivity, "PDF Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
         fun printPage() {
             runOnUiThread {
                 val printManager = getSystemService(Context.PRINT_SERVICE) as PrintManager
                 val printAdapter = webView.createPrintDocumentAdapter("CV_Maker_Lanka")
-                printManager.print("CV_Document", printAdapter, PrintAttributes.Builder().build())
+                printManager.print("CV_Document", printAdapter, buildA4PrintAttributes())
             }
         }
     }
