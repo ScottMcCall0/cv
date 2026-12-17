@@ -3,15 +3,20 @@ package com.kumara.cvmaker
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.print.PrintAttributes
 import android.print.PrintManager
+import android.util.Log
 import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
@@ -39,12 +44,28 @@ class MainActivity : AppCompatActivity() {
     private var printWebView: WebView? = null
     private var rewardedAd: RewardedAd? = null
     private var isLoadingAd: Boolean = false
+    private var lastAdErrorMsg: String = ""
     private var rewardEarned: Boolean = false
     private var pendingLayoutId: String = ""
     private var fileUploadCallback: ValueCallback<Array<Uri>>? = null
 
-    // Real Google AdMob Rewarded Ad Unit ID
-    private val REWARDED_AD_UNIT_ID = "ca-app-pub-1706345090319837/8831060011"
+    // Play Store Release build eke auto pawichchi wena oyage Real Rewarded Ad Unit ID eka
+    private val LIVE_REWARDED_AD_UNIT_ID = "ca-app-pub-1706345090319837/8831060011"
+
+    // Debug APK test karaddi safe test ads load wenna Google official Test ID eka
+    private val TEST_REWARDED_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917"
+
+    // Debug build eke true thiyanna; real ad error code check karanna onanam witharak false karanna
+    private val USE_TEST_AD_IN_DEBUG = true
+
+    private fun getActiveRewardedAdUnitId(): String {
+        val isDebugBuild = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        return if (USE_TEST_AD_IN_DEBUG && isDebugBuild) {
+            TEST_REWARDED_AD_UNIT_ID
+        } else {
+            LIVE_REWARDED_AD_UNIT_ID
+        }
+    }
 
     private val fileChooserLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -58,8 +79,12 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        MobileAds.initialize(this) {
-            runOnUiThread { loadRewardedAd() }
+        try {
+            MobileAds.initialize(this) {
+                runOnUiThread { loadRewardedAd() }
+            }
+        } catch (e: Exception) {
+            Log.e("CVMakerAdMob", "AdMob init error: ${e.message}")
         }
 
         outerContainer = FrameLayout(this).apply {
@@ -67,6 +92,7 @@ class MainActivity : AppCompatActivity() {
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
             )
+            setBackgroundColor(Color.parseColor("#F2F2F7"))
         }
 
         val rootLayout = LinearLayout(this).apply {
@@ -77,8 +103,19 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        statusBarSpacer = View(this)
-        navBarSpacer = View(this)
+        // Explicit height 0 so spacers never expand and hide the WebView
+        statusBarSpacer = View(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                0
+            )
+        }
+        navBarSpacer = View(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                0
+            )
+        }
 
         webView = WebView(this).apply {
             layoutParams = LinearLayout.LayoutParams(
@@ -86,6 +123,7 @@ class MainActivity : AppCompatActivity() {
                 0,
                 1f
             )
+            setBackgroundColor(Color.parseColor("#F2F2F7"))
         }
 
         rootLayout.addView(statusBarSpacer)
@@ -105,19 +143,25 @@ class MainActivity : AppCompatActivity() {
                 WindowInsetsCompat.Type.ime()
             )
 
-            statusBarSpacer.layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                topInsets.top
-            )
+            val topHeight = topInsets.top
+            if (statusBarSpacer.layoutParams.height != topHeight) {
+                statusBarSpacer.layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    topHeight
+                )
+            }
 
             val bottomHeight = maxOf(bottomInsets.bottom, imeInsets.bottom)
-            navBarSpacer.layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                bottomHeight
-            )
+            if (navBarSpacer.layoutParams.height != bottomHeight) {
+                navBarSpacer.layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    bottomHeight
+                )
+            }
 
             windowInsets
         }
+        ViewCompat.requestApplyInsets(outerContainer)
 
         applySystemBarTheme(false)
 
@@ -138,7 +182,23 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(PrintBridge(), "AndroidPrint")
         webView.addJavascriptInterface(ThemeBridge(), "AndroidTheme")
 
-        webView.webViewClient = WebViewClient()
+        webView.webViewClient = object : WebViewClient() {
+            override fun onReceivedError(
+                view: WebView?,
+                request: WebResourceRequest?,
+                error: WebResourceError?
+            ) {
+                if (request?.isForMainFrame == true) {
+                    val desc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        "${error?.errorCode}: ${error?.description}"
+                    } else {
+                        "Page load error"
+                    }
+                    Toast.makeText(this@MainActivity, "Load Error: $desc", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+
         webView.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(
                 webView: WebView?,
@@ -174,18 +234,29 @@ class MainActivity : AppCompatActivity() {
     private fun loadRewardedAd() {
         if (isLoadingAd || rewardedAd != null) return
         isLoadingAd = true
-        val adRequest = AdRequest.Builder().build()
-        RewardedAd.load(this, REWARDED_AD_UNIT_ID, adRequest, object : RewardedAdLoadCallback() {
-            override fun onAdLoaded(ad: RewardedAd) {
-                rewardedAd = ad
-                isLoadingAd = false
-            }
+        try {
+            val adUnitId = getActiveRewardedAdUnitId()
+            val adRequest = AdRequest.Builder().build()
+            RewardedAd.load(this, adUnitId, adRequest, object : RewardedAdLoadCallback() {
+                override fun onAdLoaded(ad: RewardedAd) {
+                    rewardedAd = ad
+                    isLoadingAd = false
+                    lastAdErrorMsg = ""
+                    Log.d("CVMakerAdMob", "Rewarded ad loaded successfully.")
+                }
 
-            override fun onAdFailedToLoad(error: LoadAdError) {
-                rewardedAd = null
-                isLoadingAd = false
-            }
-        })
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    rewardedAd = null
+                    isLoadingAd = false
+                    lastAdErrorMsg = "Code ${error.code}: ${error.message}"
+                    Log.e("CVMakerAdMob", "Failed to load ad - $lastAdErrorMsg")
+                }
+            })
+        } catch (e: Exception) {
+            isLoadingAd = false
+            lastAdErrorMsg = e.message ?: "Ad load error"
+            Log.e("CVMakerAdMob", "loadRewardedAd exception: $lastAdErrorMsg")
+        }
     }
 
     private fun buildA4PrintAttributes(): PrintAttributes {
@@ -225,7 +296,11 @@ class MainActivity : AppCompatActivity() {
                         override fun onAdFailedToShowFullScreenContent(error: AdError) {
                             rewardedAd = null
                             rewardEarned = false
-                            Toast.makeText(this@MainActivity, "Could not show ad. Please try again.", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(
+                                this@MainActivity,
+                                "Ad show error (${error.code}). Please try again.",
+                                Toast.LENGTH_SHORT
+                            ).show()
                             loadRewardedAd()
                         }
                     }
@@ -233,8 +308,21 @@ class MainActivity : AppCompatActivity() {
                         rewardEarned = true
                     }
                 } else {
-                    Toast.makeText(this@MainActivity, "Ad loading... Please tap again in a moment.", Toast.LENGTH_SHORT).show()
-                    loadRewardedAd()
+                    if (isLoadingAd) {
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Ad loading... Please tap again in a moment.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+                        val msg = if (lastAdErrorMsg.isNotEmpty()) {
+                            "Ad failed ($lastAdErrorMsg). Retrying..."
+                        } else {
+                            "Ad loading... Please tap again in a moment."
+                        }
+                        Toast.makeText(this@MainActivity, msg, Toast.LENGTH_LONG).show()
+                        loadRewardedAd()
+                    }
                 }
             }
         }
