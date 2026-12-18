@@ -1277,16 +1277,229 @@
       color: #98989D;
     }
     .btn-sync-refresh {
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
       background: #E5F1FF;
       background: rgba(0, 122, 255, 0.14);
       color: #007AFF;
       color: var(--ios-blue);
       border: none;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
+      line-height: 1.2;
       cursor: pointer;
+      white-space: nowrap;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      -webkit-transition: background-color 0.22s ease, color 0.22s ease, -webkit-transform 0.18s ease, opacity 0.2s ease;
+      transition: background-color 0.22s ease, color 0.22s ease, transform 0.18s ease, opacity 0.2s ease;
+    }
+    html[data-theme="dark"] .btn-sync-refresh {
+      background: rgba(10, 132, 255, 0.2);
+      color: #64B5F6;
+    }
+    .btn-sync-refresh:active {
+      -webkit-transform: scale(0.94);
+      transform: scale(0.94);
+    }
+    .btn-sync-refresh .sync-btn-ico {
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-right: 5px;
+    }
+    .btn-sync-refresh.is-syncing {
+      opacity: 0.85;
+    }
+    .btn-sync-refresh.is-syncing .sync-btn-ico {
+      -webkit-animation: iosSpin 0.8s linear infinite;
+      animation: iosSpin 0.8s linear infinite;
+    }
+    .btn-sync-refresh.is-success {
+      background: #34C759;
+      color: #FFFFFF;
+      -webkit-animation: iosBtnPop 0.34s ease;
+      animation: iosBtnPop 0.34s ease;
+    }
+    html[data-theme="dark"] .btn-sync-refresh.is-success {
+      background: #30D158;
+      color: #FFFFFF;
+    }
+    .btn-sync-refresh.is-error {
+      background: #FF9500;
+      color: #FFFFFF;
+      -webkit-animation: iosBtnPop 0.34s ease;
+      animation: iosBtnPop 0.34s ease;
+    }
+    html[data-theme="dark"] .btn-sync-refresh.is-error {
+      background: #FF9F0A;
+      color: #FFFFFF;
+    }
+
+    @-webkit-keyframes iosSpin {
+      from { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+      to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+    }
+    @keyframes iosSpin {
+      from { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+      to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+    }
+    @-webkit-keyframes iosBtnPop {
+      0% { -webkit-transform: scale(0.9); transform: scale(0.9); }
+      55% { -webkit-transform: scale(1.06); transform: scale(1.06); }
+      100% { -webkit-transform: scale(1); transform: scale(1); }
+    }
+    @keyframes iosBtnPop {
+      0% { -webkit-transform: scale(0.9); transform: scale(0.9); }
+      55% { -webkit-transform: scale(1.06); transform: scale(1.06); }
+      100% { -webkit-transform: scale(1); transform: scale(1); }
+    }
+
+    /* ================= APPLE-STYLE FLOATING CAPSULE TOAST (NO file:// ALERT) ================= */
+    .ios-toast-wrap {
+      position: fixed;
+      top: 64px;
+      left: 12px;
+      right: 12px;
+      z-index: 1200;
+      text-align: center;
+      pointer-events: none;
+    }
+    .ios-toast-pill {
+      display: none;
+      max-width: 390px;
+      margin: 0 auto;
+      padding: 8px 9px 8px 10px;
+      border-radius: 999px;
+      background: #1C1C1E;
+      background: rgba(28, 28, 30, 0.96);
+      color: #FFFFFF;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: auto;
+      text-align: left;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+    html[data-theme="dark"] .ios-toast-pill {
+      background: #2C2C2E;
+      background: rgba(44, 44, 46, 0.97);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .ios-toast-pill.show {
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-animation: iosToastIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: iosToastIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .ios-toast-pill.hide {
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-animation: iosToastOut 0.24s ease forwards;
+      animation: iosToastOut 0.24s ease forwards;
+    }
+    .ios-toast-ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #34C759;
+      color: #FFFFFF;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin-right: 9px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+    .ios-toast-pill.kind-error .ios-toast-ico {
+      background: #FF3B30;
+    }
+    .ios-toast-pill.kind-warn .ios-toast-ico {
+      background: #FF9500;
+    }
+    .ios-toast-pill.show .ios-toast-ico {
+      -webkit-animation: iosCheckPop 0.42s ease;
+      animation: iosCheckPop 0.42s ease;
+    }
+    .ios-toast-msg {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.28;
+      color: #FFFFFF;
+      padding-right: 10px;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+    }
+    .ios-toast-ok {
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      -webkit-transition: background-color 0.15s ease, -webkit-transform 0.15s ease;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .ios-toast-ok:active {
+      background: rgba(255, 255, 255, 0.3);
+      -webkit-transform: scale(0.94);
+      transform: scale(0.94);
+    }
+
+    @-webkit-keyframes iosToastIn {
+      0% { opacity: 0; -webkit-transform: translateY(-18px) scale(0.9); transform: translateY(-18px) scale(0.9); }
+      65% { opacity: 1; -webkit-transform: translateY(3px) scale(1.02); transform: translateY(3px) scale(1.02); }
+      100% { opacity: 1; -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+    }
+    @keyframes iosToastIn {
+      0% { opacity: 0; -webkit-transform: translateY(-18px) scale(0.9); transform: translateY(-18px) scale(0.9); }
+      65% { opacity: 1; -webkit-transform: translateY(3px) scale(1.02); transform: translateY(3px) scale(1.02); }
+      100% { opacity: 1; -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+    }
+    @-webkit-keyframes iosToastOut {
+      0% { opacity: 1; -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+      100% { opacity: 0; -webkit-transform: translateY(-14px) scale(0.92); transform: translateY(-14px) scale(0.92); }
+    }
+    @keyframes iosToastOut {
+      0% { opacity: 1; -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+      100% { opacity: 0; -webkit-transform: translateY(-14px) scale(0.92); transform: translateY(-14px) scale(0.92); }
+    }
+    @-webkit-keyframes iosCheckPop {
+      0% { -webkit-transform: scale(0.45); transform: scale(0.45); }
+      60% { -webkit-transform: scale(1.16); transform: scale(1.16); }
+      100% { -webkit-transform: scale(1); transform: scale(1); }
+    }
+    @keyframes iosCheckPop {
+      0% { -webkit-transform: scale(0.45); transform: scale(0.45); }
+      60% { -webkit-transform: scale(1.16); transform: scale(1.16); }
+      100% { -webkit-transform: scale(1); transform: scale(1); }
     }
 
     .style-grid {
@@ -1610,7 +1823,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .ios-header, .bottom-bar, #step-1, #step-2, #step-3, #app-error-banner, #support-modal, .no-print {
+      .ios-header, .bottom-bar, #step-1, #step-2, #step-3, #app-error-banner, #support-modal, #ios-toast, .no-print {
         display: none !important;
       }
       .container, #step-4, .preview-stage, .scale-container {
@@ -2133,7 +2346,7 @@
     <section id="step-3" class="step-view">
       <div class="sync-bar">
         <span id="sync-status">Checking templates...</span>
-        <button type="button" class="btn-sync-refresh" onclick="syncRemoteLayouts(true)">&#8635; Refresh</button>
+        <button type="button" class="btn-sync-refresh" id="btn-refresh-layouts" onclick="syncRemoteLayouts(true)"><span class="sync-btn-ico" id="ico-refresh-layouts"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg></span><span id="txt-refresh-layouts">Refresh</span></button>
       </div>
       <div class="style-grid" id="style-grid"></div>
     </section>
@@ -2166,8 +2379,17 @@
       <div id="support-modal-list"></div>
       <div class="support-modal-foot">
         <span class="support-sync-note" id="support-sync-note">aAtha Labs</span>
-        <button type="button" class="btn-sync-refresh" onclick="syncAppConfig(true)">&#8635; Refresh</button>
+        <button type="button" class="btn-sync-refresh" id="btn-refresh-config" onclick="syncAppConfig(true, true)"><span class="sync-btn-ico" id="ico-refresh-config"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg></span><span id="txt-refresh-config">Refresh</span></button>
       </div>
+    </div>
+  </div>
+
+  <!-- ================= APPLE-STYLE FLOATING TOAST ================= -->
+  <div id="ios-toast" class="ios-toast-wrap no-print" aria-live="polite">
+    <div id="ios-toast-pill" class="ios-toast-pill" role="status">
+      <span id="ios-toast-ico" class="ios-toast-ico"></span>
+      <span id="ios-toast-msg" class="ios-toast-msg">Updated</span>
+      <button type="button" class="ios-toast-ok" onclick="hideIosToast()">OK</button>
     </div>
   </div>
 
@@ -2635,13 +2857,105 @@
       if (styleEl) styleEl.innerHTML = cssParts.join('\n');
     }
 
+    // ================= APPLE-STYLE TOAST & ANIMATED REFRESH BUTTON (ES5) =================
+    var SVG_REFRESH_ICO = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>';
+    var SVG_CHECK_ICO = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+    var SVG_ALERT_ICO = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+
+    var toastHideTimer = null;
+    var toastDoneTimer = null;
+    var btnResetTimers = {};
+
+    function showIosToast(message, kind, durationMs) {
+      var pill = document.getElementById('ios-toast-pill');
+      var ico = document.getElementById('ios-toast-ico');
+      var msg = document.getElementById('ios-toast-msg');
+      if (!pill || !ico || !msg) return;
+
+      var k = kind || 'success';
+      var dur = durationMs || (k === 'error' || k === 'warn' ? 3800 : 2600);
+
+      if (toastHideTimer) { clearTimeout(toastHideTimer); toastHideTimer = null; }
+      if (toastDoneTimer) { clearTimeout(toastDoneTimer); toastDoneTimer = null; }
+
+      msg.textContent = String(message || '');
+      ico.innerHTML = (k === 'success') ? SVG_CHECK_ICO : SVG_ALERT_ICO;
+
+      // Reset classes cleanly to replay spring animation on repeated taps
+      pill.className = 'ios-toast-pill kind-' + k;
+      void pill.offsetWidth;
+      addClass(pill, 'show');
+
+      toastHideTimer = setTimeout(function() {
+        hideIosToast();
+      }, dur);
+    }
+
+    function hideIosToast() {
+      var pill = document.getElementById('ios-toast-pill');
+      if (!pill) return;
+      if (toastHideTimer) { clearTimeout(toastHideTimer); toastHideTimer = null; }
+      if (!hasClass(pill, 'show')) return;
+
+      removeClass(pill, 'show');
+      addClass(pill, 'hide');
+      if (toastDoneTimer) clearTimeout(toastDoneTimer);
+      toastDoneTimer = setTimeout(function() {
+        removeClass(pill, 'hide');
+      }, 260);
+    }
+
+    function setRefreshBtnState(key, state, labelText) {
+      var btn = document.getElementById('btn-refresh-' + key);
+      var ico = document.getElementById('ico-refresh-' + key);
+      var txt = document.getElementById('txt-refresh-' + key);
+      if (!btn || !ico || !txt) return;
+
+      if (btnResetTimers[key]) {
+        clearTimeout(btnResetTimers[key]);
+        btnResetTimers[key] = null;
+      }
+
+      removeClass(btn, 'is-syncing');
+      removeClass(btn, 'is-success');
+      removeClass(btn, 'is-error');
+
+      if (state === 'syncing') {
+        ico.innerHTML = SVG_REFRESH_ICO;
+        txt.textContent = labelText || 'Syncing...';
+        addClass(btn, 'is-syncing');
+      } else if (state === 'success') {
+        ico.innerHTML = SVG_CHECK_ICO;
+        txt.textContent = labelText || 'Updated';
+        void btn.offsetWidth;
+        addClass(btn, 'is-success');
+        btnResetTimers[key] = setTimeout(function() {
+          setRefreshBtnState(key, 'idle');
+        }, 2300);
+      } else if (state === 'error') {
+        ico.innerHTML = SVG_ALERT_ICO;
+        txt.textContent = labelText || 'Offline';
+        void btn.offsetWidth;
+        addClass(btn, 'is-error');
+        btnResetTimers[key] = setTimeout(function() {
+          setRefreshBtnState(key, 'idle');
+        }, 2500);
+      } else {
+        ico.innerHTML = SVG_REFRESH_ICO;
+        txt.textContent = labelText || 'Refresh';
+      }
+    }
+
     // ES5-safe XMLHttpRequest sequential remote sync (replaces fetch + async/await)
     function syncRemoteLayouts(manual) {
       if (typeof manual === 'undefined') manual = false;
       if (isSyncing && !manual) return;
       isSyncing = true;
 
-      if (manual) syncAppConfig(true);
+      if (manual) {
+        syncAppConfig(true, false);
+        setRefreshBtnState('layouts', 'syncing', 'Syncing...');
+      }
       var statusEl = document.getElementById('sync-status');
       if (statusEl) statusEl.innerText = 'Syncing templates...';
 
@@ -2650,7 +2964,8 @@
           isSyncing = false;
           if (statusEl) statusEl.innerText = 'Using ' + LAYOUTS.length + ' saved templates';
           if (manual) {
-            alert('Server eken aluth templates ganna bari wuna. Internet check karala admin.html eke "Publish Live to App" obala thiyenawada balanna.');
+            setRefreshBtnState('layouts', 'error', 'Retry');
+            showIosToast('Offline — check internet & try again', 'warn', 3600);
           }
           return;
         }
@@ -2693,7 +3008,10 @@
                 scalePreviewToFit();
               }
               if (statusEl) statusEl.innerText = '\u2713 ' + LAYOUTS.length + ' templates ready';
-              if (manual) alert('Updated! ' + LAYOUTS.length + ' templates loaded.');
+              if (manual) {
+                setRefreshBtnState('layouts', 'success', LAYOUTS.length + ' Updated');
+                showIosToast('Updated! ' + LAYOUTS.length + ' templates loaded', 'success', 2600);
+              }
               return;
             }
           }
@@ -2899,18 +3217,24 @@
       if (modal) removeClass(modal, 'open');
     }
 
-    function syncAppConfig(manual) {
+    function syncAppConfig(manual, showFeedback) {
       if (typeof manual === 'undefined') manual = false;
+      if (typeof showFeedback === 'undefined') showFeedback = false;
       if (isSyncingConfig && !manual) return;
       isSyncingConfig = true;
 
       var noteEl = document.getElementById('support-sync-note');
       if (noteEl && manual) noteEl.textContent = 'Syncing...';
+      if (showFeedback) setRefreshBtnState('config', 'syncing', 'Syncing...');
 
       function tryCfgUrl(index) {
         if (index >= CONFIG_URLS.length) {
           isSyncingConfig = false;
           if (noteEl) noteEl.textContent = (trimStr(APP_CONFIG.brandName) || 'aAtha Labs') + (manual ? ' (offline)' : '');
+          if (showFeedback) {
+            setRefreshBtnState('config', 'error', 'Offline');
+            showIosToast('Could not refresh support links', 'warn', 3200);
+          }
           return;
         }
 
@@ -2942,6 +3266,10 @@
               safeSetItem('cached_app_config', JSON.stringify(cfg));
               renderAppContacts();
               if (noteEl) noteEl.textContent = 'Updated • ' + (trimStr(APP_CONFIG.brandName) || 'aAtha Labs');
+              if (showFeedback) {
+                setRefreshBtnState('config', 'success', 'Updated');
+                showIosToast('Support links updated', 'success', 2300);
+              }
               return;
             }
           }
@@ -3182,17 +3510,17 @@
               updatePhotoThumb();
               saveDetails();
             } catch (err) {
-              alert('Photo process karanna bari wuna. Wena photo ekak try karanna.');
+              showIosToast('Could not process photo. Try another image.', 'error');
             }
           };
           img.onerror = function() {
-            alert('Me photo format eka support karanne naha. JPG ho PNG photo ekak select karanna.');
+            showIosToast('Unsupported photo format. Use JPG or PNG.', 'warn');
           };
           img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
       } catch (err) {
-        alert('Photo select karanna bari wuna.');
+        showIosToast('Could not open photo selector.', 'error');
       }
     }
 
