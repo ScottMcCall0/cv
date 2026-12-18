@@ -1132,13 +1132,64 @@
     }
     #cv-sheet {
       width: 210mm;
-      min-height: 297mm;
-      background: #FFFFFF;
+      background: transparent;
       color: #1e293b;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
-      overflow: hidden;
+      overflow: visible;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
+    }
+    .cv-page-label {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #6E6E73;
+      text-align: center;
+      margin: 14px 0 8px;
+    }
+    .cv-page-label:first-child {
+      margin-top: 0;
+    }
+    html[data-theme="dark"] .cv-page-label {
+      color: #98989D;
+    }
+    .cv-page {
+      width: 210mm;
+      height: 296mm;
+      min-height: 296mm;
+      max-height: 296mm;
+      background: #FFFFFF;
+      color: #1e293b;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      position: relative;
+      margin: 0 0 18px 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cv-page.cv-page-last {
+      margin-bottom: 0;
+    }
+    .cv-page-first-title {
+      margin-top: 0 !important;
+    }
+    .cv-p2-auto-main {
+      padding-top: 12mm !important;
+    }
+    .cv-footer-spacer {
+      display: block;
+      width: 100%;
+      height: 12px;
+      margin: 0;
+      padding: 0;
+      border: none;
+      font-size: 0;
+      line-height: 0;
+      overflow: hidden;
+      clear: both;
+    }
+    .cv-footer-pinned {
+      margin-top: 0 !important;
     }
 
     /* ================= BOTTOM FIXED iOS ACTION BAR ================= */
@@ -1260,10 +1311,31 @@
         box-shadow: none !important;
         width: 210mm !important;
         max-width: none !important;
-        min-height: 296mm !important;
         height: auto !important;
         overflow: visible !important;
         margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+      }
+      .cv-page-label {
+        display: none !important;
+      }
+      .cv-page {
+        width: 210mm !important;
+        height: 296mm !important;
+        min-height: 296mm !important;
+        max-height: 296mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        overflow: hidden !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .cv-page.cv-page-last {
+        page-break-after: auto !important;
+        break-after: auto !important;
       }
     }
   </style>
@@ -1316,6 +1388,7 @@
     .cv-decl-box {
       margin-top: 16px;
       padding-top: 10px;
+      padding-bottom: 2px;
       border-top: 1px solid #cbd5e1;
       font-size: 11.5px;
       color: #1e293b;
@@ -1739,7 +1812,7 @@
 
     <!-- ================= STEP 4: PREVIEW & DOWNLOAD ================= -->
     <section id="step-4" class="step-view">
-      <div class="section-header no-print">Final CV Preview (A4 Format)</div>
+      <div class="section-header no-print" id="step4-preview-label">Final CV Preview (A4 Format)</div>
       <div class="preview-stage" id="preview-stage">
         <div class="scale-container" id="scale-container">
           <div id="cv-sheet"></div>
@@ -2870,6 +2943,16 @@
       var sharedCss = sharedEl ? sharedEl.innerHTML : '';
       var dynamicCss = dynamicEl ? dynamicEl.innerHTML : '';
 
+      var sheetHtml = '';
+      if (sheet) {
+        var clonedSheet = sheet.cloneNode(true);
+        var labels = clonedSheet.querySelectorAll('.cv-page-label');
+        for (var li = labels.length - 1; li >= 0; li--) {
+          if (labels[li].parentNode) labels[li].parentNode.removeChild(labels[li]);
+        }
+        sheetHtml = clonedSheet.outerHTML;
+      }
+
       return '<!DOCTYPE html>' +
         '<html lang="en">' +
         '<head>' +
@@ -2879,12 +2962,19 @@
         '<style>' +
         '@page { size: A4 portrait; margin: 0; }' +
         '* { -webkit-box-sizing: border-box; box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
-        'html, body { width: 100%; min-height: 100%; margin: 0; padding: 0; background: #FFFFFF !important; color: #1e293b; overflow: visible !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
-        '#cv-sheet { width: 100% !important; max-width: none !important; min-height: 296mm; margin: 0 !important; background: #FFFFFF !important; color: #1e293b; box-shadow: none !important; overflow: visible !important; }' +
+        'html, body { width: 210mm; margin: 0; padding: 0; background: #FFFFFF !important; color: #1e293b; overflow: visible !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
+        '#cv-sheet { width: 210mm !important; max-width: none !important; margin: 0 !important; padding: 0 !important; background: transparent !important; color: #1e293b; box-shadow: none !important; overflow: visible !important; }' +
+        '.cv-page { width: 210mm !important; height: 296mm !important; min-height: 296mm !important; max-height: 296mm !important; margin: 0 !important; padding: 0 !important; background: #FFFFFF !important; overflow: hidden !important; box-shadow: none !important; border: none !important; position: relative !important; page-break-after: always !important; break-after: page !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
+        '.cv-page.cv-page-last { page-break-after: auto !important; break-after: auto !important; }' +
+        '.cv-page-label { display: none !important; }' +
+        '.cv-page-first-title { margin-top: 0 !important; }' +
+        '.cv-p2-auto-main { padding-top: 12mm !important; }' +
+        '.cv-footer-spacer { display: block; width: 100%; margin: 0; padding: 0; border: none; font-size: 0; line-height: 0; overflow: hidden; clear: both; }' +
+        '.cv-footer-pinned { margin-top: 0 !important; }' +
         sharedCss + '\n' + dynamicCss +
         '</style>' +
         '</head>' +
-        '<body>' + (sheet ? sheet.outerHTML : '') + '</body>' +
+        '<body>' + sheetHtml + '</body>' +
         '</html>';
     }
 
@@ -2974,6 +3064,268 @@
       }
       html += '</div>';
       return html;
+    }
+
+    function getCompStyle(el, prop) {
+      try {
+        var cs = window.getComputedStyle ? window.getComputedStyle(el, null) : el.currentStyle;
+        return cs ? cs[prop] : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function findMainContainer(rootEl) {
+      if (!rootEl) return null;
+      return rootEl.querySelector('[data-main="1"], .main, .mtc-main, .body-content, .ng-body, .tw-main') ||
+        rootEl.firstElementChild ||
+        rootEl;
+    }
+
+    function buildAutoPage2Shell(page1Root, needsTopPad) {
+      var clone = page1Root.cloneNode(true);
+      var mainEl = findMainContainer(clone);
+      if (!mainEl) {
+        clone.innerHTML = '';
+        return clone;
+      }
+
+      var liveMain = findMainContainer(page1Root);
+      // Walk up from liveMain (for computed styles) & mainEl (for mutating clone) in lockstep
+      var cur = mainEl;
+      var liveCur = liveMain;
+      while (cur && cur !== clone && liveCur && liveCur !== page1Root) {
+        var parent = cur.parentNode;
+        var liveParent = liveCur.parentNode;
+        if (!parent || !liveParent) break;
+        var pDisplay = String(getCompStyle(liveParent, 'display') || '');
+        var pDir = String(getCompStyle(liveParent, 'flexDirection') || getCompStyle(liveParent, 'webkitFlexDirection') || '');
+        var pBoxOrient = String(getCompStyle(liveParent, 'webkitBoxOrient') || '');
+        var isCol = (pDir.indexOf('column') !== -1 || pBoxOrient === 'vertical');
+        var isRowFlex = !isCol && (pDisplay.indexOf('flex') !== -1 || pDisplay.indexOf('box') !== -1);
+
+        var sibs = parent.children;
+        for (var s = sibs.length - 1; s >= 0; s--) {
+          var sib = sibs[s];
+          if (sib === cur) continue;
+          if (sib.getAttribute && sib.getAttribute('data-repeat') === 'true') continue;
+          if (isRowFlex) {
+            // Keep sidebar wrapper intact so full-height color/wave continues on Page 2
+            sib.innerHTML = '';
+          } else {
+            // Drop Page 1 banner/header on continuation pages
+            parent.removeChild(sib);
+          }
+        }
+        cur = parent;
+        liveCur = liveParent;
+      }
+
+      mainEl.innerHTML = '';
+      if (needsTopPad) {
+        addClass(mainEl, 'cv-p2-auto-main');
+      }
+      return clone;
+    }
+
+    function stretchPageStructure(pageEl, mainEl) {
+      if (!pageEl || !mainEl) return;
+      var chain = [];
+      var node = mainEl;
+      while (node && node !== pageEl) {
+        chain.push(node);
+        node = node.parentNode;
+      }
+
+      for (var c = chain.length - 1; c >= 0; c--) {
+        var cur = chain[c];
+        var parent = cur.parentNode;
+        if (!parent) continue;
+
+        var pPadT = parseFloat(getCompStyle(parent, 'paddingTop')) || 0;
+        var pPadB = parseFloat(getCompStyle(parent, 'paddingBottom')) || 0;
+        var avail = parent.clientHeight - pPadT - pPadB;
+        if (avail <= 0) continue;
+
+        var pDisplay = String(getCompStyle(parent, 'display') || '');
+        var pDir = String(getCompStyle(parent, 'flexDirection') || getCompStyle(parent, 'webkitFlexDirection') || '');
+        var pBoxOrient = String(getCompStyle(parent, 'webkitBoxOrient') || '');
+        var isCol = (pDir.indexOf('column') !== -1 || pBoxOrient === 'vertical');
+        var isRowFlex = !isCol && (pDisplay.indexOf('flex') !== -1 || pDisplay.indexOf('box') !== -1);
+
+        if (isRowFlex) {
+          var rowKids = parent.children;
+          for (var r = 0; r < rowKids.length; r++) {
+            rowKids[r].style.minHeight = '0px';
+            rowKids[r].style.height = avail + 'px';
+          }
+        } else {
+          var usedBySibs = 0;
+          var sibs = parent.children;
+          for (var s = 0; s < sibs.length; s++) {
+            var sib = sibs[s];
+            if (sib === cur) continue;
+            var smt = parseFloat(getCompStyle(sib, 'marginTop')) || 0;
+            var smb = parseFloat(getCompStyle(sib, 'marginBottom')) || 0;
+            usedBySibs += sib.offsetHeight + smt + smb;
+          }
+          var rem = Math.max(0, avail - usedBySibs);
+          cur.style.minHeight = '0px';
+          cur.style.height = rem + 'px';
+        }
+      }
+
+      mainEl.style.position = 'relative';
+      mainEl.style.overflow = 'hidden';
+    }
+
+    function getMainContentBottom(mainEl) {
+      var kids = mainEl.children;
+      if (!kids || kids.length === 0) {
+        return parseFloat(getCompStyle(mainEl, 'paddingTop')) || 0;
+      }
+      var last = kids[kids.length - 1];
+      var mb = parseFloat(getCompStyle(last, 'marginBottom')) || 0;
+      return last.offsetTop + last.offsetHeight + mb;
+    }
+
+    function getMainLimit(mainEl) {
+      var pb = parseFloat(getCompStyle(mainEl, 'paddingBottom')) || 0;
+      return mainEl.clientHeight - pb - 2; // 2px rounding buffer
+    }
+
+    function extractFlowUnits(mainEl, titleSelector) {
+      var units = [];
+      var kids = mainEl.children;
+      var i = 0;
+
+      while (i < kids.length) {
+        var el = kids[i];
+
+        if (matchesSelector(el, titleSelector)) {
+          var section = {
+            type: 'section',
+            titleEl: el.cloneNode(true),
+            bodyTag: 'div',
+            bodyClass: '',
+            gridClass: '',
+            items: []
+          };
+
+          var nextEl = (i + 1 < kids.length) ? kids[i + 1] : null;
+          if (nextEl && !matchesSelector(nextEl, titleSelector)) {
+            var gridEl = null;
+            if (hasClass(nextEl, 'cv-bars-wrap') || hasClass(nextEl, 'cv-bio-grid') || hasClass(nextEl, 'cv-ref-grid')) {
+              gridEl = nextEl;
+            } else if (nextEl.children && nextEl.children.length === 1) {
+              var onlyChild = nextEl.children[0];
+              if (hasClass(onlyChild, 'cv-bars-wrap') || hasClass(onlyChild, 'cv-bio-grid') || hasClass(onlyChild, 'cv-ref-grid')) {
+                gridEl = onlyChild;
+              }
+            }
+
+            if (gridEl && gridEl.children && gridEl.children.length > 0) {
+              var gCls = 'cv-ref-grid';
+              if (hasClass(gridEl, 'cv-bars-wrap')) gCls = 'cv-bars-wrap';
+              else if (hasClass(gridEl, 'cv-bio-grid')) gCls = 'cv-bio-grid';
+              section.gridClass = gCls;
+
+              var gKids = gridEl.children;
+              var gi = 0;
+              while (gi < gKids.length) {
+                var rowWrap = document.createElement('div');
+                rowWrap.className = gCls;
+                if (gi > 0 && gCls === 'cv-bars-wrap') {
+                  rowWrap.style.marginTop = '0px';
+                }
+                rowWrap.appendChild(gKids[gi].cloneNode(true));
+                if (gi + 1 < gKids.length) {
+                  rowWrap.appendChild(gKids[gi + 1].cloneNode(true));
+                }
+                section.items.push(rowWrap);
+                gi += 2;
+              }
+            } else if (nextEl.tagName && nextEl.tagName.toLowerCase() === 'div' && nextEl.children && nextEl.children.length > 1) {
+              section.bodyClass = nextEl.className || '';
+              for (var ci = 0; ci < nextEl.children.length; ci++) {
+                section.items.push(nextEl.children[ci].cloneNode(true));
+              }
+            } else {
+              section.items.push(nextEl.cloneNode(true));
+            }
+            i += 2;
+          } else {
+            i += 1;
+          }
+
+          if (section.items.length > 0) {
+            units.push(section);
+          }
+        } else {
+          units.push({
+            type: 'fixed',
+            el: el.cloneNode(true)
+          });
+          i += 1;
+        }
+      }
+
+      return units;
+    }
+
+    function createPageShell(sheetEl, shellTemplate, pageNum, photoClass) {
+      var pageEl = document.createElement('div');
+      pageEl.className = 'cv-page ' + photoClass;
+      pageEl.setAttribute('data-page-num', String(pageNum));
+
+      var clonedShell = shellTemplate.cloneNode(true);
+      pageEl.appendChild(clonedShell);
+      sheetEl.appendChild(pageEl);
+
+      var mainEl = findMainContainer(clonedShell);
+      if (mainEl) {
+        mainEl.innerHTML = '';
+        stretchPageStructure(pageEl, mainEl);
+      }
+
+      return {
+        pageEl: pageEl,
+        shellEl: clonedShell,
+        mainEl: mainEl,
+        hasContent: false,
+        unitCount: 0
+      };
+    }
+
+    function tryAttachFooterToPage(pageObj, footerEl, minGapPx) {
+      var mainEl = pageObj.mainEl;
+      if (!mainEl || !footerEl) return false;
+
+      var spacer = document.createElement('div');
+      spacer.className = 'cv-footer-spacer';
+      spacer.style.height = minGapPx + 'px';
+
+      var fClone = footerEl.cloneNode(true);
+      addClass(fClone, 'cv-footer-pinned');
+      fClone.style.marginTop = '0px';
+
+      mainEl.appendChild(spacer);
+      mainEl.appendChild(fClone);
+
+      var limit = getMainLimit(mainEl);
+      var fBottom = fClone.offsetTop + fClone.offsetHeight;
+
+      if (fBottom <= limit) {
+        var extra = Math.floor(limit - fBottom);
+        if (extra > 0) {
+          spacer.style.height = (minGapPx + extra) + 'px';
+        }
+        return true;
+      }
+
+      mainEl.removeChild(fClone);
+      mainEl.removeChild(spacer);
+      return false;
     }
 
     function renderCV() {
@@ -3335,61 +3687,304 @@
         .replace(/\{\{declHTML\}\}/g, declHTML);
 
       var photoClass = photoSrc ? 'has-photo' : 'no-photo';
-      if (isThumb) {
-        targetEl.className = (hasOuterClass ? 'style-thumb-scaler ' : 'style-thumb-scaler ' + layoutObj._uid + ' ') + photoClass;
-      } else {
-        targetEl.className = (hasOuterClass ? '' : layoutObj._uid + ' ') + photoClass;
-      }
-      targetEl.innerHTML = tplHtml;
+      var titleSelectors = '.cv-sec-title, .mtc-main-title, .ng-sec';
 
-      // Append filled extra sections cleanly (before Referees when a template already places Referees inside main)
-      var mainContainer = targetEl.querySelector('.main, .mtc-main, .body-content, .ng-body, .tw-main') || targetEl.firstElementChild || targetEl;
-      var sampleHeading = mainContainer.querySelector('.cv-sec-title, .mtc-main-title, .ng-sec');
+      // Build detached staging DOM to detect optional multi-page templates (data-page="1" / data-page="2")
+      var staging = document.createElement('div');
+      staging.className = photoClass;
+      staging.innerHTML = tplHtml;
+
+      var explicitP1 = staging.querySelector('[data-page="1"]');
+      var explicitP2 = staging.querySelector('[data-page="2"]');
+
+      var p1Root = explicitP1 ? explicitP1 : (staging.firstElementChild || staging);
+      if (!explicitP1 && !hasOuterClass) {
+        var wrapP1 = document.createElement('div');
+        wrapP1.className = layoutObj._uid + ' ' + photoClass;
+        wrapP1.innerHTML = tplHtml;
+        p1Root = wrapP1;
+      }
+
+      var p1Main = findMainContainer(p1Root);
+      var sampleHeading = p1Main ? p1Main.querySelector(titleSelectors) : null;
       var headingClass = sampleHeading ? sampleHeading.className : 'cv-sec-title';
 
       var refTitleEl = null;
-      var allTitles = mainContainer.querySelectorAll('.cv-sec-title, .mtc-main-title, .ng-sec');
-      for (i = 0; i < allTitles.length; i++) {
-        if (/referee|reference/i.test(allTitles[i].textContent || '')) {
-          refTitleEl = allTitles[i];
+      if (p1Main) {
+        var allTitles = p1Main.querySelectorAll(titleSelectors);
+        for (i = 0; i < allTitles.length; i++) {
+          if (/referee|reference/i.test(allTitles[i].textContent || '')) {
+            refTitleEl = allTitles[i];
+          }
         }
       }
 
       function appendExtraSection(titleText, contentHtml, beforeRef) {
-        if (!contentHtml) return;
+        if (!contentHtml || !p1Main) return;
         var secTitle = document.createElement('div');
         secTitle.className = headingClass;
         secTitle.textContent = titleText;
         var secBody = document.createElement('div');
         secBody.innerHTML = contentHtml;
 
-        if (beforeRef && refTitleEl && refTitleEl.parentNode === mainContainer) {
-          mainContainer.insertBefore(secTitle, refTitleEl);
-          mainContainer.insertBefore(secBody, refTitleEl);
+        if (beforeRef && refTitleEl && refTitleEl.parentNode === p1Main) {
+          p1Main.insertBefore(secTitle, refTitleEl);
+          p1Main.insertBefore(secBody, refTitleEl);
         } else {
-          mainContainer.appendChild(secTitle);
-          mainContainer.appendChild(secBody);
+          p1Main.appendChild(secTitle);
+          p1Main.appendChild(secBody);
         }
       }
 
       var actLabel = isWestern ? 'Volunteering & Leadership' : 'Extra-Curricular Activities & Volunteering';
+      var p1RawHtml = explicitP1 ? explicitP1.outerHTML : rawHtml;
 
-      if (rawHtml.indexOf('{{examHTML}}') === -1) appendExtraSection('G.C.E. O/L & A/L Results', examHTML, true);
-      if (rawHtml.indexOf('{{certHTML}}') === -1) appendExtraSection('Certifications & Courses', certHTML, true);
-      if (rawHtml.indexOf('{{projHTML}}') === -1) appendExtraSection('Projects & Key Achievements', projHTML, true);
-      if (rawHtml.indexOf('{{langHTML}}') === -1) appendExtraSection('Languages', langHTML, true);
-      if (rawHtml.indexOf('{{actHTML}}') === -1) appendExtraSection(actLabel, actHTML, true);
-      if (rawHtml.indexOf('{{hobbiesHTML}}') === -1) appendExtraSection('Hobbies & Interests', hobbiesHTML, true);
-      if (rawHtml.indexOf('{{bioHTML}}') === -1) appendExtraSection('Personal Details', bioHTML, true);
-      if (rawHtml.indexOf('{{refHTML}}') === -1) appendExtraSection('Non-Related Referees', refHTML, false);
+      if (p1RawHtml.indexOf('{{examHTML}}') === -1) appendExtraSection('G.C.E. O/L & A/L Results', examHTML, true);
+      if (p1RawHtml.indexOf('{{certHTML}}') === -1) appendExtraSection('Certifications & Courses', certHTML, true);
+      if (p1RawHtml.indexOf('{{projHTML}}') === -1) appendExtraSection('Projects & Key Achievements', projHTML, true);
+      if (p1RawHtml.indexOf('{{langHTML}}') === -1) appendExtraSection('Languages', langHTML, true);
+      if (p1RawHtml.indexOf('{{actHTML}}') === -1) appendExtraSection(actLabel, actHTML, true);
+      if (p1RawHtml.indexOf('{{hobbiesHTML}}') === -1) appendExtraSection('Hobbies & Interests', hobbiesHTML, true);
+      if (p1RawHtml.indexOf('{{bioHTML}}') === -1) appendExtraSection('Personal Details', bioHTML, true);
+      if (p1RawHtml.indexOf('{{refHTML}}') === -1) appendExtraSection('Non-Related Referees', refHTML, false);
 
-      if (rawHtml.indexOf('{{declHTML}}') === -1 && declHTML) {
+      if (p1RawHtml.indexOf('{{declHTML}}') === -1 && declHTML && p1Main) {
         var declWrap = document.createElement('div');
         declWrap.innerHTML = declHTML;
-        mainContainer.appendChild(declWrap);
+        p1Main.appendChild(declWrap);
       }
 
-      cleanEmptyNodes(targetEl);
+      cleanEmptyNodes(p1Root);
+
+      // Step 3 Thumbnails: show clean Page 1 only (fast, no pagination pass)
+      if (isThumb) {
+        targetEl.className = (hasOuterClass ? 'style-thumb-scaler ' : 'style-thumb-scaler ' + layoutObj._uid + ' ') + photoClass;
+        if (explicitP1) {
+          targetEl.innerHTML = '';
+          targetEl.appendChild(p1Root);
+        } else {
+          targetEl.innerHTML = p1Root.outerHTML;
+          if (!hasOuterClass) {
+            targetEl.innerHTML = '';
+            while (p1Root.firstChild) {
+              targetEl.appendChild(p1Root.firstChild);
+            }
+          }
+        }
+        return;
+      }
+
+      // Step 4 & PDF Print: Auto A4 Page 1 / Page 2+ Pagination Engine
+      targetEl.className = photoClass;
+      targetEl.innerHTML = '';
+
+      // Extract bottom footer ([data-footer="1"]) so it always pins to the bottom of the final page
+      var footerEl = null;
+      var foundFooter = p1Root.querySelector('[data-footer="1"]');
+      if (foundFooter) {
+        var fParent = foundFooter.parentNode;
+        if (fParent) {
+          fParent.removeChild(foundFooter);
+          if (fParent !== p1Main && fParent !== p1Root && fParent.children.length === 0 && trimStr(fParent.textContent || '') === '') {
+            if (fParent.parentNode) fParent.parentNode.removeChild(fParent);
+          }
+        }
+        footerEl = foundFooter;
+      }
+
+      // Capture all flow units from p1Main before emptying shell templates
+      var flowUnits = p1Main ? extractFlowUnits(p1Main, titleSelectors) : [];
+
+      // Prepare Page 1 & Page 2+ shell templates (supports multi-page data-page="2" or auto fallback)
+      var p1ShellTpl = p1Root.cloneNode(true);
+      var p1ShellMain = findMainContainer(p1ShellTpl);
+      if (p1ShellMain) p1ShellMain.innerHTML = '';
+
+      var p2ShellTpl = null;
+      if (explicitP2) {
+        p2ShellTpl = explicitP2.cloneNode(true);
+        var p2MainCheck = findMainContainer(p2ShellTpl);
+        if (p2MainCheck) p2MainCheck.innerHTML = '';
+      } else {
+        // Measure live computed styles on a temporary Page 1 wrapper so flex-row & padding detection works on Android 6
+        var probePage = createPageShell(targetEl, p1ShellTpl, 1, photoClass);
+        var probeMain = probePage.mainEl;
+        var rootPadT = parseFloat(getCompStyle(probePage.shellEl, 'paddingTop')) || 0;
+        var mainPadT = probeMain ? (parseFloat(getCompStyle(probeMain, 'paddingTop')) || 0) : 0;
+        var needsPad = (rootPadT < 24 && mainPadT < 24);
+        p2ShellTpl = buildAutoPage2Shell(probePage.shellEl, needsPad);
+        // Also clear inline pixel heights set by stretchPageStructure on the probe
+        p2ShellTpl.style.height = '';
+        p2ShellTpl.style.minHeight = '';
+        var allInline = p2ShellTpl.querySelectorAll('*');
+        for (var ai = 0; ai < allInline.length; ai++) {
+          if (allInline[ai].style.height && allInline[ai].style.height.indexOf('px') !== -1) {
+            allInline[ai].style.height = '';
+          }
+          if (allInline[ai].style.minHeight === '0px') {
+            allInline[ai].style.minHeight = '';
+          }
+        }
+        targetEl.innerHTML = '';
+      }
+
+      var pages = [];
+      var maxPages = 6;
+      var curPage = createPageShell(targetEl, p1ShellTpl, 1, photoClass);
+      pages.push(curPage);
+
+      function startNextPage() {
+        var next = createPageShell(targetEl, p2ShellTpl, pages.length + 1, photoClass);
+        pages.push(next);
+        curPage = next;
+        return next;
+      }
+
+      function markFirstTitleIfPageStart(el, pageObj) {
+        if (!pageObj.hasContent && el && matchesSelector(el, titleSelectors)) {
+          addClass(el, 'cv-page-first-title');
+        }
+      }
+
+      // Track last placed section/item on the final page for balanced footer overflow handling
+      var lastUnitRef = null;
+
+      for (var u = 0; u < flowUnits.length; u++) {
+        var unit = flowUnits[u];
+        if (!curPage.mainEl) break;
+
+        if (unit.type === 'fixed') {
+          var fixClone = unit.el.cloneNode(true);
+          curPage.mainEl.appendChild(fixClone);
+          if (curPage.hasContent && pages.length < maxPages && getMainContentBottom(curPage.mainEl) > getMainLimit(curPage.mainEl)) {
+            curPage.mainEl.removeChild(fixClone);
+            startNextPage();
+            fixClone = unit.el.cloneNode(true);
+            curPage.mainEl.appendChild(fixClone);
+          }
+          curPage.hasContent = true;
+          curPage.unitCount += 1;
+          lastUnitRef = { nodes: [fixClone], unit: unit };
+        } else {
+          // Section: keep title + first item together (never orphan a heading!)
+          var tClone = unit.titleEl.cloneNode(true);
+          markFirstTitleIfPageStart(tClone, curPage);
+          var bodyWrap = document.createElement('div');
+          if (unit.bodyClass) bodyWrap.className = unit.bodyClass;
+          var firstItemClone = unit.items[0].cloneNode(true);
+          bodyWrap.appendChild(firstItemClone);
+
+          curPage.mainEl.appendChild(tClone);
+          curPage.mainEl.appendChild(bodyWrap);
+
+          if (curPage.hasContent && pages.length < maxPages && getMainContentBottom(curPage.mainEl) > getMainLimit(curPage.mainEl)) {
+            curPage.mainEl.removeChild(bodyWrap);
+            curPage.mainEl.removeChild(tClone);
+            startNextPage();
+            tClone = unit.titleEl.cloneNode(true);
+            markFirstTitleIfPageStart(tClone, curPage);
+            bodyWrap = document.createElement('div');
+            if (unit.bodyClass) bodyWrap.className = unit.bodyClass;
+            firstItemClone = unit.items[0].cloneNode(true);
+            bodyWrap.appendChild(firstItemClone);
+            curPage.mainEl.appendChild(tClone);
+            curPage.mainEl.appendChild(bodyWrap);
+          }
+
+          curPage.hasContent = true;
+          curPage.unitCount += 1;
+          var sectionNodesOnPage = [tClone, bodyWrap];
+
+          // Flow remaining items inside this section across pages neatly (without cutting any card/row!)
+          for (var it = 1; it < unit.items.length; it++) {
+            var itClone = unit.items[it].cloneNode(true);
+            bodyWrap.appendChild(itClone);
+
+            if (pages.length < maxPages && getMainContentBottom(curPage.mainEl) > getMainLimit(curPage.mainEl)) {
+              bodyWrap.removeChild(itClone);
+              startNextPage();
+              var contTitle = unit.titleEl.cloneNode(true);
+              markFirstTitleIfPageStart(contTitle, curPage);
+              bodyWrap = document.createElement('div');
+              if (unit.bodyClass) bodyWrap.className = unit.bodyClass;
+              itClone = unit.items[it].cloneNode(true);
+              bodyWrap.appendChild(itClone);
+              curPage.mainEl.appendChild(contTitle);
+              curPage.mainEl.appendChild(bodyWrap);
+              curPage.hasContent = true;
+              curPage.unitCount += 1;
+              sectionNodesOnPage = [contTitle, bodyWrap];
+            }
+          }
+
+          lastUnitRef = { nodes: sectionNodesOnPage, unit: unit, isFixed: false };
+        }
+      }
+
+      // Pin Declaration / Date / Location / Signature footer to the very bottom of the final page
+      if (footerEl) {
+        var attached = tryAttachFooterToPage(curPage, footerEl, 14);
+        if (!attached) {
+          attached = tryAttachFooterToPage(curPage, footerEl, 6);
+        }
+        if (!attached && pages.length < maxPages) {
+          // If Page 1/N barely ran out of space for the footer, pull the last whole section with it
+          // so the new final page looks balanced instead of holding only a signature!
+          var pulledNodes = null;
+          if (lastUnitRef && !lastUnitRef.isFixed && lastUnitRef.unit && lastUnitRef.unit.type === 'section' && curPage.unitCount > 2) {
+            pulledNodes = [];
+            for (var pn = 0; pn < lastUnitRef.nodes.length; pn++) {
+              var pNode = lastUnitRef.nodes[pn];
+              if (pNode && pNode.parentNode === curPage.mainEl) {
+                curPage.mainEl.removeChild(pNode);
+                pulledNodes.push(pNode);
+              }
+            }
+          }
+
+          startNextPage();
+          if (pulledNodes && pulledNodes.length > 0 && curPage.mainEl) {
+            for (var pn2 = 0; pn2 < pulledNodes.length; pn2++) {
+              if (pn2 === 0 && matchesSelector(pulledNodes[pn2], titleSelectors)) {
+                addClass(pulledNodes[pn2], 'cv-page-first-title');
+              }
+              curPage.mainEl.appendChild(pulledNodes[pn2]);
+            }
+            curPage.hasContent = true;
+          }
+
+          if (!tryAttachFooterToPage(curPage, footerEl, 14)) {
+            if (!tryAttachFooterToPage(curPage, footerEl, 6)) {
+              // Last resort: still append footer cleanly without dropping it
+              var fFallback = footerEl.cloneNode(true);
+              addClass(fFallback, 'cv-footer-pinned');
+              curPage.mainEl.appendChild(fFallback);
+            }
+          }
+        }
+      }
+
+      // Mark final page (no trailing page break) & insert on-screen page separator labels (hidden in PDF)
+      var totalPages = pages.length;
+      for (var pi = 0; pi < totalPages; pi++) {
+        var pgEl = pages[pi].pageEl;
+        if (pi === totalPages - 1) {
+          addClass(pgEl, 'cv-page-last');
+        }
+        if (totalPages > 1) {
+          var lbl = document.createElement('div');
+          lbl.className = 'cv-page-label no-print';
+          lbl.textContent = 'Page ' + (pi + 1) + ' of ' + totalPages;
+          targetEl.insertBefore(lbl, pgEl);
+        }
+      }
+
+      var previewHdr = document.getElementById('step4-preview-label');
+      if (previewHdr) {
+        previewHdr.textContent = totalPages > 1
+          ? ('Final CV Preview (A4 Format • ' + totalPages + ' Pages)')
+          : 'Final CV Preview (A4 Format • 1 Page)';
+      }
     }
 
     function cleanEmptyNodes(root) {
