@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CV Maker Lanka</title>
+  <title>CvNest</title>
   <style>
     /* ================= APPLE (iOS) THEME VARIABLES + ANDROID 6 FALLBACKS ================= */
     :root {
@@ -152,6 +152,315 @@
     }
 
     /* iOS Dark/Light Toggle Switch */
+    .header-actions {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+    .btn-header-contact {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(60, 60, 67, 0.14);
+      background: #F2F2F7;
+      background: var(--bg-input);
+      color: #007AFF;
+      color: var(--ios-blue);
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin-right: 8px;
+      cursor: pointer;
+      padding: 0;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .btn-header-contact {
+      background: #2C2C2E;
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #0A84FF;
+    }
+
+    /* Step 1 Contact Pill Strip (Under aAtha Labs byline) */
+    .step1-contacts-wrap {
+      margin-top: 10px;
+      text-align: center;
+      display: none;
+    }
+    .step1-contacts-wrap.has-links {
+      display: block;
+    }
+    .contact-pill-link {
+      display: inline-block;
+      margin: 4px 3px 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      background: var(--bg-card);
+      border: 1px solid rgba(60, 60, 67, 0.14);
+      border: 0.5px solid var(--border-hairline);
+      color: #000000;
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      vertical-align: middle;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+    html[data-theme="dark"] .contact-pill-link {
+      background: #1C1C1E;
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+    .contact-pill-ico {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      vertical-align: -2px;
+      margin-right: 4px;
+      color: #007AFF;
+    }
+    html[data-theme="dark"] .contact-pill-ico {
+      color: #0A84FF;
+    }
+
+    /* iOS Contact & Support Bottom Sheet Modal */
+    .support-modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 18px 12px;
+      overflow-y: auto;
+    }
+    .support-modal-backdrop.open {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+    .support-modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #FFFFFF;
+      background: var(--bg-card);
+      color: #000000;
+      color: var(--text-primary);
+      border-radius: 18px;
+      padding: 18px 16px 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(60, 60, 67, 0.12);
+      max-height: 84vh;
+      overflow-y: auto;
+    }
+    html[data-theme="dark"] .support-modal-card {
+      background: #1C1C1E;
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .support-modal-head {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: start;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .support-modal-head h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: #000000;
+      color: var(--text-primary);
+    }
+    html[data-theme="dark"] .support-modal-head h3 {
+      color: #FFFFFF;
+    }
+    .support-modal-sub {
+      font-size: 12px;
+      color: #6E6E73;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    html[data-theme="dark"] .support-modal-sub {
+      color: #98989D;
+    }
+    .btn-modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #F2F2F7;
+      background: var(--bg-input);
+      color: #6E6E73;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+    html[data-theme="dark"] .btn-modal-close {
+      background: #2C2C2E;
+      color: #E5E5EA;
+    }
+    .support-link-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      background: #F2F2F7;
+      background: var(--bg-input);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      text-decoration: none;
+      color: #000000;
+      color: var(--text-primary);
+    }
+    html[data-theme="dark"] .support-link-row {
+      background: #2C2C2E;
+      color: #FFFFFF;
+    }
+    .support-link-row:last-child {
+      margin-bottom: 0;
+    }
+    .support-ico-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: #007AFF;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin-right: 11px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      border: 1px solid rgba(60, 60, 67, 0.1);
+    }
+    html[data-theme="dark"] .support-ico-badge {
+      background: #1C1C1E;
+      color: #0A84FF;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .support-ico-bmac { color: #B45309; }
+    .support-ico-tg { color: #0284C7; }
+    .support-ico-wa { color: #16A34A; }
+    .support-ico-yt { color: #DC2626; }
+    .support-ico-fb { color: #2563EB; }
+    .support-ico-ig { color: #DB2777; }
+    .support-ico-mail { color: #007AFF; }
+    .support-ico-tel { color: #059669; }
+    .support-link-text {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+      padding-right: 6px;
+    }
+    .support-link-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #000000;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html[data-theme="dark"] .support-link-text strong {
+      color: #FFFFFF;
+    }
+    .support-link-text span {
+      display: block;
+      font-size: 11.5px;
+      color: #6E6E73;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    html[data-theme="dark"] .support-link-text span {
+      color: #98989D;
+    }
+    .support-link-arrow {
+      font-size: 14px;
+      font-weight: 700;
+      color: #8E8E93;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+    .support-empty {
+      text-align: center;
+      font-size: 13px;
+      color: #6E6E73;
+      color: var(--text-secondary);
+      padding: 16px 8px;
+      line-height: 1.45;
+    }
+    html[data-theme="dark"] .support-empty {
+      color: #98989D;
+    }
+    .support-modal-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(60, 60, 67, 0.12);
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+    html[data-theme="dark"] .support-modal-foot {
+      border-top-color: rgba(255, 255, 255, 0.14);
+    }
+    .support-sync-note {
+      font-size: 11px;
+      color: #6E6E73;
+      color: var(--text-secondary);
+    }
+    html[data-theme="dark"] .support-sync-note {
+      color: #98989D;
+    }
+
     .theme-toggle-wrap {
       display: -webkit-box;
       display: -webkit-flex;
@@ -332,6 +641,18 @@
       line-height: 1.4;
     }
     html[data-theme="dark"] .region-hero p {
+      color: #98989D;
+    }
+    .brand-byline {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #6E6E73;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      letter-spacing: 0.2px;
+    }
+    html[data-theme="dark"] .brand-byline {
       color: #98989D;
     }
 
@@ -1289,7 +1610,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .ios-header, .bottom-bar, #step-1, #step-2, #step-3, #app-error-banner, .no-print {
+      .ios-header, .bottom-bar, #step-1, #step-2, #step-3, #app-error-banner, #support-modal, .no-print {
         display: none !important;
       }
       .container, #step-4, .preview-stage, .scale-container {
@@ -1546,15 +1867,20 @@
   <!-- TOP iOS BAR WITH DARK/LIGHT SWITCH -->
   <header class="ios-header">
     <div class="brand-wrap">
-      <h1>CV Maker Lanka</h1>
+      <h1>CvNest</h1>
       <div class="step-indicator" id="step-subtitle">Step 1 of 4 &bull; Select Target Region</div>
     </div>
-    <div class="theme-toggle-wrap">
-      <span class="theme-label" id="theme-text">Light</span>
-      <label class="ios-switch" aria-label="Toggle Dark Mode">
-        <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)" />
-        <span class="ios-slider"></span>
-      </label>
+    <div class="header-actions">
+      <button type="button" class="btn-header-contact" aria-label="Contact and Support" onclick="openSupportModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      </button>
+      <div class="theme-toggle-wrap">
+        <span class="theme-label" id="theme-text">Light</span>
+        <label class="ios-switch" aria-label="Toggle Dark Mode">
+          <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)" />
+          <span class="ios-slider"></span>
+        </label>
+      </div>
     </div>
   </header>
 
@@ -1604,6 +1930,8 @@
           <div class="region-radio">&#10003;</div>
         </div>
       </div>
+      <div class="brand-byline" id="brand-byline-text">CvNest by aAtha Labs</div>
+      <div class="step1-contacts-wrap no-print" id="step1-contacts-wrap"></div>
     </section>
 
     <!-- ================= STEP 2: SMART DETAILS FORM ================= -->
@@ -1825,6 +2153,24 @@
   <!-- ================= BOTTOM WIZARD NAVIGATION BAR ================= -->
   <div class="bottom-bar" id="bottom-bar"></div>
 
+  <!-- ================= CONTACT & SUPPORT MODAL (LIVE FROM config.json) ================= -->
+  <div id="support-modal" class="support-modal-backdrop no-print" onclick="if (event.target === this) closeSupportModal()">
+    <div class="support-modal-card" role="dialog" aria-modal="true">
+      <div class="support-modal-head">
+        <div>
+          <h3 id="support-modal-title">Contact &amp; Support</h3>
+          <div class="support-modal-sub" id="support-modal-sub">CvNest by aAtha Labs</div>
+        </div>
+        <button type="button" class="btn-modal-close" aria-label="Close" onclick="closeSupportModal()">&#10005;</button>
+      </div>
+      <div id="support-modal-list"></div>
+      <div class="support-modal-foot">
+        <span class="support-sync-note" id="support-sync-note">aAtha Labs</span>
+        <button type="button" class="btn-sync-refresh" onclick="syncAppConfig(true)">&#8635; Refresh</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* =====================================================================
        ANDROID 6.0+ (API 23 / LEGACY WEBVIEW) ES5-SAFE JAVASCRIPT
@@ -1962,6 +2308,25 @@
       'https://raw.githubusercontent.com/ScottMcCall0/cv/main/layouts.json',
       'https://scottmccall0.github.io/cv/layouts.json'
     ];
+
+    var CONFIG_URLS = [
+      'https://raw.githubusercontent.com/ScottMcCall0/cv/main/config.json',
+      'https://scottmccall0.github.io/cv/config.json'
+    ];
+
+    var DEFAULT_APP_CONFIG = {
+      appName: 'CvNest',
+      brandName: 'aAtha Labs',
+      supportTitle: 'Contact & Support',
+      supportSubtitle: 'CvNest by aAtha Labs',
+      contacts: []
+    };
+
+    var cachedConfig = safeJsonParse(safeGetItem('cached_app_config'), null);
+    var APP_CONFIG = (cachedConfig && typeof cachedConfig === 'object' && !isArray(cachedConfig))
+      ? cachedConfig
+      : copyObject(DEFAULT_APP_CONFIG);
+    var isSyncingConfig = false;
 
     var SAMPLE_AVATAR_SVG = 'data:image/svg+xml,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
@@ -2158,6 +2523,11 @@
 
     // Optional hook for Android Back Button (returns true if moved back inside wizard)
     window.handleAndroidBack = function() {
+      var modal = document.getElementById('support-modal');
+      if (modal && hasClass(modal, 'open')) {
+        closeSupportModal();
+        return true;
+      }
       if (currentStep > 1) {
         goToStep(currentStep - 1);
         return true;
@@ -2201,8 +2571,10 @@
       selectRegion(cvData.region, false);
       applyDynamicStyles();
       renderFormLists();
+      renderAppContacts();
       goToStep(1);
       syncRemoteLayouts(false);
+      syncAppConfig(false);
     }
 
     function toggleTheme(isDark) {
@@ -2269,6 +2641,7 @@
       if (isSyncing && !manual) return;
       isSyncing = true;
 
+      if (manual) syncAppConfig(true);
       var statusEl = document.getElementById('sync-status');
       if (statusEl) statusEl.innerText = 'Syncing templates...';
 
@@ -2338,6 +2711,254 @@
       }
 
       tryUrl(0);
+    }
+
+    // ================= REMOTE APP CONFIG & CONTACT / SUPPORT LINKS (ES5) =================
+    function isSafeContactUrl(url) {
+      var u = trimStr(url);
+      if (!u) return false;
+      return /^(https?:\/\/|mailto:|tel:)/i.test(u);
+    }
+
+    function normalizeContactUrl(type, rawVal) {
+      var v = trimStr(rawVal);
+      if (!v) return '';
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(v)) {
+        return isSafeContactUrl(v) ? v : '';
+      }
+      if (type === 'email') {
+        return v.indexOf('@') !== -1 ? 'mailto:' + v : '';
+      }
+      if (type === 'whatsapp') {
+        var waDigits = v.replace(/[^0-9]/g, '');
+        return waDigits ? 'https://wa.me/' + waDigits : '';
+      }
+      if (type === 'phone') {
+        var hasPlus = (v.charAt(0) === '+');
+        var phDigits = v.replace(/[^0-9]/g, '');
+        return phDigits ? 'tel:' + (hasPlus ? '+' : '') + phDigits : '';
+      }
+      if (type === 'telegram') {
+        var tgUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_]/g, '');
+        return tgUser ? 'https://t.me/' + tgUser : '';
+      }
+      if (type === 'buymeacoffee') {
+        var bmUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_.-]/g, '');
+        return bmUser ? 'https://buymeacoffee.com/' + bmUser : '';
+      }
+      if (type === 'youtube') {
+        var ytUser = v.replace(/\s+/g, '');
+        if (ytUser.charAt(0) === '@') return 'https://youtube.com/' + ytUser;
+        return 'https://youtube.com/@' + ytUser.replace(/[^a-zA-Z0-9_.-]/g, '');
+      }
+      if (type === 'facebook') {
+        var fbUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_.-]/g, '');
+        return fbUser ? 'https://facebook.com/' + fbUser : '';
+      }
+      if (type === 'instagram') {
+        var igUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_.-]/g, '');
+        return igUser ? 'https://instagram.com/' + igUser : '';
+      }
+      if (v.indexOf('.') !== -1) {
+        return 'https://' + v;
+      }
+      return '';
+    }
+
+    function getContactDisplaySub(item) {
+      if (item.note && trimStr(item.note)) return trimStr(item.note);
+      var raw = trimStr(item.value || item.url || '');
+      return raw.replace(/^https?:\/\/(www\.)?/i, '').replace(/^mailto:/i, '').replace(/^tel:/i, '').replace(/\/+$/, '');
+    }
+
+    function getContactIconSvg(type, size) {
+      var sz = size || 18;
+      if (type === 'buymeacoffee') {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>';
+      }
+      if (type === 'telegram') {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>';
+      }
+      if (type === 'whatsapp') {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>';
+      }
+      if (type === 'email') {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>';
+      }
+      if (type === 'phone') {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>';
+      }
+      if (type === 'youtube') {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"></rect><polygon points="10 9 15 12 10 15 10 9"></polygon></svg>';
+      }
+      if (type === 'facebook') {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>';
+      }
+      if (type === 'instagram') {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>';
+      }
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>';
+    }
+
+    function getContactColorClass(type) {
+      if (type === 'buymeacoffee') return 'support-ico-bmac';
+      if (type === 'telegram') return 'support-ico-tg';
+      if (type === 'whatsapp') return 'support-ico-wa';
+      if (type === 'youtube') return 'support-ico-yt';
+      if (type === 'facebook') return 'support-ico-fb';
+      if (type === 'instagram') return 'support-ico-ig';
+      if (type === 'email') return 'support-ico-mail';
+      if (type === 'phone') return 'support-ico-tel';
+      return '';
+    }
+
+    function getActiveContacts() {
+      var rawList = (APP_CONFIG && isArray(APP_CONFIG.contacts)) ? APP_CONFIG.contacts : [];
+      var out = [];
+      for (var i = 0; i < rawList.length; i++) {
+        var c = rawList[i] || {};
+        if (c.enabled === false) continue;
+        var type = String(c.type || 'custom').toLowerCase();
+        var href = normalizeContactUrl(type, c.value || c.url || '');
+        if (!href) continue;
+        out.push({
+          type: type,
+          label: trimStr(c.label) || 'Contact',
+          href: href,
+          sub: getContactDisplaySub(c)
+        });
+      }
+      return out;
+    }
+
+    function renderAppContacts() {
+      var brandName = trimStr(APP_CONFIG.brandName) || 'aAtha Labs';
+      var appName = trimStr(APP_CONFIG.appName) || 'CvNest';
+      var supportTitle = trimStr(APP_CONFIG.supportTitle) || 'Contact & Support';
+      var supportSub = trimStr(APP_CONFIG.supportSubtitle) || (appName + ' by ' + brandName);
+
+      var bylineEl = document.getElementById('brand-byline-text');
+      if (bylineEl) bylineEl.textContent = appName + ' by ' + brandName;
+
+      var titleEl = document.getElementById('support-modal-title');
+      if (titleEl) titleEl.textContent = supportTitle;
+
+      var subEl = document.getElementById('support-modal-sub');
+      if (subEl) subEl.textContent = supportSub;
+
+      var list = getActiveContacts();
+      var pillWrap = document.getElementById('step1-contacts-wrap');
+      if (pillWrap) {
+        if (list.length > 0) {
+          var pHtml = '';
+          for (var i = 0; i < list.length; i++) {
+            var item = list[i];
+            pHtml += '<a class="contact-pill-link" href="' + escAttr(item.href) + '" target="_blank" rel="noopener noreferrer">' +
+              '<span class="contact-pill-ico ' + getContactColorClass(item.type) + '">' + getContactIconSvg(item.type, 13) + '</span>' +
+              esc(item.label) +
+              '</a>';
+          }
+          pillWrap.innerHTML = pHtml;
+          addClass(pillWrap, 'has-links');
+        } else {
+          pillWrap.innerHTML = '';
+          removeClass(pillWrap, 'has-links');
+        }
+      }
+
+      var modalList = document.getElementById('support-modal-list');
+      if (modalList) {
+        if (list.length === 0) {
+          modalList.innerHTML = '<div class="support-empty">No contact links added yet.<br />Tap Refresh to check for updates from ' + esc(brandName) + '.</div>';
+        } else {
+          var mHtml = '';
+          for (var j = 0; j < list.length; j++) {
+            var ct = list[j];
+            mHtml += '<a class="support-link-row" href="' + escAttr(ct.href) + '" target="_blank" rel="noopener noreferrer">' +
+              '<span class="support-ico-badge ' + getContactColorClass(ct.type) + '">' + getContactIconSvg(ct.type, 18) + '</span>' +
+              '<span class="support-link-text"><strong>' + esc(ct.label) + '</strong>' +
+              (ct.sub ? '<span>' + esc(ct.sub) + '</span>' : '') +
+              '</span>' +
+              '<span class="support-link-arrow">&#8599;</span>' +
+              '</a>';
+          }
+          modalList.innerHTML = mHtml;
+        }
+      }
+    }
+
+    function openSupportModal() {
+      renderAppContacts();
+      var modal = document.getElementById('support-modal');
+      if (modal) addClass(modal, 'open');
+      syncAppConfig(false);
+    }
+
+    function closeSupportModal() {
+      var modal = document.getElementById('support-modal');
+      if (modal) removeClass(modal, 'open');
+    }
+
+    function syncAppConfig(manual) {
+      if (typeof manual === 'undefined') manual = false;
+      if (isSyncingConfig && !manual) return;
+      isSyncingConfig = true;
+
+      var noteEl = document.getElementById('support-sync-note');
+      if (noteEl && manual) noteEl.textContent = 'Syncing...';
+
+      function tryCfgUrl(index) {
+        if (index >= CONFIG_URLS.length) {
+          isSyncingConfig = false;
+          if (noteEl) noteEl.textContent = (trimStr(APP_CONFIG.brandName) || 'aAtha Labs') + (manual ? ' (offline)' : '');
+          return;
+        }
+
+        var xhr;
+        try {
+          xhr = new XMLHttpRequest();
+          xhr.open('GET', CONFIG_URLS[index] + '?t=' + (new Date().getTime()), true);
+          xhr.timeout = 8000;
+        } catch (e) {
+          tryCfgUrl(index + 1);
+          return;
+        }
+
+        var handled = false;
+        function failCfgOnce() {
+          if (handled) return;
+          handled = true;
+          tryCfgUrl(index + 1);
+        }
+
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState !== 4 || handled) return;
+          if (xhr.status >= 200 && xhr.status < 300) {
+            var cfg = safeJsonParse(xhr.responseText, null);
+            if (cfg && typeof cfg === 'object' && !isArray(cfg)) {
+              handled = true;
+              isSyncingConfig = false;
+              APP_CONFIG = cfg;
+              safeSetItem('cached_app_config', JSON.stringify(cfg));
+              renderAppContacts();
+              if (noteEl) noteEl.textContent = 'Updated • ' + (trimStr(APP_CONFIG.brandName) || 'aAtha Labs');
+              return;
+            }
+          }
+          failCfgOnce();
+        };
+
+        xhr.onerror = failCfgOnce;
+        xhr.ontimeout = failCfgOnce;
+
+        try {
+          xhr.send();
+        } catch (e) {
+          failCfgOnce();
+        }
+      }
+
+      tryCfgUrl(0);
     }
 
     // ================= STEP 1: REGION CONFIGURATION =================
@@ -2958,7 +3579,7 @@
         '<head>' +
         '<meta charset="UTF-8" />' +
         '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' +
-        '<title>CV Maker Lanka</title>' +
+        '<title>CvNest - CV</title>' +
         '<style>' +
         '@page { size: A4 portrait; margin: 0; }' +
         '* { -webkit-box-sizing: border-box; box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
