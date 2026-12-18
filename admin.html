@@ -1,303 +1,852 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV App - Admin Control Panel</title>
+  <title>CvNest Admin &mdash; aAtha Labs</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; padding-bottom: 50px; }
-    .topbar { background: #1e293b; padding: 14px 16px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
-    .topbar h1 { font-size: 17px; color: #38bdf8; }
-    .container { max-width: 760px; margin: 16px auto; padding: 0 12px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
-    .card h2 { font-size: 15px; color: #38bdf8; margin-bottom: 12px; border-bottom: 1px solid #334155; padding-bottom: 6px; }
-    label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; font-weight: 600; }
-    input, select, textarea { width: 100%; padding: 9px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13px; margin-bottom: 10px; }
-    textarea { font-family: monospace; min-height: 90px; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn { border: none; padding: 10px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; margin-bottom: 8px; }
-    .btn-blue { background: #0284c7; color: #fff; }
-    .btn-green { background: #10b981; color: #fff; }
-    .btn-amber { background: #d97706; color: #fff; }
-    .btn-red { background: #dc2626; color: #fff; width: auto; padding: 4px 10px; font-size: 11px; }
-    .layout-item { background: #0f172a; border: 1px solid #334155; padding: 10px; border-radius: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .badge { font-size: 11px; padding: 2px 8px; border-radius: 12px; margin-left: 6px; }
-    .badge-ad { background: #b45309; color: #fef3c7; }
-    .badge-free { background: #065f46; color: #d1fae5; }
-    .preview-box { background: #cbd5e1; padding: 10px; border-radius: 6px; overflow-x: auto; margin-top: 10px; }
-    #admin-preview { width: 210mm; min-height: 140mm; background: #fff; color: #1e293b; margin: 0 auto; }
+    :root {
+      --bg: #F2F2F7;
+      --card: #FFFFFF;
+      --input: #F2F2F7;
+      --text: #111113;
+      --muted: #6E6E73;
+      --border: #E5E5EA;
+      --blue: #007AFF;
+      --green: #34C759;
+      --red: #FF3B30;
+      --orange: #FF9500;
+    }
+    [data-theme="dark"] {
+      --bg: #000000;
+      --card: #1C1C1E;
+      --input: #2C2C2E;
+      --text: #FFFFFF;
+      --muted: #98989D;
+      --border: #38383A;
+      --blue: #0A84FF;
+      --green: #30D158;
+      --red: #FF453A;
+      --orange: #FF9F0A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 92px; line-height: 1.45; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .topbar h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
+    .topbar .sub { font-size: 11.5px; color: var(--muted); }
+    .btn-theme {
+      background: var(--input); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 12px 12px 24px; }
+
+    .tabs {
+      display: flex; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 4px; margin-bottom: 12px;
+    }
+    .tab-btn {
+      flex: 1; background: transparent; border: none; color: var(--muted);
+      padding: 9px 6px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--blue); color: #FFFFFF; }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .status-bar {
+      display: none; padding: 10px 12px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; margin-bottom: 12px;
+      background: rgba(0, 122, 255, 0.12); color: var(--blue); border: 1px solid rgba(0, 122, 255, 0.25);
+    }
+    .status-bar.ok { background: rgba(52, 199, 89, 0.14); color: #15803D; border-color: rgba(52, 199, 89, 0.35); }
+    [data-theme="dark"] .status-bar.ok { color: #4ADE80; }
+    .status-bar.err { background: rgba(255, 59, 48, 0.12); color: var(--red); border-color: rgba(255, 59, 48, 0.3); }
+
+    .section-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 14px 2px 8px;
+    }
+    .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+    .mini-actions { display: flex; }
+    .mini-actions button + button { margin-left: 6px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px; margin-bottom: 10px;
+    }
+
+    /* Collapsible Accordion Item */
+    .acc-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; margin-bottom: 10px; overflow: hidden;
+    }
+    .acc-head {
+      padding: 12px 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; user-select: none;
+    }
+    .acc-left { min-width: 0; flex: 1; padding-right: 8px; }
+    .acc-title {
+      font-size: 14.5px; font-weight: 700; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .acc-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px;
+      border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .badge-free { background: rgba(52, 199, 89, 0.16); color: #15803D; }
+    [data-theme="dark"] .badge-free { color: #4ADE80; }
+    .badge-ad { background: rgba(255, 149, 0, 0.16); color: #C2410C; }
+    [data-theme="dark"] .badge-ad { color: #FDBA74; }
+    .badge-off { background: rgba(142, 142, 147, 0.2); color: var(--muted); }
+
+    .acc-btns { display: flex; align-items: center; flex-shrink: 0; }
+    .acc-btns button + button { margin-left: 4px; }
+    .icon-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--input); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .icon-btn.del { color: var(--red); }
+    .chevron {
+      font-size: 12px; font-weight: 700; color: var(--blue);
+      background: rgba(0, 122, 255, 0.1); border: none; border-radius: 8px;
+      padding: 6px 9px; margin-left: 5px; cursor: pointer;
+    }
+
+    .acc-body { display: none; padding: 12px; border-top: 1px solid var(--border); }
+    .acc-card.open .acc-body { display: block; }
+
+    .field { margin-bottom: 10px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%; background: var(--input); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 11px; font-size: 14px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; min-height: 115px; resize: vertical; }
+
+    .row-2 { display: flex; }
+    .row-2 > .field { flex: 1; }
+    .row-2 > .field + .field { margin-left: 8px; }
+
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--input); padding: 9px 11px; border-radius: 10px; margin-bottom: 10px;
+    }
+    .switch-row strong { font-size: 13px; }
+    .switch-row span { display: block; font-size: 11px; color: var(--muted); }
+    .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green); }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 13px;
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-primary { background: var(--blue); color: #FFFFFF; }
+    .btn-green { background: var(--green); color: #FFFFFF; }
+    .btn-soft { background: var(--input); color: var(--text); border: 1px solid var(--border); }
+    .btn-full { width: 100%; }
+    .btn-row { display: flex; flex-wrap: wrap; }
+    .btn-row > button { flex: 1; min-width: 135px; margin: 0 6px 8px 0; }
+
+    .test-link {
+      display: inline-block; font-size: 12px; font-weight: 600; color: var(--blue);
+      text-decoration: none; margin-top: 4px; word-break: break-all;
+    }
+    .note-box {
+      font-size: 12px; color: var(--muted); background: var(--input);
+      border-radius: 10px; padding: 10px 11px; margin-top: 8px; line-height: 1.45;
+    }
+
+    .bottom-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: var(--card); border-top: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    .bottom-dock-inner { max-width: 720px; margin: 0 auto; display: flex; }
+    .bottom-dock-inner button + button { margin-left: 8px; }
+    .bottom-dock-inner .btn-green { flex: 2; }
+    .bottom-dock-inner .btn-soft { flex: 1; }
   </style>
 </head>
 <body>
 
-  <div class="topbar">
-    <h1>CV App Control Panel</h1>
-    <span style="font-size:12px;color:#94a3b8;" id="count-badge">0 Layouts</span>
-  </div>
+  <header class="topbar">
+    <div>
+      <h1>CvNest Admin</h1>
+      <div class="sub">aAtha Labs &bull; Simple Control Panel</div>
+    </div>
+    <button type="button" class="btn-theme" id="themeBtn" onclick="toggleTheme()">Dark</button>
+  </header>
 
-  <div class="container">
-    <!-- GITHUB AUTO-SYNC SETTINGS -->
-    <div class="card">
-      <h2>1. GitHub Connection (One-Time Setup)</h2>
-      <div class="row">
-        <div>
-          <label>GitHub Username</label>
-          <input type="text" id="ghUser" placeholder="e.g. kumara-dev" oninput="saveGH()" />
-        </div>
-        <div>
-          <label>Repository Name</label>
-          <input type="text" id="ghRepo" placeholder="e.g. cv-maker-app" oninput="saveGH()" />
-        </div>
-      </div>
-      <label>GitHub Personal Access Token (Fine-grained: Contents Read & Write)</label>
-      <input type="password" id="ghToken" placeholder="github_pat_..." oninput="saveGH()" />
-      <button class="btn btn-blue" onclick="loadFromGitHub()">Load Current Layouts from GitHub</button>
+  <main class="wrap">
+    <div id="statusBar" class="status-bar"></div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tab-contacts" onclick="switchTab('contacts')">Contacts</button>
+      <button type="button" class="tab-btn" id="tab-layouts" onclick="switchTab('layouts')">Layouts</button>
+      <button type="button" class="tab-btn" id="tab-github" onclick="switchTab('github')">Publish</button>
     </div>
 
-    <!-- CREATE NEW LAYOUT -->
-    <div class="card">
-      <h2>2. Create / Add New Layout</h2>
-      <div class="row">
-        <div>
-          <label>Layout Name (App eke penena nama)</label>
-          <input type="text" id="layName" placeholder="e.g. Royal Blue Pro" />
+    <!-- ================= TAB 1: CONTACTS & SUPPORT (config.json) ================= -->
+    <section id="pane-contacts" class="pane active">
+      <div class="card">
+        <div class="row-2">
+          <div class="field">
+            <label>App Name</label>
+            <input type="text" id="cfgAppName" placeholder="CvNest" oninput="saveCfgMeta()" />
+          </div>
+          <div class="field">
+            <label>Brand / Studio Name</label>
+            <input type="text" id="cfgBrandName" placeholder="aAtha Labs" oninput="saveCfgMeta()" />
+          </div>
         </div>
-        <div>
-          <label>Unlock Type</label>
-          <select id="layLocked">
-            <option value="true">Watch Ad to Unlock (Locked)</option>
-            <option value="false">Free (No Ad Required)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <div>
-          <label>Base Template Style</label>
-          <select id="baseStyle">
-            <option value="banner">Top Color Banner</option>
-            <option value="sidebar">Left Color Sidebar</option>
-            <option value="bordered">Top Accent Border</option>
-            <option value="centered">Classic Centered</option>
-          </select>
-        </div>
-        <div>
-          <label>Primary Theme Color</label>
-          <input type="color" id="themeColor" value="#1e40af" style="height:38px;padding:2px;" />
+        <div class="row-2">
+          <div class="field">
+            <label>Support Popup Title</label>
+            <input type="text" id="cfgSupportTitle" placeholder="Contact & Support" oninput="saveCfgMeta()" />
+          </div>
+          <div class="field">
+            <label>Subtitle</label>
+            <input type="text" id="cfgSupportSub" placeholder="CvNest by aAtha Labs" oninput="saveCfgMeta()" />
+          </div>
         </div>
       </div>
 
-      <button class="btn btn-amber" onclick="generateTemplateCode()">Auto-Generate HTML & CSS Code</button>
-
-      <label>CSS Code (Auto-generated or Custom)</label>
-      <textarea id="layCss" placeholder=".tpl-custom { padding: 20mm; }"></textarea>
-
-      <label>HTML Template (Placeholders: {{fullName}}, {{jobTitle}}, {{phone}}, {{email}}, {{address}}, {{summary}}, {{photoHTML}}, {{expHTML}}, {{eduHTML}}, {{skillsHTML}})</label>
-      <textarea id="layHtml" placeholder="<div>...</div>"></textarea>
-
-      <div class="row">
-        <button class="btn btn-blue" onclick="previewNewLayout()">Preview Layout</button>
-        <button class="btn btn-green" onclick="addLayoutToList()">+ Add to Layout List</button>
+      <div class="section-row">
+        <span class="section-title">Contact &amp; Support Links (<span id="contactCount">0</span>)</span>
+        <div class="mini-actions">
+          <button type="button" class="btn btn-soft btn-sm" onclick="toggleAllContacts(false)">Collapse All</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="toggleAllContacts(true)">Expand All</button>
+        </div>
       </div>
 
-      <div class="preview-box" id="preview-container" style="display:none;">
-        <style id="preview-style"></style>
-        <div id="admin-preview"></div>
-      </div>
-    </div>
+      <div id="contactsList"></div>
+      <button type="button" class="btn btn-primary btn-full" onclick="addContact()">+ Add Contact / Link</button>
 
-    <!-- MANAGE & PUBLISH -->
-    <div class="card">
-      <h2>3. Active App Layouts & Publish</h2>
-      <div id="active-list"></div>
-      <hr style="border-color:#334155;margin:12px 0;" />
-      <button class="btn btn-green" onclick="publishToGitHub()">Publish Live to App (Push to GitHub)</button>
-      <button class="btn btn-blue" onclick="copyJsonManual()">Copy layouts.json (Manual Upload)</button>
+      <div class="note-box">
+        Add any link you want (Buy Me a Coffee, Telegram, Email, WhatsApp, Phone, Website, YouTube, Facebook, Instagram, or Custom URL). Changes save locally here; tap <b>Publish Live</b> below to update the app.
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: COLLAPSIBLE CV LAYOUTS (layouts.json) ================= -->
+    <section id="pane-layouts" class="pane">
+      <div class="section-row">
+        <span class="section-title">CV Templates (<span id="layoutCount">0</span>)</span>
+        <div class="mini-actions">
+          <button type="button" class="btn btn-soft btn-sm" onclick="toggleAllLayouts(false)">Collapse All</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="toggleAllLayouts(true)">Expand All</button>
+        </div>
+      </div>
+
+      <div id="layoutsList"></div>
+      <button type="button" class="btn btn-primary btn-full" onclick="addLayout()">+ Add New Layout</button>
+
+      <div class="note-box">
+        Each layout supports single-page or multi-page (<code>data-page="1"</code> and <code>data-page="2"</code> with <code>data-main="1"</code>). Avoid CSS <code>:has()</code>, <code>display: grid</code>, <code>gap</code>, and <code>inset</code> for Android 6.0+ WebView compatibility.
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: GITHUB SYNC & PUBLISH ================= -->
+    <section id="pane-github" class="pane">
+      <div class="card">
+        <div class="row-2">
+          <div class="field">
+            <label>GitHub Repo (owner/repo)</label>
+            <input type="text" id="ghRepo" placeholder="ScottMcCall0/cv" oninput="saveGhSettings()" />
+          </div>
+          <div class="field">
+            <label>Branch</label>
+            <input type="text" id="ghBranch" placeholder="main" oninput="saveGhSettings()" />
+          </div>
+        </div>
+        <div class="field">
+          <label>GitHub Personal Access Token (Never put this inside the APK)</label>
+          <input type="password" id="ghToken" placeholder="ghp_... or github_pat_..." oninput="saveGhSettings()" />
+        </div>
+        <div class="switch-row">
+          <div>
+            <strong>Remember token on this browser</strong>
+            <span>Turn off if using a shared phone or computer</span>
+          </div>
+          <input type="checkbox" id="ghRemember" onchange="saveGhSettings()" />
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-soft" onclick="loadFromGitHub(true)">Load Live from GitHub</button>
+          <button type="button" class="btn btn-green" onclick="publishBoth()">Publish Both Live</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="publishFile('config.json')">Publish Contacts Only</button>
+          <button type="button" class="btn btn-primary" onclick="publishFile('layouts.json')">Publish Layouts Only</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">Manual Backup (No Token Needed)</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-soft" onclick="copyJson('config')">Copy config.json</button>
+          <button type="button" class="btn btn-soft" onclick="downloadJson('config')">Download config.json</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-soft" onclick="copyJson('layouts')">Copy layouts.json</button>
+          <button type="button" class="btn btn-soft" onclick="downloadJson('layouts')">Download layouts.json</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-dock">
+    <div class="bottom-dock-inner">
+      <button type="button" class="btn btn-soft" onclick="loadFromGitHub(true)">&#8635; Load Live</button>
+      <button type="button" class="btn btn-green" onclick="publishBoth()">Publish Live to App</button>
     </div>
   </div>
 
   <script>
-    let layoutsData = JSON.parse(localStorage.getItem('admin_layouts_cache')) || [
-      {
-        id: 'classic',
-        name: 'Classic Clean',
-        locked: true,
-        css: '.tpl-classic { padding: 20mm; } .tpl-classic .header { text-align: center; border-bottom: 2px solid #1e293b; padding-bottom: 12px; margin-bottom: 12px; } .tpl-classic .cv-sec-title { border-bottom: 1px solid #94a3b8; color: #1e293b; }',
-        html: '<div class="header">{{photoHTML}}<h1>{{fullName}}</h1><p style="color:#475569;font-weight:600;">{{jobTitle}}</p><p style="font-size:12px;margin-top:4px;">{{phone}} | {{email}} | {{address}}</p></div><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div>'
-      }
+    var CONTACT_TYPES = [
+      { id: 'buymeacoffee', label: 'Buy Me a Coffee', hint: 'e.g. aathalabs or https://buymeacoffee.com/aathalabs' },
+      { id: 'telegram', label: 'Telegram', hint: 'e.g. @aathalabs or https://t.me/aathalabs' },
+      { id: 'email', label: 'Email', hint: 'e.g. support@aathalabs.com' },
+      { id: 'whatsapp', label: 'WhatsApp', hint: 'Country code + number, e.g. 94771234567' },
+      { id: 'phone', label: 'Phone Call', hint: 'e.g. +94771234567' },
+      { id: 'website', label: 'Website', hint: 'e.g. https://aathalabs.com' },
+      { id: 'youtube', label: 'YouTube', hint: 'e.g. @channel or full channel URL' },
+      { id: 'facebook', label: 'Facebook', hint: 'e.g. page name or full URL' },
+      { id: 'instagram', label: 'Instagram', hint: 'e.g. @username or full URL' },
+      { id: 'custom', label: 'Custom Link', hint: 'e.g. https://ko-fi.com/...' }
     ];
 
-    function initAdmin() {
-      document.getElementById('ghUser').value = localStorage.getItem('gh_user') || '';
-      document.getElementById('ghRepo').value = localStorage.getItem('gh_repo') || '';
-      document.getElementById('ghToken').value = localStorage.getItem('gh_token') || '';
-      renderActiveList();
+    var appConfig = safeParse(localStorage.getItem('cvnest_admin_config'), {
+      appName: 'CvNest',
+      brandName: 'aAtha Labs',
+      supportTitle: 'Contact & Support',
+      supportSubtitle: 'CvNest by aAtha Labs',
+      contacts: []
+    });
+
+    var layouts = safeParse(localStorage.getItem('cvnest_admin_layouts'), []);
+    if (!Array.isArray(layouts)) layouts = [];
+
+    var openLayouts = {};
+    var openContacts = {};
+
+    function safeParse(raw, fallback) {
+      if (!raw) return fallback;
+      try { var d = JSON.parse(raw); return (d === null || typeof d === 'undefined') ? fallback : d; }
+      catch (e) { return fallback; }
     }
 
-    function saveGH() {
-      localStorage.setItem('gh_user', document.getElementById('ghUser').value.trim());
-      localStorage.setItem('gh_repo', document.getElementById('ghRepo').value.trim());
-      localStorage.setItem('gh_token', document.getElementById('ghToken').value.trim());
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function generateTemplateCode() {
-      const style = document.getElementById('baseStyle').value;
-      const color = document.getElementById('themeColor').value;
-      const id = 'tpl-' + Date.now();
-      let css = '', html = '';
-
-      if (style === 'banner') {
-        css = `.${id} .top-bar { background: ${color}; color: #fff; padding: 16mm 18mm; display: flex; align-items: center; gap: 16px; } .${id} .body { padding: 14mm 18mm; } .${id} .cv-sec-title { color: ${color}; border-left: 4px solid ${color}; padding-left: 8px; }`;
-        html = `<div class="top-bar">{{photoHTML}}<div><h1>{{fullName}}</h1><p>{{jobTitle}}</p><p style="font-size:12px;margin-top:5px;">{{phone}} | {{email}} | {{address}}</p></div></div><div class="body"><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div></div>`;
-      } else if (style === 'sidebar') {
-        css = `.${id} { display: flex; min-height: 297mm; } .${id} .side { width: 34%; background: ${color}; color: #fff; padding: 16mm 10mm; } .${id} .main { width: 66%; padding: 16mm 12mm; } .${id} .side .cv-sec-title { border-bottom: 1px solid rgba(255,255,255,0.4); color: #fff; } .${id} .main .cv-sec-title { border-bottom: 2px solid ${color}; color: ${color}; } .${id} .skill-tag { background: rgba(255,255,255,0.2); color: #fff; }`;
-        html = `<div class="side"><div style="text-align:center;margin-bottom:12px;">{{photoHTML}}</div><h2>{{fullName}}</h2><p style="font-size:13px;opacity:0.9;margin-bottom:14px;">{{jobTitle}}</p><div class="cv-sec-title">Contact</div><p style="font-size:12px;">{{phone}}</p><p style="font-size:12px;">{{email}}</p><p style="font-size:12px;margin-bottom:12px;">{{address}}</p><div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div></div><div class="main"><div class="cv-sec-title">Profile</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}</div>`;
-      } else if (style === 'bordered') {
-        css = `.${id} { padding: 18mm; border-top: 14px solid ${color}; } .${id} .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid ${color}; padding-bottom: 12px; } .${id} .cv-sec-title { color: ${color}; border-bottom: 1px solid #cbd5e1; }`;
-        html = `<div class="head"><div><h1 style="color:${color};">{{fullName}}</h1><p style="font-weight:600;">{{jobTitle}}</p><p style="font-size:12px;margin-top:4px;">{{phone}} | {{email}} | {{address}}</p></div>{{photoHTML}}</div><div class="cv-sec-title">Summary</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div>`;
-      } else {
-        css = `.${id} { padding: 20mm; } .${id} .head { text-align: center; border-bottom: 2px solid ${color}; padding-bottom: 12px; } .${id} .cv-sec-title { color: ${color}; border-bottom: 1px solid ${color}; }`;
-        html = `<div class="head">{{photoHTML}}<h1 style="color:${color};">{{fullName}}</h1><p>{{jobTitle}}</p><p style="font-size:12px;margin-top:4px;">{{phone}} | {{email}} | {{address}}</p></div><div class="cv-sec-title">Summary</div><p style="font-size:13px;">{{summary}}</p><div class="cv-sec-title">Experience</div>{{expHTML}}<div class="cv-sec-title">Education</div>{{eduHTML}}<div class="cv-sec-title">Skills</div><div>{{skillsHTML}}</div>`;
-      }
-
-      document.getElementById('layCss').value = css;
-      document.getElementById('layHtml').value = html;
-      document.getElementById('layCss').dataset.genId = id;
-      previewNewLayout();
+    function showStatus(msg, kind) {
+      var bar = document.getElementById('statusBar');
+      bar.className = 'status-bar' + (kind ? ' ' + kind : '');
+      bar.textContent = msg;
+      bar.style.display = 'block';
     }
 
-    function previewNewLayout() {
-      const css = document.getElementById('layCss').value;
-      const html = document.getElementById('layHtml').value;
-      const classId = document.getElementById('layCss').dataset.genId || 'tpl-preview';
-      if (!html) return alert("Generate or enter HTML first.");
-
-      document.getElementById('preview-container').style.display = 'block';
-      document.getElementById('preview-style').innerHTML = `
-        .cv-sec-title { font-size: 14px; text-transform: uppercase; font-weight: 700; margin: 12px 0 6px; padding-bottom: 3px; }
-        .skill-tag { display: inline-block; background: #e2e8f0; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin: 2px; }
-        ${css}
-      `;
-      const sample = html
-        .replace(/{{fullName}}/g, 'Kasun Perera')
-        .replace(/{{jobTitle}}/g, 'Senior Executive')
-        .replace(/{{phone}}/g, '+94 77 123 4567')
-        .replace(/{{email}}/g, 'kasun@email.com')
-        .replace(/{{address}}/g, 'Colombo, Sri Lanka')
-        .replace(/{{summary}}/g, 'Experienced professional skilled in operations and management.')
-        .replace(/{{photoHTML}}/g, '')
-        .replace(/{{expHTML}}/g, '<div><h4>Manager - ABC Ltd</h4><span style="font-size:12px;color:#64748b;">2022 - Present</span></div>')
-        .replace(/{{eduHTML}}/g, '<div><h4>BSc Management</h4><span style="font-size:12px;color:#64748b;">University of Colombo</span></div>')
-        .replace(/{{skillsHTML}}/g, '<span class="skill-tag">Leadership</span><span class="skill-tag">MS Excel</span>');
-
-      const box = document.getElementById('admin-preview');
-      box.className = classId;
-      box.innerHTML = sample;
+    function toggleTheme() {
+      var isDark = document.documentElement.getAttribute('data-theme') !== 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeBtn').textContent = isDark ? 'Light' : 'Dark';
+      try { localStorage.setItem('cvnest_admin_theme', isDark ? 'dark' : 'light'); } catch (e) {}
     }
 
-    function addLayoutToList() {
-      const name = document.getElementById('layName').value.trim();
-      const locked = document.getElementById('layLocked').value === 'true';
-      const css = document.getElementById('layCss').value.trim();
-      const html = document.getElementById('layHtml').value.trim();
-      const id = document.getElementById('layCss').dataset.genId || ('tpl-' + Date.now());
-
-      if (!name || !css || !html) return alert("Please fill Layout Name and generate HTML/CSS!");
-
-      layoutsData.push({ id, name, locked, css, html });
-      localStorage.setItem('admin_layouts_cache', JSON.stringify(layoutsData));
-      document.getElementById('layName').value = '';
-      document.getElementById('layCss').value = '';
-      document.getElementById('layHtml').value = '';
-      document.getElementById('preview-container').style.display = 'none';
-      renderActiveList();
-      alert("Added to list! Now click 'Publish Live to App' below.");
-    }
-
-    function toggleLock(idx) {
-      layoutsData[idx].locked = !layoutsData[idx].locked;
-      localStorage.setItem('admin_layouts_cache', JSON.stringify(layoutsData));
-      renderActiveList();
-    }
-
-    function deleteLayout(idx) {
-      if (!confirm("Delete '" + layoutsData[idx].name + "'?")) return;
-      layoutsData.splice(idx, 1);
-      localStorage.setItem('admin_layouts_cache', JSON.stringify(layoutsData));
-      renderActiveList();
-    }
-
-    function renderActiveList() {
-      document.getElementById('count-badge').innerText = layoutsData.length + ' Layouts';
-      document.getElementById('active-list').innerHTML = layoutsData.map((l, i) => `
-        <div class="layout-item">
-          <div>
-            <strong>${l.name}</strong>
-            <span class="badge ${l.locked ? 'badge-ad' : 'badge-free'}" onclick="toggleLock(${i})" style="cursor:pointer;">
-              ${l.locked ? 'Ad-Locked (Tap to make Free)' : 'Free (Tap to Lock)'}
-            </span>
-          </div>
-          <button class="btn btn-red" onclick="deleteLayout(${i})">Delete</button>
-        </div>
-      `).join('');
-    }
-
-    async function loadFromGitHub() {
-      const user = localStorage.getItem('gh_user');
-      const repo = localStorage.getItem('gh_repo');
-      if (!user || !repo) return alert("Enter GitHub Username and Repo first.");
-      try {
-        const res = await fetch(`https://${user}.github.io/${repo}/layouts.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error("layouts.json not found yet on GitHub Pages.");
-        layoutsData = await res.json();
-        localStorage.setItem('admin_layouts_cache', JSON.stringify(layoutsData));
-        renderActiveList();
-        alert("Loaded " + layoutsData.length + " live layouts from GitHub!");
-      } catch (err) {
-        alert(err.message);
+    function switchTab(name) {
+      var tabs = ['contacts', 'layouts', 'github'];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i];
+        document.getElementById('tab-' + t).className = 'tab-btn' + (t === name ? ' active' : '');
+        document.getElementById('pane-' + t).className = 'pane' + (t === name ? ' active' : '');
       }
     }
 
-    async function publishToGitHub() {
-      const user = localStorage.getItem('gh_user');
-      const repo = localStorage.getItem('gh_repo');
-      const token = localStorage.getItem('gh_token');
-      if (!user || !repo || !token) return alert("Please fill GitHub Username, Repo, and Token in Section 1.");
+    function getTypeInfo(typeId) {
+      for (var i = 0; i < CONTACT_TYPES.length; i++) {
+        if (CONTACT_TYPES[i].id === typeId) return CONTACT_TYPES[i];
+      }
+      return CONTACT_TYPES[CONTACT_TYPES.length - 1];
+    }
 
-      const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/layouts.json`;
-      let sha = null;
+    function normalizeContactUrl(type, rawVal) {
+      var v = String(rawVal || '').trim();
+      if (!v) return '';
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(v)) return v;
+      if (type === 'email') return v.indexOf('@') !== -1 ? 'mailto:' + v : '';
+      if (type === 'whatsapp') { var d = v.replace(/[^0-9]/g, ''); return d ? 'https://wa.me/' + d : ''; }
+      if (type === 'phone') { var plus = v.charAt(0) === '+' ? '+' : ''; var p = v.replace(/[^0-9]/g, ''); return p ? 'tel:' + plus + p : ''; }
+      if (type === 'telegram') { var u = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_]/g, ''); return u ? 'https://t.me/' + u : ''; }
+      if (type === 'buymeacoffee') { var b = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_.-]/g, ''); return b ? 'https://buymeacoffee.com/' + b : ''; }
+      if (type === 'youtube') { var y = v.replace(/\s+/g, ''); return y.charAt(0) === '@' ? 'https://youtube.com/' + y : 'https://youtube.com/@' + y; }
+      if (type === 'facebook') return 'https://facebook.com/' + v.replace(/^@+/, '');
+      if (type === 'instagram') return 'https://instagram.com/' + v.replace(/^@+/, '');
+      return v.indexOf('.') !== -1 ? 'https://' + v : '';
+    }
 
+    function saveLocal() {
       try {
-        const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
-        if (getRes.ok) {
-          const existing = await getRes.json();
-          sha = existing.sha;
+        localStorage.setItem('cvnest_admin_config', JSON.stringify(appConfig));
+        localStorage.setItem('cvnest_admin_layouts', JSON.stringify(layouts));
+      } catch (e) {}
+    }
+
+    function saveCfgMeta() {
+      appConfig.appName = document.getElementById('cfgAppName').value.trim() || 'CvNest';
+      appConfig.brandName = document.getElementById('cfgBrandName').value.trim() || 'aAtha Labs';
+      appConfig.supportTitle = document.getElementById('cfgSupportTitle').value.trim() || 'Contact & Support';
+      appConfig.supportSubtitle = document.getElementById('cfgSupportSub').value.trim() || (appConfig.appName + ' by ' + appConfig.brandName);
+      saveLocal();
+    }
+
+    function syncCfgMetaInputs() {
+      document.getElementById('cfgAppName').value = appConfig.appName || 'CvNest';
+      document.getElementById('cfgBrandName').value = appConfig.brandName || 'aAtha Labs';
+      document.getElementById('cfgSupportTitle').value = appConfig.supportTitle || 'Contact & Support';
+      document.getElementById('cfgSupportSub').value = appConfig.supportSubtitle || 'CvNest by aAtha Labs';
+    }
+
+    // ================= CONTACTS CRUD =================
+    function addContact() {
+      if (!Array.isArray(appConfig.contacts)) appConfig.contacts = [];
+      appConfig.contacts.push({
+        type: 'buymeacoffee',
+        label: 'Buy Me a Coffee',
+        value: '',
+        note: '',
+        enabled: true
+      });
+      var idx = appConfig.contacts.length - 1;
+      openContacts[idx] = true;
+      saveLocal();
+      renderContacts();
+    }
+
+    function toggleContact(i) {
+      openContacts[i] = !openContacts[i];
+      renderContacts();
+    }
+
+    function toggleAllContacts(open) {
+      openContacts = {};
+      var arr = appConfig.contacts || [];
+      if (open) { for (var i = 0; i < arr.length; i++) openContacts[i] = true; }
+      renderContacts();
+    }
+
+    function moveContact(i, dir, ev) {
+      if (ev) ev.stopPropagation();
+      var j = i + dir;
+      var arr = appConfig.contacts;
+      if (j < 0 || j >= arr.length) return;
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      openContacts = {};
+      saveLocal();
+      renderContacts();
+    }
+
+    function delContact(i, ev) {
+      if (ev) ev.stopPropagation();
+      if (!confirm('Delete this contact link?')) return;
+      appConfig.contacts.splice(i, 1);
+      openContacts = {};
+      saveLocal();
+      renderContacts();
+    }
+
+    function updateContactType(i, newType) {
+      var c = appConfig.contacts[i];
+      var oldInfo = getTypeInfo(c.type);
+      c.type = newType;
+      var newInfo = getTypeInfo(newType);
+      if (!c.label || c.label === oldInfo.label) {
+        c.label = newInfo.label;
+      }
+      saveLocal();
+      renderContacts();
+    }
+
+    function updateContactField(i, key, val) {
+      appConfig.contacts[i][key] = val;
+      saveLocal();
+      if (key === 'label') {
+        var t = document.getElementById('ct-title-' + i);
+        if (t) t.textContent = val || 'Untitled Link';
+      }
+      if (key === 'value') {
+        var url = normalizeContactUrl(appConfig.contacts[i].type, val);
+        var link = document.getElementById('ct-preview-' + i);
+        if (link) {
+          link.textContent = url ? ('Open: ' + url + ' \u2197') : 'Enter a valid handle, number, email, or URL';
+          link.href = url || '#';
+        }
+      }
+      if (key === 'enabled') {
+        renderContacts();
+      }
+    }
+
+    function renderContacts() {
+      var arr = Array.isArray(appConfig.contacts) ? appConfig.contacts : [];
+      document.getElementById('contactCount').textContent = arr.length;
+      var container = document.getElementById('contactsList');
+      if (arr.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">No contact links yet. Tap <b>+ Add Contact / Link</b> below to add Buy Me a Coffee, Telegram, Email, WhatsApp, or any custom URL.</div>';
+        return;
+      }
+
+      var html = '';
+      for (var i = 0; i < arr.length; i++) {
+        var c = arr[i];
+        var info = getTypeInfo(c.type || 'custom');
+        var isOpen = Boolean(openContacts[i]);
+        var url = normalizeContactUrl(c.type || 'custom', c.value || '');
+        var optsHtml = '';
+        for (var k = 0; k < CONTACT_TYPES.length; k++) {
+          var t = CONTACT_TYPES[k];
+          optsHtml += '<option value="' + t.id + '"' + (c.type === t.id ? ' selected' : '') + '>' + esc(t.label) + '</option>';
         }
 
-        const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(layoutsData, null, 2))));
-        const body = { message: "Update CV layouts via Admin Control Panel", content: contentBase64 };
-        if (sha) body.sha = sha;
+        html +=
+          '<div class="acc-card' + (isOpen ? ' open' : '') + '">' +
+            '<div class="acc-head" onclick="toggleContact(' + i + ')">' +
+              '<div class="acc-left">' +
+                '<div class="acc-title"><span id="ct-title-' + i + '">' + esc(c.label || info.label) + '</span>' +
+                (c.enabled === false ? '<span class="badge badge-off">Hidden</span>' : '<span class="badge badge-free">' + esc(info.label) + '</span>') +
+                '</div>' +
+                '<div class="acc-meta">' + esc(c.value || 'Not set yet') + '</div>' +
+              '</div>' +
+              '<div class="acc-btns">' +
+                '<button type="button" class="icon-btn" onclick="moveContact(' + i + ',-1,event)">&uarr;</button>' +
+                '<button type="button" class="icon-btn" onclick="moveContact(' + i + ',1,event)">&darr;</button>' +
+                '<button type="button" class="icon-btn del" onclick="delContact(' + i + ',event)">&#10005;</button>' +
+                '<button type="button" class="chevron">' + (isOpen ? '&#9652; Close' : '&#9662; Edit') + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="acc-body">' +
+              '<div class="row-2">' +
+                '<div class="field"><label>Type / Icon</label><select onchange="updateContactType(' + i + ', this.value)">' + optsHtml + '</select></div>' +
+                '<div class="field"><label>Display Label</label><input type="text" value="' + esc(c.label || '') + '" placeholder="e.g. Support on Coffee" oninput="updateContactField(' + i + ',\'label\',this.value)" /></div>' +
+              '</div>' +
+              '<div class="field"><label>Value / Handle / Number / URL</label>' +
+                '<input type="text" value="' + esc(c.value || '') + '" placeholder="' + esc(info.hint) + '" oninput="updateContactField(' + i + ',\'value\',this.value)" />' +
+                '<a class="test-link" id="ct-preview-' + i + '" href="' + esc(url || '#') + '" target="_blank" rel="noopener noreferrer">' + (url ? ('Open: ' + esc(url) + ' \u2197') : 'Enter a valid handle, number, email, or URL') + '</a>' +
+              '</div>' +
+              '<div class="field"><label>Short Subtitle (Optional)</label>' +
+                '<input type="text" value="' + esc(c.note || '') + '" placeholder="e.g. Reply within 24 hours" oninput="updateContactField(' + i + ',\'note\',this.value)" /></div>' +
+              '<div class="switch-row"><div><strong>Show in App</strong><span>Uncheck to hide without deleting</span></div>' +
+                '<input type="checkbox"' + (c.enabled === false ? '' : ' checked') + ' onchange="updateContactField(' + i + ',\'enabled\',this.checked)" /></div>' +
+            '</div>' +
+          '</div>';
+      }
+      container.innerHTML = html;
+    }
 
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
-        });
+    // ================= COLLAPSIBLE LAYOUTS CRUD =================
+    function addLayout() {
+      var num = layouts.length + 1;
+      layouts.push({
+        id: 'template' + num,
+        name: 'New Layout ' + num,
+        locked: true,
+        css: '',
+        html: ''
+      });
+      openLayouts[layouts.length - 1] = true;
+      saveLocal();
+      renderLayouts();
+    }
 
-        if (!putRes.ok) throw new Error("GitHub API Error: " + putRes.status);
-        alert("Published! Aluth layouts tika 1-2 minutes walin app eke live wenawa.");
-      } catch (e) {
-        alert("Publish failed: " + e.message);
+    function toggleLayout(i) {
+      openLayouts[i] = !openLayouts[i];
+      renderLayouts();
+    }
+
+    function toggleAllLayouts(open) {
+      openLayouts = {};
+      if (open) { for (var i = 0; i < layouts.length; i++) openLayouts[i] = true; }
+      renderLayouts();
+    }
+
+    function moveLayout(i, dir, ev) {
+      if (ev) ev.stopPropagation();
+      var j = i + dir;
+      if (j < 0 || j >= layouts.length) return;
+      var tmp = layouts[i]; layouts[i] = layouts[j]; layouts[j] = tmp;
+      openLayouts = {};
+      saveLocal();
+      renderLayouts();
+    }
+
+    function delLayout(i, ev) {
+      if (ev) ev.stopPropagation();
+      if (!confirm('Delete layout "' + (layouts[i].name || layouts[i].id) + '"?')) return;
+      layouts.splice(i, 1);
+      openLayouts = {};
+      saveLocal();
+      renderLayouts();
+    }
+
+    function updateLayoutField(i, key, val) {
+      if (key === 'id') val = String(val || '').replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase();
+      layouts[i][key] = val;
+      saveLocal();
+      if (key === 'name') {
+        var t = document.getElementById('ly-title-' + i);
+        if (t) t.textContent = val || 'Untitled Layout';
+      }
+      if (key === 'locked') renderLayouts();
+    }
+
+    function renderLayouts() {
+      document.getElementById('layoutCount').textContent = layouts.length;
+      var container = document.getElementById('layoutsList');
+      if (layouts.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">No layouts loaded yet. Tap <b>Load Live</b> at the bottom to pull your current GitHub layouts, or add a new one.</div>';
+        return;
+      }
+
+      var html = '';
+      for (var i = 0; i < layouts.length; i++) {
+        var l = layouts[i];
+        var isOpen = Boolean(openLayouts[i]);
+        var isFree = (l.locked === false);
+        html +=
+          '<div class="acc-card' + (isOpen ? ' open' : '') + '">' +
+            '<div class="acc-head" onclick="toggleLayout(' + i + ')">' +
+              '<div class="acc-left">' +
+                '<div class="acc-title"><span id="ly-title-' + i + '">' + esc(l.name || 'Untitled Layout') + '</span>' +
+                (isFree ? '<span class="badge badge-free">Free</span>' : '<span class="badge badge-ad">Ad</span>') +
+                '</div>' +
+                '<div class="acc-meta">ID: ' + esc(l.id || 'tpl') + '</div>' +
+              '</div>' +
+              '<div class="acc-btns">' +
+                '<button type="button" class="icon-btn" onclick="moveLayout(' + i + ',-1,event)">&uarr;</button>' +
+                '<button type="button" class="icon-btn" onclick="moveLayout(' + i + ',1,event)">&darr;</button>' +
+                '<button type="button" class="icon-btn del" onclick="delLayout(' + i + ',event)">&#10005;</button>' +
+                '<button type="button" class="chevron">' + (isOpen ? '&#9652; Close' : '&#9662; Edit') + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="acc-body">' +
+              '<div class="row-2">' +
+                '<div class="field"><label>Template Name</label><input type="text" value="' + esc(l.name || '') + '" oninput="updateLayoutField(' + i + ',\'name\',this.value)" /></div>' +
+                '<div class="field"><label>Template ID</label><input type="text" value="' + esc(l.id || '') + '" oninput="updateLayoutField(' + i + ',\'id\',this.value)" /></div>' +
+              '</div>' +
+              '<div class="switch-row"><div><strong>Require Rewarded Ad (Locked)</strong><span>Uncheck to make this layout free</span></div>' +
+                '<input type="checkbox"' + (isFree ? '' : ' checked') + ' onchange="updateLayoutField(' + i + ',\'locked\',this.checked)" /></div>' +
+              '<div class="field"><label>CSS Code</label><textarea oninput="updateLayoutField(' + i + ',\'css\',this.value)">' + esc(l.css || '') + '</textarea></div>' +
+              '<div class="field"><label>HTML Code (Single or data-page="1" / data-page="2")</label><textarea oninput="updateLayoutField(' + i + ',\'html\',this.value)">' + esc(l.html || '') + '</textarea></div>' +
+            '</div>' +
+          '</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    // ================= GITHUB API SYNC & PUBLISH =================
+    function getGhConfig() {
+      return {
+        repo: (document.getElementById('ghRepo').value || 'ScottMcCall0/cv').trim(),
+        branch: (document.getElementById('ghBranch').value || 'main').trim(),
+        token: (document.getElementById('ghToken').value || '').trim(),
+        remember: document.getElementById('ghRemember').checked
+      };
+    }
+
+    function saveGhSettings() {
+      var gh = getGhConfig();
+      try {
+        localStorage.setItem('cvnest_gh_repo', gh.repo);
+        localStorage.setItem('cvnest_gh_branch', gh.branch);
+        localStorage.setItem('cvnest_gh_remember', gh.remember ? '1' : '0');
+        if (gh.remember && gh.token) {
+          localStorage.setItem('cvnest_gh_token', gh.token);
+        } else {
+          localStorage.removeItem('cvnest_gh_token');
+        }
+      } catch (e) {}
+    }
+
+    function loadGhSettings() {
+      try {
+        document.getElementById('ghRepo').value = localStorage.getItem('cvnest_gh_repo') || 'ScottMcCall0/cv';
+        document.getElementById('ghBranch').value = localStorage.getItem('cvnest_gh_branch') || 'main';
+        var rem = localStorage.getItem('cvnest_gh_remember') === '1';
+        document.getElementById('ghRemember').checked = rem;
+        if (rem) document.getElementById('ghToken').value = localStorage.getItem('cvnest_gh_token') || '';
+      } catch (e) {}
+    }
+
+    function toBase64Utf8(str) {
+      var bytes = new TextEncoder().encode(str);
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function fetchRawJson(repo, branch, path) {
+      var url = 'https://raw.githubusercontent.com/' + repo + '/' + branch + '/' + path + '?t=' + Date.now();
+      var res = await fetch(url);
+      if (!res.ok) throw new Error(path + ' HTTP ' + res.status);
+      return await res.json();
+    }
+
+    async function loadFromGitHub(notify) {
+      var gh = getGhConfig();
+      if (notify) showStatus('Loading live files from GitHub...', '');
+      var loaded = [];
+      try {
+        var remoteLayouts = await fetchRawJson(gh.repo, gh.branch, 'layouts.json');
+        if (Array.isArray(remoteLayouts)) {
+          layouts = remoteLayouts;
+          loaded.push('layouts.json (' + layouts.length + ')');
+        }
+      } catch (e) {}
+
+      try {
+        var remoteCfg = await fetchRawJson(gh.repo, gh.branch, 'config.json');
+        if (remoteCfg && typeof remoteCfg === 'object' && !Array.isArray(remoteCfg)) {
+          appConfig = remoteCfg;
+          if (!Array.isArray(appConfig.contacts)) appConfig.contacts = [];
+          loaded.push('config.json (' + appConfig.contacts.length + ' contacts)');
+        }
+      } catch (e) {}
+
+      saveLocal();
+      syncCfgMetaInputs();
+      renderContacts();
+      renderLayouts();
+      if (notify) {
+        if (loaded.length > 0) showStatus('Loaded: ' + loaded.join(', '), 'ok');
+        else showStatus('Could not load files from GitHub. Check repo/branch or internet.', 'err');
       }
     }
 
-    function copyJsonManual() {
-      navigator.clipboard.writeText(JSON.stringify(layoutsData, null, 2));
-      alert("layouts.json copied to clipboard!");
+    async function pushFileToGitHub(repo, branch, token, path, contentStr) {
+      var apiUrl = 'https://api.github.com/repos/' + repo + '/contents/' + path;
+      var headers = {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': 'Bearer ' + token,
+        'Content-Type': 'application/json'
+      };
+
+      var sha = null;
+      var getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(branch), { headers: headers });
+      if (getRes.ok) {
+        var existing = await getRes.json();
+        sha = existing.sha || null;
+      } else if (getRes.status !== 404) {
+        var errTxt = await getRes.text();
+        throw new Error(path + ' lookup failed (' + getRes.status + '): ' + errTxt.slice(0, 120));
+      }
+
+      var body = {
+        message: 'Update ' + path + ' via CvNest Admin',
+        content: toBase64Utf8(contentStr),
+        branch: branch
+      };
+      if (sha) body.sha = sha;
+
+      var putRes = await fetch(apiUrl, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+      if (!putRes.ok) {
+        var putErr = await putRes.text();
+        throw new Error(path + ' publish failed (' + putRes.status + '): ' + putErr.slice(0, 140));
+      }
     }
 
-    initAdmin();
+    async function publishFile(path) {
+      var gh = getGhConfig();
+      if (!gh.token) {
+        switchTab('github');
+        showStatus('Please enter your GitHub Personal Access Token in Publish tab.', 'err');
+        return;
+      }
+      saveCfgMeta();
+      showStatus('Publishing ' + path + '...', '');
+      try {
+        var payload = path === 'config.json'
+          ? JSON.stringify(appConfig, null, 2) + '\n'
+          : JSON.stringify(layouts, null, 2) + '\n';
+        await pushFileToGitHub(gh.repo, gh.branch, gh.token, path, payload);
+        showStatus('Published ' + path + ' live! Tap Refresh in CvNest app.', 'ok');
+      } catch (e) {
+        showStatus('Error: ' + e.message, 'err');
+      }
+    }
+
+    async function publishBoth() {
+      var gh = getGhConfig();
+      if (!gh.token) {
+        switchTab('github');
+        showStatus('Please enter your GitHub Personal Access Token in Publish tab.', 'err');
+        return;
+      }
+      saveCfgMeta();
+      showStatus('Publishing config.json and layouts.json...', '');
+      try {
+        await pushFileToGitHub(gh.repo, gh.branch, gh.token, 'config.json', JSON.stringify(appConfig, null, 2) + '\n');
+        await pushFileToGitHub(gh.repo, gh.branch, gh.token, 'layouts.json', JSON.stringify(layouts, null, 2) + '\n');
+        showStatus('Both config.json & layouts.json published live!', 'ok');
+      } catch (e) {
+        showStatus('Error: ' + e.message, 'err');
+      }
+    }
+
+    function copyJson(which) {
+      saveCfgMeta();
+      var txt = which === 'config'
+        ? JSON.stringify(appConfig, null, 2) + '\n'
+        : JSON.stringify(layouts, null, 2) + '\n';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          showStatus('Copied ' + which + '.json to clipboard.', 'ok');
+        }).catch(function() {
+          prompt('Copy JSON:', txt);
+        });
+      } else {
+        prompt('Copy JSON:', txt);
+      }
+    }
+
+    function downloadJson(which) {
+      saveCfgMeta();
+      var filename = which === 'config' ? 'config.json' : 'layouts.json';
+      var txt = which === 'config'
+        ? JSON.stringify(appConfig, null, 2) + '\n'
+        : JSON.stringify(layouts, null, 2) + '\n';
+      var blob = new Blob([txt], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showStatus('Downloaded ' + filename, 'ok');
+    }
+
+    // INIT
+    (function init() {
+      try {
+        var t = localStorage.getItem('cvnest_admin_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        document.getElementById('themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
+      } catch (e) {}
+      loadGhSettings();
+      syncCfgMetaInputs();
+      renderContacts();
+      renderLayouts();
+      if (layouts.length === 0) loadFromGitHub(false);
+    })();
   </script>
 </body>
 </html>
