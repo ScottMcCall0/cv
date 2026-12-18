@@ -511,6 +511,116 @@
       color: #98989D;
     }
 
+    /* Bottom Footer Checkboxes (Date / Location / Signature) */
+    .footer-opts-divider {
+      height: 1px;
+      background: rgba(60, 60, 67, 0.12);
+      margin: 12px 0 10px;
+    }
+    html[data-theme="dark"] .footer-opts-divider {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .footer-opts-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #6E6E73;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    html[data-theme="dark"] .footer-opts-label {
+      color: #98989D;
+    }
+    .ios-check-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: #F2F2F7;
+      background: var(--bg-input);
+      margin-bottom: 8px;
+      cursor: pointer;
+      position: relative;
+    }
+    html[data-theme="dark"] .ios-check-row {
+      background: #2C2C2E;
+    }
+    .ios-check-row:last-child {
+      margin-bottom: 0;
+    }
+    .ios-check-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ios-check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #C7C7CC;
+      background: #FFFFFF;
+      text-align: center;
+      line-height: 18px;
+      font-size: 13px;
+      font-weight: 800;
+      color: transparent;
+      margin-right: 11px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      -webkit-transition: background-color 0.18s ease, border-color 0.18s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    html[data-theme="dark"] .ios-check-box {
+      background: #1C1C1E;
+      border-color: #545458;
+    }
+    .ios-check-box:after {
+      content: "\2713";
+    }
+    .ios-check-input:checked + .ios-check-box {
+      background: #007AFF;
+      border-color: #007AFF;
+      color: #FFFFFF;
+    }
+    html[data-theme="dark"] .ios-check-input:checked + .ios-check-box {
+      background: #0A84FF;
+      border-color: #0A84FF;
+      color: #FFFFFF;
+    }
+    .ios-check-text {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+    }
+    .ios-check-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #000000;
+      color: var(--text-primary);
+    }
+    html[data-theme="dark"] .ios-check-text strong {
+      color: #FFFFFF;
+    }
+    .ios-check-text span {
+      display: block;
+      font-size: 11.5px;
+      color: #6E6E73;
+      color: var(--text-secondary);
+      margin-top: 1px;
+      line-height: 1.3;
+    }
+    html[data-theme="dark"] .ios-check-text span {
+      color: #98989D;
+    }
+
     .ios-card {
       width: 100%;
       background: #FFFFFF;
@@ -1204,26 +1314,96 @@
     }
     .cv-hobbies-text { font-size: 12.5px; line-height: 1.45; color: #334155; margin-top: 2px; }
     .cv-decl-box {
-      margin-top: 14px;
-      padding-top: 8px;
+      margin-top: 16px;
+      padding-top: 10px;
       border-top: 1px solid #cbd5e1;
       font-size: 11.5px;
-      color: #334155;
+      color: #1e293b;
       line-height: 1.45;
-      font-style: italic;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
-    .cv-decl-meta {
-      margin-top: 6px;
+    .cv-decl-text {
+      font-style: italic;
+      color: #334155;
+      margin: 0 0 10px 0;
+    }
+    .cv-decl-text-only {
+      margin-bottom: 0;
+    }
+    .cv-footer-row {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
+      -webkit-box-align: end;
+      -webkit-align-items: flex-end;
+      align-items: flex-end;
+      margin-top: 8px;
       font-style: normal;
-      font-weight: 600;
       font-size: 11.5px;
       color: #0f172a;
+    }
+    .cv-footer-row.sig-only {
+      -webkit-box-pack: end;
+      -webkit-justify-content: flex-end;
+      justify-content: flex-end;
+    }
+    .cv-footer-left {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      padding-right: 16px;
+    }
+    .cv-footer-item {
+      margin-top: 8px;
+      line-height: 1.45;
+      color: #0f172a;
+    }
+    .cv-footer-item:first-child {
+      margin-top: 0;
+    }
+    .cv-footer-label {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .cv-footer-val {
+      font-weight: 600;
+    }
+    .cv-dotted-inline {
+      display: inline-block;
+      min-width: 110px;
+      height: 12px;
+      border-bottom: 1.5px dotted #334155;
+      vertical-align: baseline;
+    }
+    .cv-sig-block {
+      width: 175px;
+      text-align: center;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+    .cv-sig-space {
+      height: 28px;
+    }
+    .cv-sig-line {
+      width: 100%;
+      height: 1px;
+      border-bottom: 1.5px dotted #334155;
+      margin-bottom: 4px;
+    }
+    .cv-sig-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.2px;
+    }
+    .cv-sig-name {
+      font-size: 10.5px;
+      color: #475569;
+      margin-top: 1px;
     }
 
     /* CV Visual Percentage Progress Bars (Legacy-Safe Flex Wrap) */
@@ -1489,13 +1669,13 @@
         </div>
       </div>
 
-      <!-- Declaration Toggle (Hidden for Western, Default OFF) -->
+      <!-- Declaration & Bottom Footer (Hidden for Western, Default OFF) -->
       <div id="card-decl-wrap">
-        <div class="section-header">Declaration (Optional)</div>
+        <div class="section-header">Declaration &amp; Bottom Footer (Optional)</div>
         <div class="ios-card">
           <div class="toggle-row">
             <div class="toggle-row-text">
-              <strong>Add Declaration at Bottom</strong>
+              <strong>Add Declaration Text</strong>
               <span>"I hereby certify that the above information is true and accurate..."</span>
             </div>
             <label class="ios-switch-plain" aria-label="Toggle Declaration">
@@ -1503,14 +1683,45 @@
               <span class="ios-slider-plain"></span>
             </label>
           </div>
-          <div id="decl-extra-fields" style="display:none;margin-top:12px;">
-            <div class="field-row">
-              <label>Place / City (Optional)</label>
-              <input type="text" class="ios-input" id="declPlace" placeholder="e.g. Colombo" oninput="saveDetails()" />
+
+          <div class="footer-opts-divider"></div>
+          <div class="footer-opts-label">Show at Bottom (Check Boxes)</div>
+
+          <label class="ios-check-row">
+            <input type="checkbox" class="ios-check-input" id="footerShowDate" onchange="updateFooterOptions(true)" />
+            <span class="ios-check-box"></span>
+            <span class="ios-check-text">
+              <strong>Date</strong>
+              <span>Shows typed date, or a dotted blank line if left empty</span>
+            </span>
+          </label>
+
+          <label class="ios-check-row">
+            <input type="checkbox" class="ios-check-input" id="footerShowLocation" onchange="updateFooterOptions(true)" />
+            <span class="ios-check-box"></span>
+            <span class="ios-check-text">
+              <strong>Location</strong>
+              <span>Shows city/location, or a dotted blank line if left empty</span>
+            </span>
+          </label>
+
+          <label class="ios-check-row">
+            <input type="checkbox" class="ios-check-input" id="footerShowSignature" onchange="updateFooterOptions(true)" />
+            <span class="ios-check-box"></span>
+            <span class="ios-check-text">
+              <strong>Signature</strong>
+              <span>Adds a dotted blank line for Applicant&apos;s Signature</span>
+            </span>
+          </label>
+
+          <div id="footer-extra-fields" style="display:none;margin-top:12px;">
+            <div class="field-row" id="wrap-decl-date" style="display:none;">
+              <label>Date (Optional &mdash; leave blank for dotted line)</label>
+              <input type="text" class="ios-input" id="declDate" placeholder="e.g. 2026-12-18" oninput="saveDetails()" />
             </div>
-            <div class="field-row">
-              <label>Date (Optional)</label>
-              <input type="text" class="ios-input" id="declDate" placeholder="e.g. 2026-12-17" oninput="saveDetails()" />
+            <div class="field-row" id="wrap-decl-place" style="display:none;">
+              <label>Location / City (Optional &mdash; leave blank for dotted line)</label>
+              <input type="text" class="ios-input" id="declPlace" placeholder="e.g. Colombo" oninput="saveDetails()" />
             </div>
           </div>
         </div>
@@ -1799,6 +2010,13 @@
         declEnabled: Boolean(saved.declEnabled),
         declPlace: saved.declPlace || '',
         declDate: saved.declDate || '',
+        footerShowDate: Object.prototype.hasOwnProperty.call(saved, 'footerShowDate')
+          ? Boolean(saved.footerShowDate)
+          : Boolean(saved.declEnabled && saved.declDate && trimStr(saved.declDate)),
+        footerShowLocation: Object.prototype.hasOwnProperty.call(saved, 'footerShowLocation')
+          ? Boolean(saved.footerShowLocation)
+          : Boolean(saved.declEnabled && saved.declPlace && trimStr(saved.declPlace)),
+        footerShowSignature: Boolean(saved.footerShowSignature),
         experiences: normalizeArrayItems(saved.experiences, function(e) {
           return {
             role: e.role || '',
@@ -1899,9 +2117,12 @@
       document.getElementById('summary').value = cvData.summary;
       document.getElementById('hobbies').value = cvData.hobbies;
       document.getElementById('declEnabled').checked = cvData.declEnabled;
+      document.getElementById('footerShowDate').checked = cvData.footerShowDate;
+      document.getElementById('footerShowLocation').checked = cvData.footerShowLocation;
+      document.getElementById('footerShowSignature').checked = cvData.footerShowSignature;
       document.getElementById('declPlace').value = cvData.declPlace;
       document.getElementById('declDate').value = cvData.declDate;
-      toggleDeclFields(cvData.declEnabled, false);
+      updateFooterOptions(false);
       updatePhotoThumb();
 
       selectRegion(cvData.region, false);
@@ -1927,8 +2148,29 @@
     function toggleDeclFields(enabled, shouldSave) {
       if (typeof shouldSave === 'undefined') shouldSave = true;
       cvData.declEnabled = Boolean(enabled);
-      var wrap = document.getElementById('decl-extra-fields');
-      if (wrap) wrap.style.display = enabled ? 'block' : 'none';
+      if (shouldSave) saveDetails();
+    }
+
+    function updateFooterOptions(shouldSave) {
+      if (typeof shouldSave === 'undefined') shouldSave = true;
+      var dateCb = document.getElementById('footerShowDate');
+      var locCb = document.getElementById('footerShowLocation');
+      var sigCb = document.getElementById('footerShowSignature');
+
+      cvData.footerShowDate = dateCb ? Boolean(dateCb.checked) : false;
+      cvData.footerShowLocation = locCb ? Boolean(locCb.checked) : false;
+      cvData.footerShowSignature = sigCb ? Boolean(sigCb.checked) : false;
+
+      var extraWrap = document.getElementById('footer-extra-fields');
+      var dateWrap = document.getElementById('wrap-decl-date');
+      var placeWrap = document.getElementById('wrap-decl-place');
+
+      if (dateWrap) dateWrap.style.display = cvData.footerShowDate ? 'block' : 'none';
+      if (placeWrap) placeWrap.style.display = cvData.footerShowLocation ? 'block' : 'none';
+      if (extraWrap) {
+        extraWrap.style.display = (cvData.footerShowDate || cvData.footerShowLocation) ? 'block' : 'none';
+      }
+
       if (shouldSave) saveDetails();
     }
 
@@ -2505,6 +2747,9 @@
       cvData.summary = document.getElementById('summary').value;
       cvData.hobbies = document.getElementById('hobbies').value;
       cvData.declEnabled = document.getElementById('declEnabled').checked;
+      cvData.footerShowDate = document.getElementById('footerShowDate').checked;
+      cvData.footerShowLocation = document.getElementById('footerShowLocation').checked;
+      cvData.footerShowSignature = document.getElementById('footerShowSignature').checked;
       cvData.declPlace = document.getElementById('declPlace').value;
       cvData.declDate = document.getElementById('declDate').value;
 
@@ -2993,15 +3238,64 @@
         }
       }
 
-      // Declaration (only if enabled & non-Western)
+      // Declaration & Bottom Footer (Date, Location, Signature with dotted blank lines)
       var declHTML = '';
-      if (!isWestern && cvData.declEnabled) {
-        var place = trimStr(cvData.declPlace);
-        var dt = trimStr(cvData.declDate);
-        var metaLine = (place || dt)
-          ? '<div class="cv-decl-meta"><span>' + (place ? 'Place: ' + esc(place) : '') + '</span><span>' + (dt ? 'Date: ' + esc(dt) : '') + '</span></div>'
-          : '';
-        declHTML = '<div class="cv-decl-box"><p>I hereby certify that the above information is true and accurate to the best of my knowledge.</p>' + metaLine + '</div>';
+      if (!isWestern) {
+        var showDeclText = Boolean(cvData.declEnabled);
+        var showDate = Boolean(cvData.footerShowDate);
+        var showLoc = Boolean(cvData.footerShowLocation);
+        var showSig = Boolean(cvData.footerShowSignature);
+
+        if (showDeclText || showDate || showLoc || showSig) {
+          var placeVal = trimStr(cvData.declPlace);
+          var dateVal = trimStr(cvData.declDate);
+          var rawFullName = trimStr(cvData.fullName);
+
+          var declTextHtml = '';
+          if (showDeclText) {
+            var hasRow = (showDate || showLoc || showSig);
+            declTextHtml = '<p class="cv-decl-text' + (hasRow ? '' : ' cv-decl-text-only') + '">' +
+              'I hereby certify that the above information is true and accurate to the best of my knowledge.' +
+              '</p>';
+          }
+
+          var leftItemsHtml = '';
+          if (showDate) {
+            leftItemsHtml += '<div class="cv-footer-item"><span class="cv-footer-label">Date:</span>' +
+              (dateVal
+                ? '<span class="cv-footer-val">' + esc(dateVal) + '</span>'
+                : '<span class="cv-dotted-inline"></span>') +
+              '</div>';
+          }
+          if (showLoc) {
+            leftItemsHtml += '<div class="cv-footer-item"><span class="cv-footer-label">Location:</span>' +
+              (placeVal
+                ? '<span class="cv-footer-val">' + esc(placeVal) + '</span>'
+                : '<span class="cv-dotted-inline"></span>') +
+              '</div>';
+          }
+
+          var rightSigHtml = '';
+          if (showSig) {
+            rightSigHtml = '<div class="cv-sig-block">' +
+              '<div class="cv-sig-space"></div>' +
+              '<div class="cv-sig-line"></div>' +
+              '<div class="cv-sig-label">Signature</div>' +
+              (rawFullName ? '<div class="cv-sig-name">(' + esc(rawFullName) + ')</div>' : '') +
+              '</div>';
+          }
+
+          var footerRowHtml = '';
+          if (leftItemsHtml || rightSigHtml) {
+            var rowCls = 'cv-footer-row' + (!leftItemsHtml && rightSigHtml ? ' sig-only' : '');
+            footerRowHtml = '<div class="' + rowCls + '">' +
+              (leftItemsHtml ? '<div class="cv-footer-left">' + leftItemsHtml + '</div>' : '') +
+              rightSigHtml +
+              '</div>';
+          }
+
+          declHTML = '<div class="cv-decl-box" data-footer="1">' + declTextHtml + footerRowHtml + '</div>';
+        }
       }
 
       // Scope template HTML classes cleanly without duplicating outer class padding
