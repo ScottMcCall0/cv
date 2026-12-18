@@ -15,6 +15,7 @@
       --blue: #1d6ef5;
       --green: #1ea85a;
       --amber: #c78a14;
+      --red: #c93b4b;
       --red-bg: #2a1417;
       --red-border: #8b2c36;
       --red-text: #ff9aa2;
@@ -37,8 +38,8 @@
       color: var(--text);
       padding: 16px;
     }
-    .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 14px; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .top h1 { font-size: 20px; }
     .top p { font-size: 12.5px; color: var(--muted); }
     .card {
@@ -69,27 +70,27 @@
     .tab.active { background: var(--blue); color: #fff; }
     .row-2 { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 10px; }
     label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
+      padding: 9px 11px;
+      font-size: 13.5px;
     }
     textarea {
-      min-height: 210px;
+      min-height: 170px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
+      font-size: 12px;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     button {
       border: none;
       border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 13.5px;
+      padding: 10px 13px;
+      font-size: 13px;
       font-weight: 600;
       color: #fff;
       background: var(--panel-2);
@@ -98,6 +99,7 @@
     button.primary { background: var(--green); }
     button.blue { background: var(--blue); }
     button.amber { background: var(--amber); }
+    button.danger { background: var(--red); }
     button.ghost { border: 1px solid var(--border); background: transparent; color: var(--text); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     .check { display: flex; align-items: center; gap: 10px; font-size: 13px; }
@@ -113,10 +115,35 @@
     .status.show { display: block; }
     .status.err { background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red-text); }
     .status.ok { background: rgba(30, 168, 90, 0.14); border: 1px solid var(--green); color: var(--text); }
+    .layout-list { display: grid; gap: 10px; }
+    .layout-item {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+    .layout-head {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge.ad { background: rgba(199, 138, 20, 0.22); color: #f3c45c; border: 1px solid rgba(199, 138, 20, 0.5); }
+    .badge.free { background: rgba(30, 168, 90, 0.2); color: #5ce096; border: 1px solid rgba(30, 168, 90, 0.5); }
     .section-title { font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
     .hidden { display: none !important; }
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .row-2, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .layout-head { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -125,7 +152,7 @@
     <div class="top">
       <div>
         <h1>CvNest Admin</h1>
-        <p>aAtha Labs · Auto-Bind &amp; Live Control Panel</p>
+        <p>aAtha Labs · Layout Manager, Ads Toggle &amp; Live Publish</p>
       </div>
       <button type="button" class="ghost" id="themeBtn" onclick="toggleTheme()">Light</button>
     </div>
@@ -151,37 +178,52 @@
     <!-- LAYOUTS TAB -->
     <section class="card" id="panel-layouts">
       <div class="top">
-        <div>
-          <label for="newLayoutId" style="margin-bottom:3px;">New Layout ID / Name</label>
-          <div class="grid-2" style="gap:8px;">
-            <input id="newLayoutId" value="gold_apple_v2" placeholder="id (e.g. gold_apple_v2)" />
-            <input id="newLayoutName" value="Gold Apple Pro" placeholder="Display Name" />
-          </div>
+        <div class="section-title">Existing Layouts (Rename · Ads ON/OFF · Delete)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="ghost" onclick="loadLiveFromGitHub()">Load Live</button>
+          <button type="button" class="primary" id="btnQuickPublishLayouts" onclick="publishSingle('layouts.json')">
+            Publish Layouts Live
+          </button>
         </div>
-        <button type="button" class="primary" id="btnQuickPublishLayouts" onclick="publishSingle('layouts.json')">
-          Publish Layouts Live
-        </button>
+      </div>
+
+      <div id="layoutsList" class="layout-list"></div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+
+      <div class="section-title">Add New Layout (Auto-Bind)</div>
+      <div class="grid-2">
+        <div>
+          <label for="newLayoutId">Layout ID</label>
+          <input id="newLayoutId" value="gold_apple_v2" placeholder="e.g. gold_apple_v2" />
+        </div>
+        <div>
+          <label for="newLayoutName">Display Name</label>
+          <input id="newLayoutName" value="Gold Apple Pro" placeholder="Display Name" />
+        </div>
       </div>
 
       <div class="grid-2">
         <div>
-          <label for="rawHtmlInput">Raw Layout HTML (no manual tags needed)</label>
-          <textarea id="rawHtmlInput" style="min-height:145px;" placeholder="Paste HTML here..."></textarea>
+          <label for="rawHtmlInput">Raw Layout HTML</label>
+          <textarea id="rawHtmlInput" style="min-height:130px;" placeholder="Paste HTML here..."></textarea>
         </div>
         <div>
           <label for="rawCssInput">Raw Layout CSS</label>
-          <textarea id="rawCssInput" style="min-height:145px;" placeholder="Paste CSS here..."></textarea>
+          <textarea id="rawCssInput" style="min-height:130px;" placeholder="Paste CSS here..."></textarea>
         </div>
       </div>
 
       <div class="grid-3">
-        <button type="button" class="amber" onclick="autoBindAndAppendLayout()">Auto-Bind &amp; Add to JSON</button>
-        <button type="button" class="ghost" onclick="loadLiveFromGitHub()">Load Live from GitHub</button>
-        <button type="button" class="blue" onclick="downloadBackup()">Download JSON Backup</button>
+        <button type="button" class="amber" onclick="autoBindAndAppendLayout()">Auto-Bind &amp; Add</button>
+        <button type="button" class="blue" onclick="downloadBackup()">Download Backup</button>
+        <button type="button" class="ghost" onclick="toggleRawJson()">Show/Hide Raw JSON</button>
       </div>
 
-      <label for="layoutsJson">layouts.json</label>
-      <textarea id="layoutsJson">[]</textarea>
+      <div id="rawJsonWrap" class="hidden">
+        <label for="layoutsJson">layouts.json (Raw)</label>
+        <textarea id="layoutsJson" onchange="syncListFromTextarea()">[]</textarea>
+      </div>
     </section>
 
     <!-- PUBLISH TAB -->
@@ -223,9 +265,10 @@
   </div>
 
   <script>
-    const DRAFT_KEY = 'cvnest_admin_draft_v2';
+    const DRAFT_KEY = 'cvnest_admin_draft_v3';
     const TOKEN_KEY = 'cvnest_admin_token_v1';
     const shaCache = { 'config.json': '', 'layouts.json': '' };
+    let layoutsWrapper = { isArray: true, root: {}, items: [] };
 
     function setStatus(msg, isErr = false) {
       const box = document.getElementById('statusBox');
@@ -246,6 +289,117 @@
       });
     }
 
+    function toggleRawJson() {
+      document.getElementById('rawJsonWrap').classList.toggle('hidden');
+    }
+
+    function parseLayoutsJson(rawText) {
+      const parsed = JSON.parse(rawText || '[]');
+      if (Array.isArray(parsed)) {
+        layoutsWrapper = { isArray: true, root: {}, items: parsed };
+      } else if (parsed && Array.isArray(parsed.layouts)) {
+        layoutsWrapper = { isArray: false, root: parsed, items: parsed.layouts };
+      } else {
+        layoutsWrapper = { isArray: true, root: {}, items: [] };
+      }
+    }
+
+    function serializeLayoutsJson() {
+      const out = layoutsWrapper.isArray
+        ? layoutsWrapper.items
+        : { ...layoutsWrapper.root, layouts: layoutsWrapper.items };
+      const text = JSON.stringify(out, null, 2);
+      document.getElementById('layoutsJson').value = text;
+      return text;
+    }
+
+    function isAdEnabled(item) {
+      if (typeof item.ads === 'boolean') return item.ads;
+      if (typeof item.adEnabled === 'boolean') return item.adEnabled;
+      return (item.tier || 'ad') !== 'free';
+    }
+
+    function setAdEnabled(item, enabled) {
+      item.tier = enabled ? 'ad' : 'free';
+      item.ads = enabled;
+      item.adEnabled = enabled;
+    }
+
+    function renderLayoutsList() {
+      const container = document.getElementById('layoutsList');
+      const items = layoutsWrapper.items;
+      if (!items.length) {
+        container.innerHTML = '<p style="color:var(--muted);font-size:13px;">No layouts loaded yet. Click Load Live or add one below.</p>';
+        return;
+      }
+
+      container.innerHTML = '';
+      items.forEach((item, idx) => {
+        const adOn = isAdEnabled(item);
+        const card = document.createElement('div');
+        card.className = 'layout-item';
+
+        const head = document.createElement('div');
+        head.className = 'layout-head';
+
+        const nameInput = document.createElement('input');
+        nameInput.value = item.name || item.title || item.id || `Layout ${idx + 1}`;
+        nameInput.placeholder = 'Layout name';
+        nameInput.onchange = () => {
+          item.name = nameInput.value.trim();
+          serializeLayoutsJson();
+          saveLocalDraft();
+        };
+
+        const badge = document.createElement('span');
+        badge.className = 'badge ' + (adOn ? 'ad' : 'free');
+        badge.textContent = adOn ? 'ADS ON' : 'ADS OFF';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = adOn ? 'amber' : 'primary';
+        toggleBtn.textContent = adOn ? 'Turn Ads OFF' : 'Turn Ads ON';
+        toggleBtn.onclick = () => {
+          setAdEnabled(item, !isAdEnabled(item));
+          serializeLayoutsJson();
+          saveLocalDraft();
+          renderLayoutsList();
+          setStatus(`Updated ads for "${item.name || item.id}". Click Publish Layouts Live.`);
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'danger';
+        delBtn.textContent = 'Delete';
+        delBtn.onclick = () => {
+          layoutsWrapper.items.splice(idx, 1);
+          serializeLayoutsJson();
+          saveLocalDraft();
+          renderLayoutsList();
+          setStatus('Layout removed. Click Publish Layouts Live to apply.');
+        };
+
+        head.append(nameInput, badge, toggleBtn, delBtn);
+
+        const meta = document.createElement('div');
+        meta.style.fontSize = '12px';
+        meta.style.color = 'var(--muted)';
+        meta.textContent = `ID: ${item.id || '(no-id)'} · HTML: ${(item.html || '').length} chars · CSS: ${(item.css || '').length} chars`;
+
+        card.append(head, meta);
+        container.appendChild(card);
+      });
+    }
+
+    function syncListFromTextarea() {
+      try {
+        parseLayoutsJson(document.getElementById('layoutsJson').value);
+        renderLayoutsList();
+      } catch (e) {
+        setStatus('Invalid JSON in layouts.json: ' + e.message, true);
+      }
+    }
+
     function getRepoInfo() {
       const raw = document.getElementById('repoInput').value.trim();
       const [owner, repo] = raw.split('/');
@@ -262,6 +416,7 @@
     }
 
     function saveLocalDraft() {
+      serializeLayoutsJson();
       localStorage.setItem(DRAFT_KEY, JSON.stringify({
         config: document.getElementById('configJson').value,
         layouts: document.getElementById('layoutsJson').value,
@@ -270,7 +425,6 @@
         repo: document.getElementById('repoInput').value,
         branch: document.getElementById('branchInput').value
       }));
-      setStatus('Local draft saved on this browser.');
     }
 
     function loadLocalDraft() {
@@ -278,7 +432,11 @@
       if (!raw) return setStatus('No local draft found.', true);
       const d = JSON.parse(raw);
       if (d.config) document.getElementById('configJson').value = d.config;
-      if (d.layouts) document.getElementById('layoutsJson').value = d.layouts;
+      if (d.layouts) {
+        document.getElementById('layoutsJson').value = d.layouts;
+        parseLayoutsJson(d.layouts);
+        renderLayoutsList();
+      }
       if (d.rawHtml) document.getElementById('rawHtmlInput').value = d.rawHtml;
       if (d.rawCss) document.getElementById('rawCssInput').value = d.rawCss;
       if (d.repo) document.getElementById('repoInput').value = d.repo;
@@ -287,7 +445,7 @@
     }
 
     function downloadBackup() {
-      const blob = new Blob([document.getElementById('layoutsJson').value], { type: 'application/json' });
+      const blob = new Blob([serializeLayoutsJson()], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -339,27 +497,18 @@
         if (!rawHtml) throw new Error('Raw HTML paste karanna.');
 
         const boundHtml = autoBindHtml(rawHtml);
-        const current = JSON.parse(document.getElementById('layoutsJson').value || '[]');
-        const list = Array.isArray(current) ? current : (Array.isArray(current.layouts) ? current.layouts : []);
-
         const id = (document.getElementById('newLayoutId').value || 'custom_layout').trim();
         const name = (document.getElementById('newLayoutName').value || id).trim();
-        const entry = {
-          id,
-          name,
-          tier: 'ad',
-          html: boundHtml,
-          css: rawCss
-        };
+        const entry = { id, name, tier: 'ad', ads: true, adEnabled: true, html: boundHtml, css: rawCss };
 
-        const idx = list.findIndex((x) => x && x.id === id);
-        if (idx >= 0) list[idx] = entry;
-        else list.push(entry);
+        const idx = layoutsWrapper.items.findIndex((x) => x && x.id === id);
+        if (idx >= 0) layoutsWrapper.items[idx] = entry;
+        else layoutsWrapper.items.push(entry);
 
-        const nextValue = Array.isArray(current) ? list : { ...current, layouts: list };
-        document.getElementById('layoutsJson').value = JSON.stringify(nextValue, null, 2);
+        serializeLayoutsJson();
         saveLocalDraft();
-        setStatus(`Auto-bound & added "${name}" (${id}). Now click Publish Layouts Live.`);
+        renderLayoutsList();
+        setStatus(`Added "${name}" (${id}). Click Publish Layouts Live.`);
       } catch (err) {
         setStatus('Error: ' + err.message, true);
       }
@@ -405,7 +554,11 @@
         shaCache['config.json'] = cfgMeta.sha;
         shaCache['layouts.json'] = layMeta.sha;
         if (cfgMeta.content) document.getElementById('configJson').value = cfgMeta.content;
-        if (layMeta.content) document.getElementById('layoutsJson').value = layMeta.content;
+        if (layMeta.content) {
+          document.getElementById('layoutsJson').value = layMeta.content;
+          parseLayoutsJson(layMeta.content);
+          renderLayoutsList();
+        }
         saveLocalDraft();
         setStatus('Loaded live config.json and layouts.json (SHA synced).');
       } catch (err) {
@@ -462,7 +615,7 @@
         saveLocalDraft();
         setStatus(`Publishing ${path} (fresh SHA + auto-retry)...`);
         const raw = path === 'layouts.json'
-          ? document.getElementById('layoutsJson').value
+          ? serializeLayoutsJson()
           : document.getElementById('configJson').value;
         const out = await putFileWithRetry(cfg, path, raw);
         setStatus(`Live! ${path} updated (commit ${out.commit?.sha?.slice(0, 7) || 'OK'}).`);
@@ -479,7 +632,7 @@
         saveLocalDraft();
         setStatus('Publishing config.json and layouts.json...');
         await putFileWithRetry(cfg, 'config.json', document.getElementById('configJson').value);
-        const layOut = await putFileWithRetry(cfg, 'layouts.json', document.getElementById('layoutsJson').value);
+        const layOut = await putFileWithRetry(cfg, 'layouts.json', serializeLayoutsJson());
         setStatus(`Both live! Commit: ${layOut.commit?.sha?.slice(0, 7) || 'OK'}.`);
       } catch (err) {
         setStatus('Error: ' + err.message, true);
@@ -494,13 +647,17 @@
         try {
           const d = JSON.parse(rawDraft);
           if (d.config) document.getElementById('configJson').value = d.config;
-          if (d.layouts) document.getElementById('layoutsJson').value = d.layouts;
+          if (d.layouts) {
+            document.getElementById('layoutsJson').value = d.layouts;
+            parseLayoutsJson(d.layouts);
+          }
           if (d.rawHtml) document.getElementById('rawHtmlInput').value = d.rawHtml;
           if (d.rawCss) document.getElementById('rawCssInput').value = d.rawCss;
           if (d.repo) document.getElementById('repoInput').value = d.repo;
           if (d.branch) document.getElementById('branchInput').value = d.branch;
         } catch (_) {}
       }
+      renderLayoutsList();
     })();
   </script>
 </body>
