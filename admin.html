@@ -1,851 +1,403 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CvNest Admin &mdash; aAtha Labs</title>
+  <title>CvNest Admin — aAtha Labs</title>
   <style>
     :root {
-      --bg: #F2F2F7;
-      --card: #FFFFFF;
-      --input: #F2F2F7;
-      --text: #111113;
-      --muted: #6E6E73;
-      --border: #E5E5EA;
-      --blue: #007AFF;
-      --green: #34C759;
-      --red: #FF3B30;
-      --orange: #FF9500;
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel-2: #1f2430;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --border: #2c3342;
+      --blue: #1d6ef5;
+      --green: #1ea85a;
+      --red-bg: #2a1417;
+      --red-border: #8b2c36;
+      --red-text: #ff9aa2;
     }
-    [data-theme="dark"] {
-      --bg: #000000;
-      --card: #1C1C1E;
-      --input: #2C2C2E;
-      --text: #FFFFFF;
-      --muted: #98989D;
-      --border: #38383A;
-      --blue: #0A84FF;
-      --green: #30D158;
-      --red: #FF453A;
-      --orange: #FF9F0A;
+    body.light {
+      --bg: #f4f5f7;
+      --panel: #ffffff;
+      --panel-2: #eef1f5;
+      --text: #14171f;
+      --muted: #5a6270;
+      --border: #d5dce6;
+      --red-bg: #fdecec;
+      --red-border: #e07a85;
+      --red-text: #9e1c28;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 92px; line-height: 1.45; }
-
-    .topbar {
-      position: sticky; top: 0; z-index: 50;
-      background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-      display: flex; align-items: center; justify-content: space-between;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
     }
-    .topbar h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
-    .topbar .sub { font-size: 11.5px; color: var(--muted); }
-    .btn-theme {
-      background: var(--input); color: var(--text); border: 1px solid var(--border);
-      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-
-    .wrap { max-width: 720px; margin: 0 auto; padding: 12px 12px 24px; }
-
-    .tabs {
-      display: flex; background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 4px; margin-bottom: 12px;
-    }
-    .tab-btn {
-      flex: 1; background: transparent; border: none; color: var(--muted);
-      padding: 9px 6px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .tab-btn.active { background: var(--blue); color: #FFFFFF; }
-
-    .pane { display: none; }
-    .pane.active { display: block; }
-
-    .status-bar {
-      display: none; padding: 10px 12px; border-radius: 10px;
-      font-size: 12.5px; font-weight: 600; margin-bottom: 12px;
-      background: rgba(0, 122, 255, 0.12); color: var(--blue); border: 1px solid rgba(0, 122, 255, 0.25);
-    }
-    .status-bar.ok { background: rgba(52, 199, 89, 0.14); color: #15803D; border-color: rgba(52, 199, 89, 0.35); }
-    [data-theme="dark"] .status-bar.ok { color: #4ADE80; }
-    .status-bar.err { background: rgba(255, 59, 48, 0.12); color: var(--red); border-color: rgba(255, 59, 48, 0.3); }
-
-    .section-row {
-      display: flex; align-items: center; justify-content: space-between;
-      margin: 14px 2px 8px;
-    }
-    .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
-    .mini-actions { display: flex; }
-    .mini-actions button + button { margin-left: 6px; }
-
+    .wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 14px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .top h1 { font-size: 20px; }
+    .top p { font-size: 12.5px; color: var(--muted); }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 13px; margin-bottom: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
     }
-
-    /* Collapsible Accordion Item */
-    .acc-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; margin-bottom: 10px; overflow: hidden;
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--panel-2);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
     }
-    .acc-head {
-      padding: 12px 12px;
-      display: flex; align-items: center; justify-content: space-between;
-      cursor: pointer; user-select: none;
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 10px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .acc-left { min-width: 0; flex: 1; padding-right: 8px; }
-    .acc-title {
-      font-size: 14.5px; font-weight: 700; color: var(--text);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .acc-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .badge {
-      display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px;
-      border-radius: 999px; margin-left: 6px; vertical-align: middle;
-    }
-    .badge-free { background: rgba(52, 199, 89, 0.16); color: #15803D; }
-    [data-theme="dark"] .badge-free { color: #4ADE80; }
-    .badge-ad { background: rgba(255, 149, 0, 0.16); color: #C2410C; }
-    [data-theme="dark"] .badge-ad { color: #FDBA74; }
-    .badge-off { background: rgba(142, 142, 147, 0.2); color: var(--muted); }
-
-    .acc-btns { display: flex; align-items: center; flex-shrink: 0; }
-    .acc-btns button + button { margin-left: 4px; }
-    .icon-btn {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--input); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .icon-btn.del { color: var(--red); }
-    .chevron {
-      font-size: 12px; font-weight: 700; color: var(--blue);
-      background: rgba(0, 122, 255, 0.1); border: none; border-radius: 8px;
-      padding: 6px 9px; margin-left: 5px; cursor: pointer;
-    }
-
-    .acc-body { display: none; padding: 12px; border-top: 1px solid var(--border); }
-    .acc-card.open .acc-body { display: block; }
-
-    .field { margin-bottom: 10px; }
-    .field:last-child { margin-bottom: 0; }
-    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    input[type="text"], input[type="password"], select, textarea {
-      width: 100%; background: var(--input); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 11px; font-size: 14px; outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--blue); }
-    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; min-height: 115px; resize: vertical; }
-
-    .row-2 { display: flex; }
-    .row-2 > .field { flex: 1; }
-    .row-2 > .field + .field { margin-left: 8px; }
-
-    .switch-row {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--input); padding: 9px 11px; border-radius: 10px; margin-bottom: 10px;
-    }
-    .switch-row strong { font-size: 13px; }
-    .switch-row span { display: block; font-size: 11px; color: var(--muted); }
-    .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green); }
-
-    .btn {
-      border: none; border-radius: 10px; padding: 10px 13px;
-      font-size: 13.5px; font-weight: 600; cursor: pointer;
-    }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-    .btn-primary { background: var(--blue); color: #FFFFFF; }
-    .btn-green { background: var(--green); color: #FFFFFF; }
-    .btn-soft { background: var(--input); color: var(--text); border: 1px solid var(--border); }
-    .btn-full { width: 100%; }
-    .btn-row { display: flex; flex-wrap: wrap; }
-    .btn-row > button { flex: 1; min-width: 135px; margin: 0 6px 8px 0; }
-
-    .test-link {
-      display: inline-block; font-size: 12px; font-weight: 600; color: var(--blue);
-      text-decoration: none; margin-top: 4px; word-break: break-all;
-    }
-    .note-box {
-      font-size: 12px; color: var(--muted); background: var(--input);
-      border-radius: 10px; padding: 10px 11px; margin-top: 8px; line-height: 1.45;
-    }
-
-    .bottom-dock {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      background: var(--card); border-top: 1px solid var(--border);
+    .tab.active { background: var(--blue); color: #fff; }
+    .row-2 { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 10px; }
+    label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+    input, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 10px 12px;
+      font-size: 14px;
     }
-    .bottom-dock-inner { max-width: 720px; margin: 0 auto; display: flex; }
-    .bottom-dock-inner button + button { margin-left: 8px; }
-    .bottom-dock-inner .btn-green { flex: 2; }
-    .bottom-dock-inner .btn-soft { flex: 1; }
+    textarea { min-height: 240px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--panel-2);
+      cursor: pointer;
+    }
+    button.primary { background: var(--green); }
+    button.blue { background: var(--blue); }
+    button.ghost { border: 1px solid var(--border); background: transparent; color: var(--text); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .check { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .check input { width: auto; }
+    .status {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.err { background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red-text); }
+    .status.ok { background: rgba(30, 168, 90, 0.14); border: 1px solid var(--green); color: var(--text); }
+    .section-title { font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
-  <header class="topbar">
-    <div>
-      <h1>CvNest Admin</h1>
-      <div class="sub">aAtha Labs &bull; Simple Control Panel</div>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>CvNest Admin</h1>
+        <p>aAtha Labs · Simple Control Panel</p>
+      </div>
+      <button type="button" class="ghost" id="themeBtn" onclick="toggleTheme()">Light</button>
     </div>
-    <button type="button" class="btn-theme" id="themeBtn" onclick="toggleTheme()">Dark</button>
-  </header>
 
-  <main class="wrap">
-    <div id="statusBar" class="status-bar"></div>
+    <div id="statusBox" class="status"></div>
 
     <div class="tabs">
-      <button type="button" class="tab-btn active" id="tab-contacts" onclick="switchTab('contacts')">Contacts</button>
-      <button type="button" class="tab-btn" id="tab-layouts" onclick="switchTab('layouts')">Layouts</button>
-      <button type="button" class="tab-btn" id="tab-github" onclick="switchTab('github')">Publish</button>
+      <button type="button" class="tab" id="tab-contacts" onclick="switchTab('contacts')">Contacts</button>
+      <button type="button" class="tab active" id="tab-layouts" onclick="switchTab('layouts')">Layouts</button>
+      <button type="button" class="tab" id="tab-publish" onclick="switchTab('publish')">Publish</button>
     </div>
 
-    <!-- ================= TAB 1: CONTACTS & SUPPORT (config.json) ================= -->
-    <section id="pane-contacts" class="pane active">
-      <div class="card">
-        <div class="row-2">
-          <div class="field">
-            <label>App Name</label>
-            <input type="text" id="cfgAppName" placeholder="CvNest" oninput="saveCfgMeta()" />
-          </div>
-          <div class="field">
-            <label>Brand / Studio Name</label>
-            <input type="text" id="cfgBrandName" placeholder="aAtha Labs" oninput="saveCfgMeta()" />
-          </div>
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label>Support Popup Title</label>
-            <input type="text" id="cfgSupportTitle" placeholder="Contact & Support" oninput="saveCfgMeta()" />
-          </div>
-          <div class="field">
-            <label>Subtitle</label>
-            <input type="text" id="cfgSupportSub" placeholder="CvNest by aAtha Labs" oninput="saveCfgMeta()" />
-          </div>
-        </div>
-      </div>
-
-      <div class="section-row">
-        <span class="section-title">Contact &amp; Support Links (<span id="contactCount">0</span>)</span>
-        <div class="mini-actions">
-          <button type="button" class="btn btn-soft btn-sm" onclick="toggleAllContacts(false)">Collapse All</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="toggleAllContacts(true)">Expand All</button>
-        </div>
-      </div>
-
-      <div id="contactsList"></div>
-      <button type="button" class="btn btn-primary btn-full" onclick="addContact()">+ Add Contact / Link</button>
-
-      <div class="note-box">
-        Add any link you want (Buy Me a Coffee, Telegram, Email, WhatsApp, Phone, Website, YouTube, Facebook, Instagram, or Custom URL). Changes save locally here; tap <b>Publish Live</b> below to update the app.
+    <!-- CONTACTS TAB -->
+    <section class="card hidden" id="panel-contacts">
+      <label for="configJson">config.json</label>
+      <textarea id="configJson">{}</textarea>
+      <div class="grid-2">
+        <button type="button" class="ghost" onclick="loadLiveFromGitHub()">Load Live from GitHub</button>
+        <button type="button" class="primary" onclick="publishSingle('config.json')">Publish Contacts Live</button>
       </div>
     </section>
 
-    <!-- ================= TAB 2: COLLAPSIBLE CV LAYOUTS (layouts.json) ================= -->
-    <section id="pane-layouts" class="pane">
-      <div class="section-row">
-        <span class="section-title">CV Templates (<span id="layoutCount">0</span>)</span>
-        <div class="mini-actions">
-          <button type="button" class="btn btn-soft btn-sm" onclick="toggleAllLayouts(false)">Collapse All</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="toggleAllLayouts(true)">Expand All</button>
-        </div>
+    <!-- LAYOUTS TAB (SINGLE BUTTON LIVE PUBLISH) -->
+    <section class="card" id="panel-layouts">
+      <div class="top">
+        <label for="layoutsJson" style="margin:0;">layouts.json</label>
+        <button type="button" class="primary" id="btnQuickPublishLayouts" onclick="publishSingle('layouts.json')">
+          Publish Layouts Live
+        </button>
       </div>
-
-      <div id="layoutsList"></div>
-      <button type="button" class="btn btn-primary btn-full" onclick="addLayout()">+ Add New Layout</button>
-
-      <div class="note-box">
-        Each layout supports single-page or multi-page (<code>data-page="1"</code> and <code>data-page="2"</code> with <code>data-main="1"</code>). Avoid CSS <code>:has()</code>, <code>display: grid</code>, <code>gap</code>, and <code>inset</code> for Android 6.0+ WebView compatibility.
+      <textarea id="layoutsJson">[]</textarea>
+      <div class="grid-2">
+        <button type="button" class="ghost" onclick="loadLiveFromGitHub()">Load Live from GitHub</button>
+        <button type="button" class="blue" onclick="downloadBackup()">Download JSON Backup</button>
       </div>
     </section>
 
-    <!-- ================= TAB 3: GITHUB SYNC & PUBLISH ================= -->
-    <section id="pane-github" class="pane">
-      <div class="card">
-        <div class="row-2">
-          <div class="field">
-            <label>GitHub Repo (owner/repo)</label>
-            <input type="text" id="ghRepo" placeholder="ScottMcCall0/cv" oninput="saveGhSettings()" />
-          </div>
-          <div class="field">
-            <label>Branch</label>
-            <input type="text" id="ghBranch" placeholder="main" oninput="saveGhSettings()" />
-          </div>
+    <!-- PUBLISH TAB -->
+    <section class="card hidden" id="panel-publish">
+      <div class="row-2">
+        <div>
+          <label for="repoInput">GitHub Repo (owner/repo)</label>
+          <input id="repoInput" value="ScottMcCall0/cv" />
         </div>
-        <div class="field">
-          <label>GitHub Personal Access Token (Never put this inside the APK)</label>
-          <input type="password" id="ghToken" placeholder="ghp_... or github_pat_..." oninput="saveGhSettings()" />
-        </div>
-        <div class="switch-row">
-          <div>
-            <strong>Remember token on this browser</strong>
-            <span>Turn off if using a shared phone or computer</span>
-          </div>
-          <input type="checkbox" id="ghRemember" onchange="saveGhSettings()" />
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-soft" onclick="loadFromGitHub(true)">Load Live from GitHub</button>
-          <button type="button" class="btn btn-green" onclick="publishBoth()">Publish Both Live</button>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" onclick="publishFile('config.json')">Publish Contacts Only</button>
-          <button type="button" class="btn btn-primary" onclick="publishFile('layouts.json')">Publish Layouts Only</button>
+        <div>
+          <label for="branchInput">Branch</label>
+          <input id="branchInput" value="main" />
         </div>
       </div>
 
-      <div class="card">
-        <div class="section-title" style="margin-bottom:8px;">Manual Backup (No Token Needed)</div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-soft" onclick="copyJson('config')">Copy config.json</button>
-          <button type="button" class="btn btn-soft" onclick="downloadJson('config')">Download config.json</button>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-soft" onclick="copyJson('layouts')">Copy layouts.json</button>
-          <button type="button" class="btn btn-soft" onclick="downloadJson('layouts')">Download layouts.json</button>
-        </div>
+      <div>
+        <label for="tokenInput">GitHub Personal Access Token (Never put this inside the APK)</label>
+        <input id="tokenInput" type="password" placeholder="ghp_..." />
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="rememberToken" checked />
+        <span><strong>Remember token on this browser</strong><br /><span style="color:var(--muted);font-size:12px;">Turn off if using a shared phone or computer</span></span>
+      </label>
+
+      <div class="grid-2">
+        <button type="button" class="ghost" onclick="loadLiveFromGitHub()">Load Live from GitHub</button>
+        <button type="button" class="primary" onclick="publishBothLive()">Publish Both Live</button>
+        <button type="button" class="blue" onclick="publishSingle('config.json')">Publish Contacts Only</button>
+        <button type="button" class="blue" onclick="publishSingle('layouts.json')">Publish Layouts Only</button>
+      </div>
+
+      <div class="section-title">Manual Backup (No Token Needed)</div>
+      <div class="grid-2">
+        <button type="button" class="ghost" onclick="loadLocalDraft()">Load Local Draft</button>
+        <button type="button" class="primary" onclick="saveLocalDraft()">Save Local Draft</button>
       </div>
     </section>
-  </main>
-
-  <div class="bottom-dock">
-    <div class="bottom-dock-inner">
-      <button type="button" class="btn btn-soft" onclick="loadFromGitHub(true)">&#8635; Load Live</button>
-      <button type="button" class="btn btn-green" onclick="publishBoth()">Publish Live to App</button>
-    </div>
   </div>
 
   <script>
-    var CONTACT_TYPES = [
-      { id: 'buymeacoffee', label: 'Buy Me a Coffee', hint: 'e.g. aathalabs or https://buymeacoffee.com/aathalabs' },
-      { id: 'telegram', label: 'Telegram', hint: 'e.g. @aathalabs or https://t.me/aathalabs' },
-      { id: 'email', label: 'Email', hint: 'e.g. support@aathalabs.com' },
-      { id: 'whatsapp', label: 'WhatsApp', hint: 'Country code + number, e.g. 94771234567' },
-      { id: 'phone', label: 'Phone Call', hint: 'e.g. +94771234567' },
-      { id: 'website', label: 'Website', hint: 'e.g. https://aathalabs.com' },
-      { id: 'youtube', label: 'YouTube', hint: 'e.g. @channel or full channel URL' },
-      { id: 'facebook', label: 'Facebook', hint: 'e.g. page name or full URL' },
-      { id: 'instagram', label: 'Instagram', hint: 'e.g. @username or full URL' },
-      { id: 'custom', label: 'Custom Link', hint: 'e.g. https://ko-fi.com/...' }
-    ];
+    const DRAFT_KEY = 'cvnest_admin_draft_v1';
+    const TOKEN_KEY = 'cvnest_admin_token_v1';
+    const shaCache = { 'config.json': '', 'layouts.json': '' };
 
-    var appConfig = safeParse(localStorage.getItem('cvnest_admin_config'), {
-      appName: 'CvNest',
-      brandName: 'aAtha Labs',
-      supportTitle: 'Contact & Support',
-      supportSubtitle: 'CvNest by aAtha Labs',
-      contacts: []
-    });
-
-    var layouts = safeParse(localStorage.getItem('cvnest_admin_layouts'), []);
-    if (!Array.isArray(layouts)) layouts = [];
-
-    var openLayouts = {};
-    var openContacts = {};
-
-    function safeParse(raw, fallback) {
-      if (!raw) return fallback;
-      try { var d = JSON.parse(raw); return (d === null || typeof d === 'undefined') ? fallback : d; }
-      catch (e) { return fallback; }
-    }
-
-    function esc(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function showStatus(msg, kind) {
-      var bar = document.getElementById('statusBar');
-      bar.className = 'status-bar' + (kind ? ' ' + kind : '');
-      bar.textContent = msg;
-      bar.style.display = 'block';
+    function setStatus(msg, isErr = false) {
+      const box = document.getElementById('statusBox');
+      box.textContent = msg;
+      box.className = 'status show ' + (isErr ? 'err' : 'ok');
     }
 
     function toggleTheme() {
-      var isDark = document.documentElement.getAttribute('data-theme') !== 'dark';
-      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-      document.getElementById('themeBtn').textContent = isDark ? 'Light' : 'Dark';
-      try { localStorage.setItem('cvnest_admin_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      document.body.classList.toggle('light');
+      document.getElementById('themeBtn').textContent =
+        document.body.classList.contains('light') ? 'Dark' : 'Light';
     }
 
     function switchTab(name) {
-      var tabs = ['contacts', 'layouts', 'github'];
-      for (var i = 0; i < tabs.length; i++) {
-        var t = tabs[i];
-        document.getElementById('tab-' + t).className = 'tab-btn' + (t === name ? ' active' : '');
-        document.getElementById('pane-' + t).className = 'pane' + (t === name ? ' active' : '');
-      }
-    }
-
-    function getTypeInfo(typeId) {
-      for (var i = 0; i < CONTACT_TYPES.length; i++) {
-        if (CONTACT_TYPES[i].id === typeId) return CONTACT_TYPES[i];
-      }
-      return CONTACT_TYPES[CONTACT_TYPES.length - 1];
-    }
-
-    function normalizeContactUrl(type, rawVal) {
-      var v = String(rawVal || '').trim();
-      if (!v) return '';
-      if (/^(https?:\/\/|mailto:|tel:)/i.test(v)) return v;
-      if (type === 'email') return v.indexOf('@') !== -1 ? 'mailto:' + v : '';
-      if (type === 'whatsapp') { var d = v.replace(/[^0-9]/g, ''); return d ? 'https://wa.me/' + d : ''; }
-      if (type === 'phone') { var plus = v.charAt(0) === '+' ? '+' : ''; var p = v.replace(/[^0-9]/g, ''); return p ? 'tel:' + plus + p : ''; }
-      if (type === 'telegram') { var u = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_]/g, ''); return u ? 'https://t.me/' + u : ''; }
-      if (type === 'buymeacoffee') { var b = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_.-]/g, ''); return b ? 'https://buymeacoffee.com/' + b : ''; }
-      if (type === 'youtube') { var y = v.replace(/\s+/g, ''); return y.charAt(0) === '@' ? 'https://youtube.com/' + y : 'https://youtube.com/@' + y; }
-      if (type === 'facebook') return 'https://facebook.com/' + v.replace(/^@+/, '');
-      if (type === 'instagram') return 'https://instagram.com/' + v.replace(/^@+/, '');
-      return v.indexOf('.') !== -1 ? 'https://' + v : '';
-    }
-
-    function saveLocal() {
-      try {
-        localStorage.setItem('cvnest_admin_config', JSON.stringify(appConfig));
-        localStorage.setItem('cvnest_admin_layouts', JSON.stringify(layouts));
-      } catch (e) {}
-    }
-
-    function saveCfgMeta() {
-      appConfig.appName = document.getElementById('cfgAppName').value.trim() || 'CvNest';
-      appConfig.brandName = document.getElementById('cfgBrandName').value.trim() || 'aAtha Labs';
-      appConfig.supportTitle = document.getElementById('cfgSupportTitle').value.trim() || 'Contact & Support';
-      appConfig.supportSubtitle = document.getElementById('cfgSupportSub').value.trim() || (appConfig.appName + ' by ' + appConfig.brandName);
-      saveLocal();
-    }
-
-    function syncCfgMetaInputs() {
-      document.getElementById('cfgAppName').value = appConfig.appName || 'CvNest';
-      document.getElementById('cfgBrandName').value = appConfig.brandName || 'aAtha Labs';
-      document.getElementById('cfgSupportTitle').value = appConfig.supportTitle || 'Contact & Support';
-      document.getElementById('cfgSupportSub').value = appConfig.supportSubtitle || 'CvNest by aAtha Labs';
-    }
-
-    // ================= CONTACTS CRUD =================
-    function addContact() {
-      if (!Array.isArray(appConfig.contacts)) appConfig.contacts = [];
-      appConfig.contacts.push({
-        type: 'buymeacoffee',
-        label: 'Buy Me a Coffee',
-        value: '',
-        note: '',
-        enabled: true
+      ['contacts', 'layouts', 'publish'].forEach((t) => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === name);
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
       });
-      var idx = appConfig.contacts.length - 1;
-      openContacts[idx] = true;
-      saveLocal();
-      renderContacts();
     }
 
-    function toggleContact(i) {
-      openContacts[i] = !openContacts[i];
-      renderContacts();
-    }
-
-    function toggleAllContacts(open) {
-      openContacts = {};
-      var arr = appConfig.contacts || [];
-      if (open) { for (var i = 0; i < arr.length; i++) openContacts[i] = true; }
-      renderContacts();
-    }
-
-    function moveContact(i, dir, ev) {
-      if (ev) ev.stopPropagation();
-      var j = i + dir;
-      var arr = appConfig.contacts;
-      if (j < 0 || j >= arr.length) return;
-      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
-      openContacts = {};
-      saveLocal();
-      renderContacts();
-    }
-
-    function delContact(i, ev) {
-      if (ev) ev.stopPropagation();
-      if (!confirm('Delete this contact link?')) return;
-      appConfig.contacts.splice(i, 1);
-      openContacts = {};
-      saveLocal();
-      renderContacts();
-    }
-
-    function updateContactType(i, newType) {
-      var c = appConfig.contacts[i];
-      var oldInfo = getTypeInfo(c.type);
-      c.type = newType;
-      var newInfo = getTypeInfo(newType);
-      if (!c.label || c.label === oldInfo.label) {
-        c.label = newInfo.label;
+    function getRepoInfo() {
+      const raw = document.getElementById('repoInput').value.trim();
+      const [owner, repo] = raw.split('/');
+      const branch = document.getElementById('branchInput').value.trim() || 'main';
+      const token = document.getElementById('tokenInput').value.trim();
+      if (!owner || !repo) throw new Error('Invalid GitHub Repo format. Use owner/repo.');
+      if (!token) throw new Error('GitHub Personal Access Token required. Open Publish tab.');
+      if (document.getElementById('rememberToken').checked) {
+        localStorage.setItem(TOKEN_KEY, token);
+      } else {
+        localStorage.removeItem(TOKEN_KEY);
       }
-      saveLocal();
-      renderContacts();
+      return { owner, repo, branch, token };
     }
 
-    function updateContactField(i, key, val) {
-      appConfig.contacts[i][key] = val;
-      saveLocal();
-      if (key === 'label') {
-        var t = document.getElementById('ct-title-' + i);
-        if (t) t.textContent = val || 'Untitled Link';
-      }
-      if (key === 'value') {
-        var url = normalizeContactUrl(appConfig.contacts[i].type, val);
-        var link = document.getElementById('ct-preview-' + i);
-        if (link) {
-          link.textContent = url ? ('Open: ' + url + ' \u2197') : 'Enter a valid handle, number, email, or URL';
-          link.href = url || '#';
-        }
-      }
-      if (key === 'enabled') {
-        renderContacts();
-      }
+    function saveLocalDraft() {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        config: document.getElementById('configJson').value,
+        layouts: document.getElementById('layoutsJson').value,
+        repo: document.getElementById('repoInput').value,
+        branch: document.getElementById('branchInput').value
+      }));
+      setStatus('Local draft saved on this browser.');
     }
 
-    function renderContacts() {
-      var arr = Array.isArray(appConfig.contacts) ? appConfig.contacts : [];
-      document.getElementById('contactCount').textContent = arr.length;
-      var container = document.getElementById('contactsList');
-      if (arr.length === 0) {
-        container.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">No contact links yet. Tap <b>+ Add Contact / Link</b> below to add Buy Me a Coffee, Telegram, Email, WhatsApp, or any custom URL.</div>';
-        return;
-      }
-
-      var html = '';
-      for (var i = 0; i < arr.length; i++) {
-        var c = arr[i];
-        var info = getTypeInfo(c.type || 'custom');
-        var isOpen = Boolean(openContacts[i]);
-        var url = normalizeContactUrl(c.type || 'custom', c.value || '');
-        var optsHtml = '';
-        for (var k = 0; k < CONTACT_TYPES.length; k++) {
-          var t = CONTACT_TYPES[k];
-          optsHtml += '<option value="' + t.id + '"' + (c.type === t.id ? ' selected' : '') + '>' + esc(t.label) + '</option>';
-        }
-
-        html +=
-          '<div class="acc-card' + (isOpen ? ' open' : '') + '">' +
-            '<div class="acc-head" onclick="toggleContact(' + i + ')">' +
-              '<div class="acc-left">' +
-                '<div class="acc-title"><span id="ct-title-' + i + '">' + esc(c.label || info.label) + '</span>' +
-                (c.enabled === false ? '<span class="badge badge-off">Hidden</span>' : '<span class="badge badge-free">' + esc(info.label) + '</span>') +
-                '</div>' +
-                '<div class="acc-meta">' + esc(c.value || 'Not set yet') + '</div>' +
-              '</div>' +
-              '<div class="acc-btns">' +
-                '<button type="button" class="icon-btn" onclick="moveContact(' + i + ',-1,event)">&uarr;</button>' +
-                '<button type="button" class="icon-btn" onclick="moveContact(' + i + ',1,event)">&darr;</button>' +
-                '<button type="button" class="icon-btn del" onclick="delContact(' + i + ',event)">&#10005;</button>' +
-                '<button type="button" class="chevron">' + (isOpen ? '&#9652; Close' : '&#9662; Edit') + '</button>' +
-              '</div>' +
-            '</div>' +
-            '<div class="acc-body">' +
-              '<div class="row-2">' +
-                '<div class="field"><label>Type / Icon</label><select onchange="updateContactType(' + i + ', this.value)">' + optsHtml + '</select></div>' +
-                '<div class="field"><label>Display Label</label><input type="text" value="' + esc(c.label || '') + '" placeholder="e.g. Support on Coffee" oninput="updateContactField(' + i + ',\'label\',this.value)" /></div>' +
-              '</div>' +
-              '<div class="field"><label>Value / Handle / Number / URL</label>' +
-                '<input type="text" value="' + esc(c.value || '') + '" placeholder="' + esc(info.hint) + '" oninput="updateContactField(' + i + ',\'value\',this.value)" />' +
-                '<a class="test-link" id="ct-preview-' + i + '" href="' + esc(url || '#') + '" target="_blank" rel="noopener noreferrer">' + (url ? ('Open: ' + esc(url) + ' \u2197') : 'Enter a valid handle, number, email, or URL') + '</a>' +
-              '</div>' +
-              '<div class="field"><label>Short Subtitle (Optional)</label>' +
-                '<input type="text" value="' + esc(c.note || '') + '" placeholder="e.g. Reply within 24 hours" oninput="updateContactField(' + i + ',\'note\',this.value)" /></div>' +
-              '<div class="switch-row"><div><strong>Show in App</strong><span>Uncheck to hide without deleting</span></div>' +
-                '<input type="checkbox"' + (c.enabled === false ? '' : ' checked') + ' onchange="updateContactField(' + i + ',\'enabled\',this.checked)" /></div>' +
-            '</div>' +
-          '</div>';
-      }
-      container.innerHTML = html;
+    function loadLocalDraft() {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return setStatus('No local draft found.', true);
+      const d = JSON.parse(raw);
+      if (d.config) document.getElementById('configJson').value = d.config;
+      if (d.layouts) document.getElementById('layoutsJson').value = d.layouts;
+      if (d.repo) document.getElementById('repoInput').value = d.repo;
+      if (d.branch) document.getElementById('branchInput').value = d.branch;
+      setStatus('Local draft loaded.');
     }
 
-    // ================= COLLAPSIBLE LAYOUTS CRUD =================
-    function addLayout() {
-      var num = layouts.length + 1;
-      layouts.push({
-        id: 'template' + num,
-        name: 'New Layout ' + num,
-        locked: true,
-        css: '',
-        html: ''
-      });
-      openLayouts[layouts.length - 1] = true;
-      saveLocal();
-      renderLayouts();
-    }
-
-    function toggleLayout(i) {
-      openLayouts[i] = !openLayouts[i];
-      renderLayouts();
-    }
-
-    function toggleAllLayouts(open) {
-      openLayouts = {};
-      if (open) { for (var i = 0; i < layouts.length; i++) openLayouts[i] = true; }
-      renderLayouts();
-    }
-
-    function moveLayout(i, dir, ev) {
-      if (ev) ev.stopPropagation();
-      var j = i + dir;
-      if (j < 0 || j >= layouts.length) return;
-      var tmp = layouts[i]; layouts[i] = layouts[j]; layouts[j] = tmp;
-      openLayouts = {};
-      saveLocal();
-      renderLayouts();
-    }
-
-    function delLayout(i, ev) {
-      if (ev) ev.stopPropagation();
-      if (!confirm('Delete layout "' + (layouts[i].name || layouts[i].id) + '"?')) return;
-      layouts.splice(i, 1);
-      openLayouts = {};
-      saveLocal();
-      renderLayouts();
-    }
-
-    function updateLayoutField(i, key, val) {
-      if (key === 'id') val = String(val || '').replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase();
-      layouts[i][key] = val;
-      saveLocal();
-      if (key === 'name') {
-        var t = document.getElementById('ly-title-' + i);
-        if (t) t.textContent = val || 'Untitled Layout';
-      }
-      if (key === 'locked') renderLayouts();
-    }
-
-    function renderLayouts() {
-      document.getElementById('layoutCount').textContent = layouts.length;
-      var container = document.getElementById('layoutsList');
-      if (layouts.length === 0) {
-        container.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">No layouts loaded yet. Tap <b>Load Live</b> at the bottom to pull your current GitHub layouts, or add a new one.</div>';
-        return;
-      }
-
-      var html = '';
-      for (var i = 0; i < layouts.length; i++) {
-        var l = layouts[i];
-        var isOpen = Boolean(openLayouts[i]);
-        var isFree = (l.locked === false);
-        html +=
-          '<div class="acc-card' + (isOpen ? ' open' : '') + '">' +
-            '<div class="acc-head" onclick="toggleLayout(' + i + ')">' +
-              '<div class="acc-left">' +
-                '<div class="acc-title"><span id="ly-title-' + i + '">' + esc(l.name || 'Untitled Layout') + '</span>' +
-                (isFree ? '<span class="badge badge-free">Free</span>' : '<span class="badge badge-ad">Ad</span>') +
-                '</div>' +
-                '<div class="acc-meta">ID: ' + esc(l.id || 'tpl') + '</div>' +
-              '</div>' +
-              '<div class="acc-btns">' +
-                '<button type="button" class="icon-btn" onclick="moveLayout(' + i + ',-1,event)">&uarr;</button>' +
-                '<button type="button" class="icon-btn" onclick="moveLayout(' + i + ',1,event)">&darr;</button>' +
-                '<button type="button" class="icon-btn del" onclick="delLayout(' + i + ',event)">&#10005;</button>' +
-                '<button type="button" class="chevron">' + (isOpen ? '&#9652; Close' : '&#9662; Edit') + '</button>' +
-              '</div>' +
-            '</div>' +
-            '<div class="acc-body">' +
-              '<div class="row-2">' +
-                '<div class="field"><label>Template Name</label><input type="text" value="' + esc(l.name || '') + '" oninput="updateLayoutField(' + i + ',\'name\',this.value)" /></div>' +
-                '<div class="field"><label>Template ID</label><input type="text" value="' + esc(l.id || '') + '" oninput="updateLayoutField(' + i + ',\'id\',this.value)" /></div>' +
-              '</div>' +
-              '<div class="switch-row"><div><strong>Require Rewarded Ad (Locked)</strong><span>Uncheck to make this layout free</span></div>' +
-                '<input type="checkbox"' + (isFree ? '' : ' checked') + ' onchange="updateLayoutField(' + i + ',\'locked\',this.checked)" /></div>' +
-              '<div class="field"><label>CSS Code</label><textarea oninput="updateLayoutField(' + i + ',\'css\',this.value)">' + esc(l.css || '') + '</textarea></div>' +
-              '<div class="field"><label>HTML Code (Single or data-page="1" / data-page="2")</label><textarea oninput="updateLayoutField(' + i + ',\'html\',this.value)">' + esc(l.html || '') + '</textarea></div>' +
-            '</div>' +
-          '</div>';
-      }
-      container.innerHTML = html;
-    }
-
-    // ================= GITHUB API SYNC & PUBLISH =================
-    function getGhConfig() {
-      return {
-        repo: (document.getElementById('ghRepo').value || 'ScottMcCall0/cv').trim(),
-        branch: (document.getElementById('ghBranch').value || 'main').trim(),
-        token: (document.getElementById('ghToken').value || '').trim(),
-        remember: document.getElementById('ghRemember').checked
-      };
-    }
-
-    function saveGhSettings() {
-      var gh = getGhConfig();
-      try {
-        localStorage.setItem('cvnest_gh_repo', gh.repo);
-        localStorage.setItem('cvnest_gh_branch', gh.branch);
-        localStorage.setItem('cvnest_gh_remember', gh.remember ? '1' : '0');
-        if (gh.remember && gh.token) {
-          localStorage.setItem('cvnest_gh_token', gh.token);
-        } else {
-          localStorage.removeItem('cvnest_gh_token');
-        }
-      } catch (e) {}
-    }
-
-    function loadGhSettings() {
-      try {
-        document.getElementById('ghRepo').value = localStorage.getItem('cvnest_gh_repo') || 'ScottMcCall0/cv';
-        document.getElementById('ghBranch').value = localStorage.getItem('cvnest_gh_branch') || 'main';
-        var rem = localStorage.getItem('cvnest_gh_remember') === '1';
-        document.getElementById('ghRemember').checked = rem;
-        if (rem) document.getElementById('ghToken').value = localStorage.getItem('cvnest_gh_token') || '';
-      } catch (e) {}
+    function downloadBackup() {
+      const blob = new Blob([document.getElementById('layoutsJson').value], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'layouts-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     function toBase64Utf8(str) {
-      var bytes = new TextEncoder().encode(str);
-      var bin = '';
-      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
       return btoa(bin);
     }
 
-    async function fetchRawJson(repo, branch, path) {
-      var url = 'https://raw.githubusercontent.com/' + repo + '/' + branch + '/' + path + '?t=' + Date.now();
-      var res = await fetch(url);
-      if (!res.ok) throw new Error(path + ' HTTP ' + res.status);
-      return await res.json();
+    function fromBase64Utf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
     }
 
-    async function loadFromGitHub(notify) {
-      var gh = getGhConfig();
-      if (notify) showStatus('Loading live files from GitHub...', '');
-      var loaded = [];
+    async function fetchFileMeta(cfg, path) {
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}?ref=${encodeURIComponent(cfg.branch)}&_=${Date.now()}`;
+      const res = await fetch(url, {
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: 'application/vnd.github+json'
+        },
+        cache: 'no-store'
+      });
+      if (res.status === 404) return { sha: '', content: '' };
+      if (!res.ok) throw new Error(`Failed to fetch ${path} (${res.status}): ${await res.text()}`);
+      const data = await res.json();
+      return { sha: data.sha || '', content: fromBase64Utf8(data.content || '') };
+    }
+
+    async function loadLiveFromGitHub() {
       try {
-        var remoteLayouts = await fetchRawJson(gh.repo, gh.branch, 'layouts.json');
-        if (Array.isArray(remoteLayouts)) {
-          layouts = remoteLayouts;
-          loaded.push('layouts.json (' + layouts.length + ')');
-        }
-      } catch (e) {}
-
-      try {
-        var remoteCfg = await fetchRawJson(gh.repo, gh.branch, 'config.json');
-        if (remoteCfg && typeof remoteCfg === 'object' && !Array.isArray(remoteCfg)) {
-          appConfig = remoteCfg;
-          if (!Array.isArray(appConfig.contacts)) appConfig.contacts = [];
-          loaded.push('config.json (' + appConfig.contacts.length + ' contacts)');
-        }
-      } catch (e) {}
-
-      saveLocal();
-      syncCfgMetaInputs();
-      renderContacts();
-      renderLayouts();
-      if (notify) {
-        if (loaded.length > 0) showStatus('Loaded: ' + loaded.join(', '), 'ok');
-        else showStatus('Could not load files from GitHub. Check repo/branch or internet.', 'err');
+        const cfg = getRepoInfo();
+        setStatus('Loading live files from GitHub...');
+        const [cfgMeta, layMeta] = await Promise.all([
+          fetchFileMeta(cfg, 'config.json'),
+          fetchFileMeta(cfg, 'layouts.json')
+        ]);
+        shaCache['config.json'] = cfgMeta.sha;
+        shaCache['layouts.json'] = layMeta.sha;
+        if (cfgMeta.content) document.getElementById('configJson').value = cfgMeta.content;
+        if (layMeta.content) document.getElementById('layoutsJson').value = layMeta.content;
+        saveLocalDraft();
+        setStatus('Loaded live config.json and layouts.json (SHA synced).');
+      } catch (err) {
+        setStatus('Error: ' + err.message, true);
       }
     }
 
-    async function pushFileToGitHub(repo, branch, token, path, contentStr) {
-      var apiUrl = 'https://api.github.com/repos/' + repo + '/contents/' + path;
-      var headers = {
-        'Accept': 'application/vnd.github+json',
-        'Authorization': 'Bearer ' + token,
-        'Content-Type': 'application/json'
-      };
+    async function putFileWithRetry(cfg, path, rawText, attempts = 3) {
+      // Validate JSON before sending
+      const parsed = JSON.parse(rawText);
+      const formatted = JSON.stringify(parsed, null, 2) + '\n';
+      const contentB64 = toBase64Utf8(formatted);
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
 
-      var sha = null;
-      var getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(branch), { headers: headers });
-      if (getRes.ok) {
-        var existing = await getRes.json();
-        sha = existing.sha || null;
-      } else if (getRes.status !== 404) {
-        var errTxt = await getRes.text();
-        throw new Error(path + ' lookup failed (' + getRes.status + '): ' + errTxt.slice(0, 120));
-      }
+      for (let i = 1; i <= attempts; i++) {
+        // Always pull fresh SHA right before PUT to prevent 409 conflicts
+        const meta = await fetchFileMeta(cfg, path);
+        const sha = meta.sha || shaCache[path] || '';
 
-      var body = {
-        message: 'Update ' + path + ' via CvNest Admin',
-        content: toBase64Utf8(contentStr),
-        branch: branch
-      };
-      if (sha) body.sha = sha;
+        const body = {
+          message: `Update ${path} via CvNest Admin`,
+          content: contentB64,
+          branch: cfg.branch
+        };
+        if (sha) body.sha = sha;
 
-      var putRes = await fetch(apiUrl, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
-      if (!putRes.ok) {
-        var putErr = await putRes.text();
-        throw new Error(path + ' publish failed (' + putRes.status + '): ' + putErr.slice(0, 140));
-      }
-    }
-
-    async function publishFile(path) {
-      var gh = getGhConfig();
-      if (!gh.token) {
-        switchTab('github');
-        showStatus('Please enter your GitHub Personal Access Token in Publish tab.', 'err');
-        return;
-      }
-      saveCfgMeta();
-      showStatus('Publishing ' + path + '...', '');
-      try {
-        var payload = path === 'config.json'
-          ? JSON.stringify(appConfig, null, 2) + '\n'
-          : JSON.stringify(layouts, null, 2) + '\n';
-        await pushFileToGitHub(gh.repo, gh.branch, gh.token, path, payload);
-        showStatus('Published ' + path + ' live! Tap Refresh in CvNest app.', 'ok');
-      } catch (e) {
-        showStatus('Error: ' + e.message, 'err');
-      }
-    }
-
-    async function publishBoth() {
-      var gh = getGhConfig();
-      if (!gh.token) {
-        switchTab('github');
-        showStatus('Please enter your GitHub Personal Access Token in Publish tab.', 'err');
-        return;
-      }
-      saveCfgMeta();
-      showStatus('Publishing config.json and layouts.json...', '');
-      try {
-        await pushFileToGitHub(gh.repo, gh.branch, gh.token, 'config.json', JSON.stringify(appConfig, null, 2) + '\n');
-        await pushFileToGitHub(gh.repo, gh.branch, gh.token, 'layouts.json', JSON.stringify(layouts, null, 2) + '\n');
-        showStatus('Both config.json & layouts.json published live!', 'ok');
-      } catch (e) {
-        showStatus('Error: ' + e.message, 'err');
-      }
-    }
-
-    function copyJson(which) {
-      saveCfgMeta();
-      var txt = which === 'config'
-        ? JSON.stringify(appConfig, null, 2) + '\n'
-        : JSON.stringify(layouts, null, 2) + '\n';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          showStatus('Copied ' + which + '.json to clipboard.', 'ok');
-        }).catch(function() {
-          prompt('Copy JSON:', txt);
+        const res = await fetch(url, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${cfg.token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
         });
-      } else {
-        prompt('Copy JSON:', txt);
+
+        if (res.ok) {
+          const out = await res.json();
+          shaCache[path] = out.content?.sha || '';
+          return out;
+        }
+
+        const errBody = await res.text();
+        if (res.status === 409 && i < attempts) {
+          await new Promise((r) => setTimeout(r, 450 * i));
+          continue;
+        }
+        throw new Error(`${path} publish failed (${res.status}): ${errBody}`);
       }
     }
 
-    function downloadJson(which) {
-      saveCfgMeta();
-      var filename = which === 'config' ? 'config.json' : 'layouts.json';
-      var txt = which === 'config'
-        ? JSON.stringify(appConfig, null, 2) + '\n'
-        : JSON.stringify(layouts, null, 2) + '\n';
-      var blob = new Blob([txt], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      showStatus('Downloaded ' + filename, 'ok');
+    async function publishSingle(path) {
+      const btn = document.getElementById('btnQuickPublishLayouts');
+      try {
+        if (btn) btn.disabled = true;
+        const cfg = getRepoInfo();
+        saveLocalDraft();
+        setStatus(`Publishing ${path} (fresh SHA + auto-retry)...`);
+        const raw = path === 'layouts.json'
+          ? document.getElementById('layoutsJson').value
+          : document.getElementById('configJson').value;
+        const out = await putFileWithRetry(cfg, path, raw);
+        setStatus(`Live! ${path} updated (commit ${out.commit?.sha?.slice(0, 7) || 'OK'}).`);
+      } catch (err) {
+        setStatus('Error: ' + err.message, true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
-    // INIT
-    (function init() {
+    async function publishBothLive() {
       try {
-        var t = localStorage.getItem('cvnest_admin_theme') || 'light';
-        document.documentElement.setAttribute('data-theme', t);
-        document.getElementById('themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
-      } catch (e) {}
-      loadGhSettings();
-      syncCfgMetaInputs();
-      renderContacts();
-      renderLayouts();
-      if (layouts.length === 0) loadFromGitHub(false);
+        const cfg = getRepoInfo();
+        saveLocalDraft();
+        setStatus('Publishing config.json and layouts.json...');
+        await putFileWithRetry(cfg, 'config.json', document.getElementById('configJson').value);
+        const layOut = await putFileWithRetry(cfg, 'layouts.json', document.getElementById('layoutsJson').value);
+        setStatus(`Both live! Commit: ${layOut.commit?.sha?.slice(0, 7) || 'OK'}.`);
+      } catch (err) {
+        setStatus('Error: ' + err.message, true);
+      }
+    }
+
+    (function init() {
+      const savedToken = localStorage.getItem(TOKEN_KEY);
+      if (savedToken) document.getElementById('tokenInput').value = savedToken;
+      const rawDraft = localStorage.getItem(DRAFT_KEY);
+      if (rawDraft) {
+        try {
+          const d = JSON.parse(rawDraft);
+          if (d.config) document.getElementById('configJson').value = d.config;
+          if (d.layouts) document.getElementById('layoutsJson').value = d.layouts;
+          if (d.repo) document.getElementById('repoInput').value = d.repo;
+          if (d.branch) document.getElementById('branchInput').value = d.branch;
+        } catch (_) {}
+      }
     })();
   </script>
 </body>
