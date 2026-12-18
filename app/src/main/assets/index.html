@@ -3737,7 +3737,8 @@
       }
 
       var actLabel = isWestern ? 'Volunteering & Leadership' : 'Extra-Curricular Activities & Volunteering';
-      var p1RawHtml = explicitP1 ? explicitP1.outerHTML : rawHtml;
+      // Check original raw template HTML (before placeholder replacement) so sections never duplicate
+      var p1RawHtml = rawHtml;
 
       if (p1RawHtml.indexOf('{{examHTML}}') === -1) appendExtraSection('G.C.E. O/L & A/L Results', examHTML, true);
       if (p1RawHtml.indexOf('{{certHTML}}') === -1) appendExtraSection('Certifications & Courses', certHTML, true);
