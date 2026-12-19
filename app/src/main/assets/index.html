@@ -532,7 +532,6 @@
       background-color: #1C1C1E;
     }
 
-    /* Simple iOS Toggle (No emoji, for Declaration ON/OFF) */
     .ios-switch-plain {
       position: relative;
       display: inline-block;
@@ -832,7 +831,6 @@
       color: #98989D;
     }
 
-    /* Bottom Footer Checkboxes (Date / Location / Signature) */
     .footer-opts-divider {
       height: 1px;
       background: rgba(60, 60, 67, 0.12);
@@ -1021,7 +1019,6 @@
       min-height: 74px;
     }
 
-    /* Photo Picker Row */
     .photo-picker-box {
       display: -webkit-box;
       display: -webkit-flex;
@@ -1084,7 +1081,6 @@
       margin-left: 6px;
     }
 
-    /* Dynamic Repeater Cards */
     .sub-card {
       background: #F2F2F7;
       background: var(--bg-input);
@@ -1146,7 +1142,6 @@
       color: #64B5F6;
     }
 
-    /* ================= iOS DRAGGABLE RANGE SLIDER FOR SKILLS & LANGUAGES ================= */
     .slider-card-header {
       display: -webkit-box;
       display: -webkit-flex;
@@ -1249,7 +1244,7 @@
       flex-shrink: 0;
     }
 
-    /* ================= STEP 3: LIVE TEMPLATE PREVIEW CARDS (NO CSS GRID / NO FLEX GAP) ================= */
+    /* ================= STEP 3: LIVE TEMPLATE PREVIEW CARDS ================= */
     .sync-bar {
       display: -webkit-box;
       display: -webkit-flex;
@@ -1367,7 +1362,7 @@
       100% { -webkit-transform: scale(1); transform: scale(1); }
     }
 
-    /* ================= APPLE-STYLE FLOATING CAPSULE TOAST (NO file:// ALERT) ================= */
+    /* ================= APPLE-STYLE FLOATING CAPSULE TOAST ================= */
     .ios-toast-wrap {
       position: fixed;
       top: 64px;
@@ -1432,12 +1427,8 @@
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
     }
-    .ios-toast-pill.kind-error .ios-toast-ico {
-      background: #FF3B30;
-    }
-    .ios-toast-pill.kind-warn .ios-toast-ico {
-      background: #FF9500;
-    }
+    .ios-toast-pill.kind-error .ios-toast-ico { background: #FF3B30; }
+    .ios-toast-pill.kind-warn .ios-toast-ico { background: #FF9500; }
     .ios-toast-pill.show .ios-toast-ico {
       -webkit-animation: iosCheckPop 0.42s ease;
       animation: iosCheckPop 0.42s ease;
@@ -1464,13 +1455,6 @@
       cursor: pointer;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
-      -webkit-transition: background-color 0.15s ease, -webkit-transform 0.15s ease;
-      transition: background-color 0.15s ease, transform 0.15s ease;
-    }
-    .ios-toast-ok:active {
-      background: rgba(255, 255, 255, 0.3);
-      -webkit-transform: scale(0.94);
-      transform: scale(0.94);
     }
 
     @-webkit-keyframes iosToastIn {
@@ -1547,7 +1531,6 @@
       background: rgba(10, 132, 255, 0.16);
     }
 
-    /* Live Miniature A4 Thumbnail Frame (padding-top fallback for Android 6 aspect-ratio) */
     .style-thumb-frame {
       position: relative;
       width: 100%;
@@ -1588,9 +1571,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    html[data-theme="dark"] .style-card h3 {
-      color: #FFFFFF;
-    }
+    html[data-theme="dark"] .style-card h3 { color: #FFFFFF; }
     .pill-badge {
       display: inline-block;
       font-size: 10.5px;
@@ -1628,9 +1609,7 @@
       font-weight: bold;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
     }
-    .style-card.selected .check-circle {
-      display: block;
-    }
+    .style-card.selected .check-circle { display: block; }
 
     /* ================= STEP 4: SCALED A4 PREVIEW ================= */
     .preview-stage {
@@ -1681,12 +1660,8 @@
       text-align: center;
       margin: 14px 0 8px;
     }
-    .cv-page-label:first-child {
-      margin-top: 0;
-    }
-    html[data-theme="dark"] .cv-page-label {
-      color: #98989D;
-    }
+    .cv-page-label:first-child { margin-top: 0; }
+    html[data-theme="dark"] .cv-page-label { color: #98989D; }
     .cv-page {
       width: 210mm;
       height: 296mm;
@@ -1701,15 +1676,9 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .cv-page.cv-page-last {
-      margin-bottom: 0;
-    }
-    .cv-page-first-title {
-      margin-top: 0 !important;
-    }
-    .cv-p2-auto-main {
-      padding-top: 12mm !important;
-    }
+    .cv-page.cv-page-last { margin-bottom: 0; }
+    .cv-page-first-title { margin-top: 0 !important; }
+    .cv-p2-auto-main { padding-top: 12mm !important; }
     .cv-footer-spacer {
       display: block;
       width: 100%;
@@ -1722,9 +1691,7 @@
       overflow: hidden;
       clear: both;
     }
-    .cv-footer-pinned {
-      margin-top: 0 !important;
-    }
+    .cv-footer-pinned { margin-top: 0 !important; }
 
     /* ================= BOTTOM FIXED iOS ACTION BAR ================= */
     .bottom-bar {
@@ -1753,9 +1720,7 @@
       display: -webkit-flex;
       display: flex;
     }
-    .bottom-inner button + button {
-      margin-left: 8px;
-    }
+    .bottom-inner button + button { margin-left: 8px; }
     .btn-ios-primary {
       -webkit-box-flex: 2;
       -webkit-flex: 2;
@@ -1804,7 +1769,6 @@
       color: #FFFFFF;
     }
 
-    /* ================= BROWSER PRINT FALLBACK ================= */
     @page {
       size: A4 portrait;
       margin: 0;
@@ -1851,9 +1815,7 @@
         padding: 0 !important;
         background: transparent !important;
       }
-      .cv-page-label {
-        display: none !important;
-      }
+      .cv-page-label { display: none !important; }
       .cv-page {
         width: 210mm !important;
         height: 296mm !important;
@@ -1874,7 +1836,6 @@
     }
   </style>
 
-  <!-- Shared CV styles (reused in Thumbnails, Preview & Standalone PDF — Legacy WebView Safe) -->
   <style id="shared-cv-styles">
     .cv-photo { width: 95px; height: 95px; object-fit: cover; border-radius: 50%; border: 3px solid #FFFFFF; }
     .cv-sec-title { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin: 14px 0 6px; padding-bottom: 3px; }
@@ -1885,7 +1846,6 @@
     .cv-entry-link { display: block; font-size: 11.5px; color: #0284c7; margin-top: 2px; word-break: break-all; }
     .skill-tag { display: inline-block; background: #e2e8f0; color: #1e293b; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin: 2px; }
 
-    /* Legacy-Safe 2-Column Bio-Data & Referees (No CSS Grid / No gap) */
     .cv-bio-grid {
       display: -webkit-box;
       display: -webkit-flex;
@@ -1935,9 +1895,7 @@
       color: #334155;
       margin: 0 0 10px 0;
     }
-    .cv-decl-text-only {
-      margin-bottom: 0;
-    }
+    .cv-decl-text-only { margin-bottom: 0; }
     .cv-footer-row {
       display: -webkit-box;
       display: -webkit-flex;
@@ -1969,16 +1927,9 @@
       line-height: 1.45;
       color: #0f172a;
     }
-    .cv-footer-item:first-child {
-      margin-top: 0;
-    }
-    .cv-footer-label {
-      font-weight: 700;
-      margin-right: 4px;
-    }
-    .cv-footer-val {
-      font-weight: 600;
-    }
+    .cv-footer-item:first-child { margin-top: 0; }
+    .cv-footer-label { font-weight: 700; margin-right: 4px; }
+    .cv-footer-val { font-weight: 600; }
     .cv-dotted-inline {
       display: inline-block;
       min-width: 110px;
@@ -1992,9 +1943,7 @@
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
     }
-    .cv-sig-space {
-      height: 28px;
-    }
+    .cv-sig-space { height: 28px; }
     .cv-sig-line {
       width: 100%;
       height: 1px;
@@ -2013,7 +1962,6 @@
       margin-top: 1px;
     }
 
-    /* CV Visual Percentage Progress Bars (Legacy-Safe Flex Wrap) */
     .cv-bars-wrap {
       display: -webkit-box;
       display: -webkit-flex;
@@ -2058,7 +2006,6 @@
     }
     .cv-skill-fill { height: 100%; background: #0284c7; border-radius: 999px; }
 
-    /* Dark Sidebar Overrides for Skill & Language Bars */
     .sidebar .cv-skill-top,
     .mtc-sidebar .cv-skill-top { color: #f8fafc; font-size: 12px; }
     .sidebar .cv-skill-pct,
@@ -2069,15 +2016,12 @@
     .mtc-sidebar .cv-skill-fill { background: #38bdf8; }
   </style>
 
-  <!-- Dynamic CSS injected from Admin Control Panel -->
   <style id="dynamic-layout-styles"></style>
 </head>
 <body>
 
-  <!-- DIAGNOSTIC ERROR BANNER -->
   <div id="app-error-banner"></div>
 
-  <!-- TOP iOS BAR WITH DARK/LIGHT SWITCH -->
   <header class="ios-header">
     <div class="brand-wrap">
       <h1>CvNest</h1>
@@ -2151,7 +2095,6 @@
     <section id="step-2" class="step-view">
       <div id="region-banner"></div>
 
-      <!-- Photo Card (Hidden for Canada/Australia/UK) -->
       <div id="card-photo-wrap">
         <div class="section-header">Profile Photo</div>
         <div class="ios-card">
@@ -2203,7 +2146,6 @@
         </div>
       </div>
 
-      <!-- Region-Specific Personal Bio-Data -->
       <div id="card-biodata-wrap">
         <div class="section-header" id="biodata-heading">Personal Details</div>
         <div class="ios-card" id="biodata-fields"></div>
@@ -2221,7 +2163,6 @@
         <button type="button" class="btn-add-row" onclick="addEducation()">+ Add Education / Degree</button>
       </div>
 
-      <!-- Sri Lanka O/L & A/L Section -->
       <div id="card-exams-wrap">
         <div class="section-header">G.C.E. O/L &amp; A/L Results</div>
         <div class="ios-card">
@@ -2230,42 +2171,36 @@
         </div>
       </div>
 
-      <!-- Certifications & Short Courses -->
       <div class="section-header">Certifications &amp; Short Courses (Optional)</div>
       <div class="ios-card">
         <div id="cert-list"></div>
         <button type="button" class="btn-add-row" onclick="addCert()">+ Add Certificate / Course</button>
       </div>
 
-      <!-- Projects & Key Achievements -->
       <div class="section-header">Projects &amp; Key Achievements (Optional)</div>
       <div class="ios-card">
         <div id="proj-list"></div>
         <button type="button" class="btn-add-row" onclick="addProject()">+ Add Project / Achievement</button>
       </div>
 
-      <!-- Skills with Draggable Percentage Sliders -->
       <div class="section-header">Key Skills (Drag Bar to Set Level %)</div>
       <div class="ios-card">
         <div id="skill-list"></div>
         <button type="button" class="btn-add-row" onclick="addSkill()">+ Add Skill</button>
       </div>
 
-      <!-- Languages with Draggable Percentage Sliders -->
       <div class="section-header">Languages Known (Drag Bar to Set Level %)</div>
       <div class="ios-card">
         <div id="lang-list"></div>
         <button type="button" class="btn-add-row" onclick="addLanguage()">+ Add Language</button>
       </div>
 
-      <!-- Extra-Curricular Activities / Volunteering -->
       <div class="section-header" id="act-heading">Extra-Curricular Activities &amp; Volunteering (Optional)</div>
       <div class="ios-card">
         <div id="act-list"></div>
         <button type="button" class="btn-add-row" id="act-add-btn" onclick="addActivity()">+ Add Activity / Volunteering</button>
       </div>
 
-      <!-- Hobbies & Interests -->
       <div class="section-header">Hobbies &amp; Interests (Optional)</div>
       <div class="ios-card">
         <div class="field-row">
@@ -2274,7 +2209,6 @@
         </div>
       </div>
 
-      <!-- Referees Section (Hidden for Western) -->
       <div id="card-referees-wrap">
         <div class="section-header">Non-Related Referees</div>
         <div class="ios-card">
@@ -2283,7 +2217,6 @@
         </div>
       </div>
 
-      <!-- Declaration & Bottom Footer (Hidden for Western, Default OFF) -->
       <div id="card-decl-wrap">
         <div class="section-header">Declaration &amp; Bottom Footer (Optional)</div>
         <div class="ios-card">
@@ -2331,7 +2264,7 @@
           <div id="footer-extra-fields" style="display:none;margin-top:12px;">
             <div class="field-row" id="wrap-decl-date" style="display:none;">
               <label>Date (Optional &mdash; leave blank for dotted line)</label>
-              <input type="text" class="ios-input" id="declDate" placeholder="e.g. 2026-12-18" oninput="saveDetails()" />
+              <input type="text" class="ios-input" id="declDate" placeholder="e.g. 2026-12-19" oninput="saveDetails()" />
             </div>
             <div class="field-row" id="wrap-decl-place" style="display:none;">
               <label>Location / City (Optional &mdash; leave blank for dotted line)</label>
@@ -2342,7 +2275,7 @@
       </div>
     </section>
 
-    <!-- ================= STEP 3: SELECT CV STYLE (LIVE PREVIEWS) ================= -->
+    <!-- ================= STEP 3: SELECT CV STYLE ================= -->
     <section id="step-3" class="step-view">
       <div class="sync-bar">
         <span id="sync-status">Checking templates...</span>
@@ -2363,10 +2296,8 @@
 
   </main>
 
-  <!-- ================= BOTTOM WIZARD NAVIGATION BAR ================= -->
   <div class="bottom-bar" id="bottom-bar"></div>
 
-  <!-- ================= CONTACT & SUPPORT MODAL (LIVE FROM config.json) ================= -->
   <div id="support-modal" class="support-modal-backdrop no-print" onclick="if (event.target === this) closeSupportModal()">
     <div class="support-modal-card" role="dialog" aria-modal="true">
       <div class="support-modal-head">
@@ -2384,7 +2315,6 @@
     </div>
   </div>
 
-  <!-- ================= APPLE-STYLE FLOATING TOAST ================= -->
   <div id="ios-toast" class="ios-toast-wrap no-print" aria-live="polite">
     <div id="ios-toast-pill" class="ios-toast-pill" role="status">
       <span id="ios-toast-ico" class="ios-toast-ico"></span>
@@ -2394,13 +2324,6 @@
   </div>
 
   <script>
-    /* =====================================================================
-       ANDROID 6.0+ (API 23 / LEGACY WEBVIEW) ES5-SAFE JAVASCRIPT
-       No const/let, arrow functions, template literals, spread, async/await,
-       fetch(), NodeList.forEach, or unguarded localStorage.
-       ===================================================================== */
-
-    // Global error trap so users never see an unexplained blank white screen
     window.onerror = function(msg, url, lineNo) {
       try {
         var banner = document.getElementById('app-error-banner');
@@ -2414,7 +2337,6 @@
       return false;
     };
 
-    // Safe localStorage wrapper with in-memory fallback (prevents SecurityError / QuotaExceededError crashes)
     var memoryStore = {};
     function safeGetItem(key) {
       try {
@@ -2467,11 +2389,8 @@
     }
 
     function toggleClass(el, cls, shouldAdd) {
-      if (shouldAdd) {
-        addClass(el, cls);
-      } else {
-        removeClass(el, cls);
-      }
+      if (shouldAdd) addClass(el, cls);
+      else removeClass(el, cls);
     }
 
     function matchesSelector(el, selector) {
@@ -2507,9 +2426,7 @@
       var out = {};
       if (!src) return out;
       for (var k in src) {
-        if (Object.prototype.hasOwnProperty.call(src, k)) {
-          out[k] = src[k];
-        }
+        if (Object.prototype.hasOwnProperty.call(src, k)) out[k] = src[k];
       }
       return out;
     }
@@ -2525,7 +2442,14 @@
       return findLayoutByUid(uid) !== null;
     }
 
-    // ================= DIRECT GITHUB & PAGES URLS =================
+    function isLayoutFree(layoutObj) {
+      if (!layoutObj) return false;
+      if (layoutObj.locked === false) return true;
+      if (layoutObj.ads === false || layoutObj.adEnabled === false) return true;
+      if (String(layoutObj.tier || '').toLowerCase() === 'free') return true;
+      return false;
+    }
+
     var REMOTE_URLS = [
       'https://raw.githubusercontent.com/ScottMcCall0/cv/main/layouts.json',
       'https://scottmccall0.github.io/cv/layouts.json'
@@ -2611,10 +2535,7 @@
       if (isArray(saved.skillsList)) {
         for (var si = 0; si < saved.skillsList.length; si++) {
           var sItem = saved.skillsList[si] || {};
-          skillsList.push({
-            name: sItem.name || '',
-            level: Number(sItem.level) || 80
-          });
+          skillsList.push({ name: sItem.name || '', level: Number(sItem.level) || 80 });
         }
       } else if (typeof saved.skills === 'string' && trimStr(saved.skills)) {
         var parts = saved.skills.split(',');
@@ -2629,10 +2550,7 @@
       if (isArray(saved.languagesList)) {
         for (var li = 0; li < saved.languagesList.length; li++) {
           var lItem = saved.languagesList[li] || {};
-          languagesList.push({
-            name: lItem.name || '',
-            level: Number(lItem.level) || 80
-          });
+          languagesList.push({ name: lItem.name || '', level: Number(lItem.level) || 80 });
         }
       } else if (typeof saved.languages === 'string' && trimStr(saved.languages)) {
         var lparts = saved.languages.split(',');
@@ -2678,72 +2596,33 @@
           : Boolean(saved.declEnabled && saved.declPlace && trimStr(saved.declPlace)),
         footerShowSignature: Boolean(saved.footerShowSignature),
         experiences: normalizeArrayItems(saved.experiences, function(e) {
-          return {
-            role: e.role || '',
-            company: e.company || '',
-            location: e.location || '',
-            year: e.year || '',
-            desc: e.desc || ''
-          };
+          return { role: e.role || '', company: e.company || '', location: e.location || '', year: e.year || '', desc: e.desc || '' };
         }, { role: '', company: '', location: '', year: '', desc: '' }),
         educations: normalizeArrayItems(saved.educations, function(e) {
-          return {
-            degree: e.degree || '',
-            school: e.school || '',
-            year: e.year || '',
-            grade: e.grade || ''
-          };
+          return { degree: e.degree || '', school: e.school || '', year: e.year || '', grade: e.grade || '' };
         }, { degree: '', school: '', year: '', grade: '' }),
         exams: normalizeArrayItems(saved.exams, function(x) {
-          return {
-            level: x.level || '',
-            school: x.school || '',
-            year: x.year || '',
-            results: x.results || ''
-          };
+          return { level: x.level || '', school: x.school || '', year: x.year || '', results: x.results || '' };
         }, { level: '', school: '', year: '', results: '' }),
         certs: normalizeArrayItems(saved.certs, function(c) {
-          return {
-            name: c.name || '',
-            issuer: c.issuer || '',
-            year: c.year || '',
-            credId: c.credId || ''
-          };
+          return { name: c.name || '', issuer: c.issuer || '', year: c.year || '', credId: c.credId || '' };
         }, { name: '', issuer: '', year: '', credId: '' }),
         projects: normalizeArrayItems(saved.projects, function(p) {
-          return {
-            title: p.title || '',
-            role: p.role || '',
-            year: p.year || '',
-            link: p.link || '',
-            desc: p.desc || ''
-          };
+          return { title: p.title || '', role: p.role || '', year: p.year || '', link: p.link || '', desc: p.desc || '' };
         }, { title: '', role: '', year: '', link: '', desc: '' }),
         skillsList: skillsList,
         languagesList: languagesList,
         activities: normalizeArrayItems(saved.activities, function(a) {
-          return {
-            title: a.title || '',
-            org: a.org || '',
-            year: a.year || '',
-            desc: a.desc || ''
-          };
+          return { title: a.title || '', org: a.org || '', year: a.year || '', desc: a.desc || '' };
         }, { title: '', org: '', year: '', desc: '' }),
         referees: normalizeArrayItems(saved.referees, function(r) {
-          return {
-            name: r.name || '',
-            role: r.role || '',
-            org: r.org || '',
-            phone: r.phone || '',
-            email: r.email || ''
-          };
+          return { name: r.name || '', role: r.role || '', org: r.org || '', phone: r.phone || '', email: r.email || '' };
         }, { name: '', role: '', org: '', phone: '', email: '' })
       };
     }
 
     var cvData = loadInitialCvData();
 
-    // Optional hook for Android Back Button (returns true if moved back inside wizard)
     window.handleAndroidBack = function() {
       var modal = document.getElementById('support-modal');
       if (modal && hasClass(modal, 'open')) {
@@ -2757,7 +2636,6 @@
       return false;
     };
 
-    // ================= INITIALIZATION & THEME =================
     function init() {
       var savedTheme = safeGetItem('cv_app_theme') || 'light';
       var isDark = (savedTheme === 'dark');
@@ -2857,7 +2735,6 @@
       if (styleEl) styleEl.innerHTML = cssParts.join('\n');
     }
 
-    // ================= APPLE-STYLE TOAST & ANIMATED REFRESH BUTTON (ES5) =================
     var SVG_REFRESH_ICO = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>';
     var SVG_CHECK_ICO = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
     var SVG_ALERT_ICO = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
@@ -2881,14 +2758,11 @@
       msg.textContent = String(message || '');
       ico.innerHTML = (k === 'success') ? SVG_CHECK_ICO : SVG_ALERT_ICO;
 
-      // Reset classes cleanly to replay spring animation on repeated taps
       pill.className = 'ios-toast-pill kind-' + k;
       void pill.offsetWidth;
       addClass(pill, 'show');
 
-      toastHideTimer = setTimeout(function() {
-        hideIosToast();
-      }, dur);
+      toastHideTimer = setTimeout(function() { hideIosToast(); }, dur);
     }
 
     function hideIosToast() {
@@ -2900,9 +2774,7 @@
       removeClass(pill, 'show');
       addClass(pill, 'hide');
       if (toastDoneTimer) clearTimeout(toastDoneTimer);
-      toastDoneTimer = setTimeout(function() {
-        removeClass(pill, 'hide');
-      }, 260);
+      toastDoneTimer = setTimeout(function() { removeClass(pill, 'hide'); }, 260);
     }
 
     function setRefreshBtnState(key, state, labelText) {
@@ -2911,10 +2783,7 @@
       var txt = document.getElementById('txt-refresh-' + key);
       if (!btn || !ico || !txt) return;
 
-      if (btnResetTimers[key]) {
-        clearTimeout(btnResetTimers[key]);
-        btnResetTimers[key] = null;
-      }
+      if (btnResetTimers[key]) { clearTimeout(btnResetTimers[key]); btnResetTimers[key] = null; }
 
       removeClass(btn, 'is-syncing');
       removeClass(btn, 'is-success');
@@ -2929,24 +2798,19 @@
         txt.textContent = labelText || 'Updated';
         void btn.offsetWidth;
         addClass(btn, 'is-success');
-        btnResetTimers[key] = setTimeout(function() {
-          setRefreshBtnState(key, 'idle');
-        }, 2300);
+        btnResetTimers[key] = setTimeout(function() { setRefreshBtnState(key, 'idle'); }, 2300);
       } else if (state === 'error') {
         ico.innerHTML = SVG_ALERT_ICO;
         txt.textContent = labelText || 'Offline';
         void btn.offsetWidth;
         addClass(btn, 'is-error');
-        btnResetTimers[key] = setTimeout(function() {
-          setRefreshBtnState(key, 'idle');
-        }, 2500);
+        btnResetTimers[key] = setTimeout(function() { setRefreshBtnState(key, 'idle'); }, 2500);
       } else {
         ico.innerHTML = SVG_REFRESH_ICO;
         txt.textContent = labelText || 'Refresh';
       }
     }
 
-    // ES5-safe XMLHttpRequest sequential remote sync (replaces fetch + async/await)
     function syncRemoteLayouts(manual) {
       if (typeof manual === 'undefined') manual = false;
       if (isSyncing && !manual) return;
@@ -2996,17 +2860,10 @@
               isSyncing = false;
               safeSetItem('cached_remote_layouts', JSON.stringify(remoteData));
               LAYOUTS = normalizeLayouts(remoteData);
-              if (!hasLayoutUid(selectedLayoutUid)) {
-                selectedLayoutUid = LAYOUTS[0]._uid;
-              }
+              if (!hasLayoutUid(selectedLayoutUid)) selectedLayoutUid = LAYOUTS[0]._uid;
               applyDynamicStyles();
-              if (currentStep === 3) {
-                renderStyleGrid();
-              }
-              if (currentStep === 4) {
-                renderCV();
-                scalePreviewToFit();
-              }
+              if (currentStep === 3) renderStyleGrid();
+              if (currentStep === 4) { renderCV(); scalePreviewToFit(); }
               if (statusEl) statusEl.innerText = '\u2713 ' + LAYOUTS.length + ' templates ready';
               if (manual) {
                 setRefreshBtnState('layouts', 'success', LAYOUTS.length + ' Updated');
@@ -3021,17 +2878,12 @@
         xhr.onerror = failOnce;
         xhr.ontimeout = failOnce;
 
-        try {
-          xhr.send();
-        } catch (e) {
-          failOnce();
-        }
+        try { xhr.send(); } catch (e) { failOnce(); }
       }
 
       tryUrl(0);
     }
 
-    // ================= REMOTE APP CONFIG & CONTACT / SUPPORT LINKS (ES5) =================
     function isSafeContactUrl(url) {
       var u = trimStr(url);
       if (!u) return false;
@@ -3041,45 +2893,16 @@
     function normalizeContactUrl(type, rawVal) {
       var v = trimStr(rawVal);
       if (!v) return '';
-      if (/^(https?:\/\/|mailto:|tel:)/i.test(v)) {
-        return isSafeContactUrl(v) ? v : '';
-      }
-      if (type === 'email') {
-        return v.indexOf('@') !== -1 ? 'mailto:' + v : '';
-      }
-      if (type === 'whatsapp') {
-        var waDigits = v.replace(/[^0-9]/g, '');
-        return waDigits ? 'https://wa.me/' + waDigits : '';
-      }
-      if (type === 'phone') {
-        var hasPlus = (v.charAt(0) === '+');
-        var phDigits = v.replace(/[^0-9]/g, '');
-        return phDigits ? 'tel:' + (hasPlus ? '+' : '') + phDigits : '';
-      }
-      if (type === 'telegram') {
-        var tgUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_]/g, '');
-        return tgUser ? 'https://t.me/' + tgUser : '';
-      }
-      if (type === 'buymeacoffee') {
-        var bmUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_.-]/g, '');
-        return bmUser ? 'https://buymeacoffee.com/' + bmUser : '';
-      }
-      if (type === 'youtube') {
-        var ytUser = v.replace(/\s+/g, '');
-        if (ytUser.charAt(0) === '@') return 'https://youtube.com/' + ytUser;
-        return 'https://youtube.com/@' + ytUser.replace(/[^a-zA-Z0-9_.-]/g, '');
-      }
-      if (type === 'facebook') {
-        var fbUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_.-]/g, '');
-        return fbUser ? 'https://facebook.com/' + fbUser : '';
-      }
-      if (type === 'instagram') {
-        var igUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_.-]/g, '');
-        return igUser ? 'https://instagram.com/' + igUser : '';
-      }
-      if (v.indexOf('.') !== -1) {
-        return 'https://' + v;
-      }
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(v)) return isSafeContactUrl(v) ? v : '';
+      if (type === 'email') return v.indexOf('@') !== -1 ? 'mailto:' + v : '';
+      if (type === 'whatsapp') { var waDigits = v.replace(/[^0-9]/g, ''); return waDigits ? 'https://wa.me/' + waDigits : ''; }
+      if (type === 'phone') { var hasPlus = (v.charAt(0) === '+'); var phDigits = v.replace(/[^0-9]/g, ''); return phDigits ? 'tel:' + (hasPlus ? '+' : '') + phDigits : ''; }
+      if (type === 'telegram') { var tgUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_]/g, ''); return tgUser ? 'https://t.me/' + tgUser : ''; }
+      if (type === 'buymeacoffee') { var bmUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_.-]/g, ''); return bmUser ? 'https://buymeacoffee.com/' + bmUser : ''; }
+      if (type === 'youtube') { var ytUser = v.replace(/\s+/g, ''); return ytUser.charAt(0) === '@' ? 'https://youtube.com/' + ytUser : 'https://youtube.com/@' + ytUser.replace(/[^a-zA-Z0-9_.-]/g, ''); }
+      if (type === 'facebook') { var fbUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_.-]/g, ''); return fbUser ? 'https://facebook.com/' + fbUser : ''; }
+      if (type === 'instagram') { var igUser = v.replace(/^@+/, '').replace(/[^a-zA-Z0-9_.-]/g, ''); return igUser ? 'https://instagram.com/' + igUser : ''; }
+      if (v.indexOf('.') !== -1) return 'https://' + v;
       return '';
     }
 
@@ -3091,30 +2914,6 @@
 
     function getContactIconSvg(type, size) {
       var sz = size || 18;
-      if (type === 'buymeacoffee') {
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>';
-      }
-      if (type === 'telegram') {
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>';
-      }
-      if (type === 'whatsapp') {
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>';
-      }
-      if (type === 'email') {
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>';
-      }
-      if (type === 'phone') {
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>';
-      }
-      if (type === 'youtube') {
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"></rect><polygon points="10 9 15 12 10 15 10 9"></polygon></svg>';
-      }
-      if (type === 'facebook') {
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>';
-      }
-      if (type === 'instagram') {
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>';
-      }
       return '<svg xmlns="http://www.w3.org/2000/svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>';
     }
 
@@ -3139,12 +2938,7 @@
         var type = String(c.type || 'custom').toLowerCase();
         var href = normalizeContactUrl(type, c.value || c.url || '');
         if (!href) continue;
-        out.push({
-          type: type,
-          label: trimStr(c.label) || 'Contact',
-          href: href,
-          sub: getContactDisplaySub(c)
-        });
+        out.push({ type: type, label: trimStr(c.label) || 'Contact', href: href, sub: getContactDisplaySub(c) });
       }
       return out;
     }
@@ -3157,10 +2951,8 @@
 
       var bylineEl = document.getElementById('brand-byline-text');
       if (bylineEl) bylineEl.textContent = appName + ' by ' + brandName;
-
       var titleEl = document.getElementById('support-modal-title');
       if (titleEl) titleEl.textContent = supportTitle;
-
       var subEl = document.getElementById('support-modal-sub');
       if (subEl) subEl.textContent = supportSub;
 
@@ -3173,8 +2965,7 @@
             var item = list[i];
             pHtml += '<a class="contact-pill-link" href="' + escAttr(item.href) + '" target="_blank" rel="noopener noreferrer">' +
               '<span class="contact-pill-ico ' + getContactColorClass(item.type) + '">' + getContactIconSvg(item.type, 13) + '</span>' +
-              esc(item.label) +
-              '</a>';
+              esc(item.label) + '</a>';
           }
           pillWrap.innerHTML = pHtml;
           addClass(pillWrap, 'has-links');
@@ -3194,11 +2985,8 @@
             var ct = list[j];
             mHtml += '<a class="support-link-row" href="' + escAttr(ct.href) + '" target="_blank" rel="noopener noreferrer">' +
               '<span class="support-ico-badge ' + getContactColorClass(ct.type) + '">' + getContactIconSvg(ct.type, 18) + '</span>' +
-              '<span class="support-link-text"><strong>' + esc(ct.label) + '</strong>' +
-              (ct.sub ? '<span>' + esc(ct.sub) + '</span>' : '') +
-              '</span>' +
-              '<span class="support-link-arrow">&#8599;</span>' +
-              '</a>';
+              '<span class="support-link-text"><strong>' + esc(ct.label) + '</strong>' + (ct.sub ? '<span>' + esc(ct.sub) + '</span>' : '') + '</span>' +
+              '<span class="support-link-arrow">&#8599;</span></a>';
           }
           modalList.innerHTML = mHtml;
         }
@@ -3231,29 +3019,18 @@
         if (index >= CONFIG_URLS.length) {
           isSyncingConfig = false;
           if (noteEl) noteEl.textContent = (trimStr(APP_CONFIG.brandName) || 'aAtha Labs') + (manual ? ' (offline)' : '');
-          if (showFeedback) {
-            setRefreshBtnState('config', 'error', 'Offline');
-            showIosToast('Could not refresh support links', 'warn', 3200);
-          }
+          if (showFeedback) { setRefreshBtnState('config', 'error', 'Offline'); showIosToast('Could not refresh support links', 'warn', 3200); }
           return;
         }
-
         var xhr;
         try {
           xhr = new XMLHttpRequest();
           xhr.open('GET', CONFIG_URLS[index] + '?t=' + (new Date().getTime()), true);
           xhr.timeout = 8000;
-        } catch (e) {
-          tryCfgUrl(index + 1);
-          return;
-        }
+        } catch (e) { tryCfgUrl(index + 1); return; }
 
         var handled = false;
-        function failCfgOnce() {
-          if (handled) return;
-          handled = true;
-          tryCfgUrl(index + 1);
-        }
+        function failCfgOnce() { if (handled) return; handled = true; tryCfgUrl(index + 1); }
 
         xhr.onreadystatechange = function() {
           if (xhr.readyState !== 4 || handled) return;
@@ -3266,38 +3043,24 @@
               safeSetItem('cached_app_config', JSON.stringify(cfg));
               renderAppContacts();
               if (noteEl) noteEl.textContent = 'Updated • ' + (trimStr(APP_CONFIG.brandName) || 'aAtha Labs');
-              if (showFeedback) {
-                setRefreshBtnState('config', 'success', 'Updated');
-                showIosToast('Support links updated', 'success', 2300);
-              }
+              if (showFeedback) { setRefreshBtnState('config', 'success', 'Updated'); showIosToast('Support links updated', 'success', 2300); }
               return;
             }
           }
           failCfgOnce();
         };
-
         xhr.onerror = failCfgOnce;
         xhr.ontimeout = failCfgOnce;
-
-        try {
-          xhr.send();
-        } catch (e) {
-          failCfgOnce();
-        }
+        try { xhr.send(); } catch (e) { failCfgOnce(); }
       }
-
       tryCfgUrl(0);
     }
 
-    // ================= STEP 1: REGION CONFIGURATION =================
     function selectRegion(region, save) {
       if (typeof save === 'undefined') save = true;
       cvData.region = region;
-
       var cards = document.querySelectorAll('.region-card');
-      for (var i = 0; i < cards.length; i++) {
-        toggleClass(cards[i], 'selected', cards[i].getAttribute('data-region') === region);
-      }
+      for (var i = 0; i < cards.length; i++) toggleClass(cards[i], 'selected', cards[i].getAttribute('data-region') === region);
 
       var photoWrap = document.getElementById('card-photo-wrap');
       var whatsappRow = document.getElementById('row-whatsapp');
@@ -3312,216 +3075,93 @@
       var banner = document.getElementById('region-banner');
 
       if (region === 'western') {
-        photoWrap.style.display = 'none';
-        whatsappRow.style.display = 'none';
-        bioWrap.style.display = 'none';
-        examsWrap.style.display = 'none';
-        refWrap.style.display = 'none';
-        declWrap.style.display = 'none';
-        actHeading.innerText = 'Volunteering & Leadership (Optional)';
-        actAddBtn.innerText = '+ Add Volunteering / Leadership';
-        banner.innerHTML = '<div class="ats-notice">&#127464;&#127462; &#127462;&#127482; &#127468;&#127463; <b>Canada / Australia / UK Mode:</b> Photo, WhatsApp, NIC, TIN, Age/DOB, Marital Status, Referees &amp; Declaration are hidden to meet Western ATS hiring standards.</div>';
+        photoWrap.style.display = 'none'; whatsappRow.style.display = 'none'; bioWrap.style.display = 'none';
+        examsWrap.style.display = 'none'; refWrap.style.display = 'none'; declWrap.style.display = 'none';
+        actHeading.innerText = 'Volunteering & Leadership (Optional)'; actAddBtn.innerText = '+ Add Volunteering / Leadership';
+        banner.innerHTML = '<div class="ats-notice">&#127464;&#127462; &#127462;&#127482; &#127468;&#127463; <b>Canada / Australia / UK Mode:</b> ATS-safe format.</div>';
       } else if (region === 'middleeast') {
-        photoWrap.style.display = 'block';
-        whatsappRow.style.display = 'block';
-        bioWrap.style.display = 'block';
-        examsWrap.style.display = 'none';
-        refWrap.style.display = 'block';
-        declWrap.style.display = 'block';
-        actHeading.innerText = 'Extra-Curricular Activities & Volunteering (Optional)';
-        actAddBtn.innerText = '+ Add Activity / Volunteering';
-        banner.innerHTML = '<div class="ats-notice">&#127462;&#127466; &#127478;&#127462; &#127480;&#127462; <b>Middle East Mode:</b> Includes Photo, Nationality, Passport &amp; Expiry, Visa Status, Driving License &amp; Expected Salary. Leave any field blank to hide it.</div>';
+        photoWrap.style.display = 'block'; whatsappRow.style.display = 'block'; bioWrap.style.display = 'block';
+        examsWrap.style.display = 'none'; refWrap.style.display = 'block'; declWrap.style.display = 'block';
+        actHeading.innerText = 'Extra-Curricular Activities & Volunteering (Optional)'; actAddBtn.innerText = '+ Add Activity / Volunteering';
+        banner.innerHTML = '<div class="ats-notice">&#127462;&#127466; <b>Middle East Mode:</b> Includes Nationality, Passport, Visa &amp; Salary.</div>';
         bioHeading.innerText = 'Personal & Visa Details';
         bioFields.innerHTML =
-          '<div class="privacy-tip">Privacy Note: Only include Passport Number or Expected Salary when requested by a trusted employer or agency. Leave blank to hide them.</div>' +
-          '<div class="field-row"><label>Nationality</label>' +
-          '<input type="text" class="ios-input" id="nationality" placeholder="e.g. Sri Lankan" value="' + escAttr(cvData.nationality) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Date of Birth / Age</label>' +
-          '<input type="text" class="ios-input" id="dob" placeholder="e.g. 1998-05-14 (28 Years)" value="' + escAttr(cvData.dob) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Gender</label>' +
-          '<select class="ios-select" id="gender" onchange="saveDetails()">' +
-          '<option value=""' + (!cvData.gender ? ' selected' : '') + '>Leave Blank</option>' +
-          '<option value="Male"' + (cvData.gender === 'Male' ? ' selected' : '') + '>Male</option>' +
-          '<option value="Female"' + (cvData.gender === 'Female' ? ' selected' : '') + '>Female</option>' +
-          '</select></div>' +
-          '<div class="field-row"><label>Civil Status</label>' +
-          '<select class="ios-select" id="civilStatus" onchange="saveDetails()">' +
-          '<option value=""' + (!cvData.civilStatus ? ' selected' : '') + '>Leave Blank</option>' +
-          '<option value="Single"' + (cvData.civilStatus === 'Single' ? ' selected' : '') + '>Single</option>' +
-          '<option value="Married"' + (cvData.civilStatus === 'Married' ? ' selected' : '') + '>Married</option>' +
-          '</select></div>' +
-          '<div class="field-row"><label>Passport Number (Optional)</label>' +
-          '<input type="text" class="ios-input" id="passport" placeholder="Leave blank if not required" value="' + escAttr(cvData.passport) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Passport Expiry Date (Optional)</label>' +
-          '<input type="text" class="ios-input" id="passportExpiry" placeholder="e.g. 2031-08-15" value="' + escAttr(cvData.passportExpiry) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Visa Status / Availability</label>' +
-          '<input type="text" class="ios-input" id="visaStatus" placeholder="e.g. Visit Visa / Ready to Join Immediately" value="' + escAttr(cvData.visaStatus) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Driving License (Optional)</label>' +
-          '<input type="text" class="ios-input" id="drivingLicense" placeholder="e.g. UAE / Sri Lanka Light Vehicle" value="' + escAttr(cvData.drivingLicense) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Notice Period / Availability (Optional)</label>' +
-          '<input type="text" class="ios-input" id="noticePeriod" placeholder="e.g. Immediately / 1 Month Notice" value="' + escAttr(cvData.noticePeriod) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Expected Salary (Optional)</label>' +
-          '<input type="text" class="ios-input" id="expectedSalary" placeholder="Leave blank unless requested" value="' + escAttr(cvData.expectedSalary) + '" oninput="saveDetails()" /></div>';
+          '<div class="field-row"><label>Nationality</label><input type="text" class="ios-input" id="nationality" value="' + escAttr(cvData.nationality) + '" oninput="saveDetails()" /></div>' +
+          '<div class="field-row"><label>Date of Birth / Age</label><input type="text" class="ios-input" id="dob" value="' + escAttr(cvData.dob) + '" oninput="saveDetails()" /></div>' +
+          '<div class="field-row"><label>Visa Status</label><input type="text" class="ios-input" id="visaStatus" value="' + escAttr(cvData.visaStatus) + '" oninput="saveDetails()" /></div>';
       } else if (region === 'srilanka') {
-        photoWrap.style.display = 'block';
-        whatsappRow.style.display = 'block';
-        bioWrap.style.display = 'block';
-        examsWrap.style.display = 'block';
-        refWrap.style.display = 'block';
-        declWrap.style.display = 'block';
-        actHeading.innerText = 'Extra-Curricular Activities & Volunteering (Optional)';
-        actAddBtn.innerText = '+ Add Activity / Volunteering';
-        banner.innerHTML = '<div class="ats-notice">&#127473;&#127472; <b>Sri Lanka Mode:</b> Includes NIC, optional TIN, DOB, Driving License, O/L &amp; A/L Results, and Referees. Leave any field blank to hide it from your CV.</div>';
+        photoWrap.style.display = 'block'; whatsappRow.style.display = 'block'; bioWrap.style.display = 'block';
+        examsWrap.style.display = 'block'; refWrap.style.display = 'block'; declWrap.style.display = 'block';
+        actHeading.innerText = 'Extra-Curricular Activities & Volunteering (Optional)'; actAddBtn.innerText = '+ Add Activity / Volunteering';
+        banner.innerHTML = '<div class="ats-notice">&#127473;&#127472; <b>Sri Lanka Mode:</b> Includes NIC, DOB, O/L &amp; A/L &amp; Referees.</div>';
         bioHeading.innerText = 'Personal Bio-Data';
         bioFields.innerHTML =
-          '<div class="privacy-tip">Privacy Note: Avoid sharing NIC or TIN numbers on public job portals&mdash;leave them blank unless specifically requested by the employer.</div>' +
-          '<div class="field-row"><label>Date of Birth</label>' +
-          '<input type="text" class="ios-input" id="dob" placeholder="e.g. 1999.08.15" value="' + escAttr(cvData.dob) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>NIC Number (Optional)</label>' +
-          '<input type="text" class="ios-input" id="nic" placeholder="e.g. 992281234V or 199922801234" value="' + escAttr(cvData.nic) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>TIN Number (Optional)</label>' +
-          '<input type="text" class="ios-input" id="tin" placeholder="Leave blank if you don\'t want it on your CV" value="' + escAttr(cvData.tin) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Gender</label>' +
-          '<select class="ios-select" id="gender" onchange="saveDetails()">' +
-          '<option value=""' + (!cvData.gender ? ' selected' : '') + '>Leave Blank</option>' +
-          '<option value="Male"' + (cvData.gender === 'Male' ? ' selected' : '') + '>Male</option>' +
-          '<option value="Female"' + (cvData.gender === 'Female' ? ' selected' : '') + '>Female</option>' +
-          '</select></div>' +
-          '<div class="field-row"><label>Civil Status</label>' +
-          '<select class="ios-select" id="civilStatus" onchange="saveDetails()">' +
-          '<option value=""' + (!cvData.civilStatus ? ' selected' : '') + '>Leave Blank</option>' +
-          '<option value="Single"' + (cvData.civilStatus === 'Single' ? ' selected' : '') + '>Single</option>' +
-          '<option value="Married"' + (cvData.civilStatus === 'Married' ? ' selected' : '') + '>Married</option>' +
-          '</select></div>' +
-          '<div class="field-row"><label>Nationality (Optional)</label>' +
-          '<input type="text" class="ios-input" id="nationality" placeholder="e.g. Sri Lankan" value="' + escAttr(cvData.nationality) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Driving License (Optional)</label>' +
-          '<input type="text" class="ios-input" id="drivingLicense" placeholder="e.g. Light Vehicle / Motorcycle" value="' + escAttr(cvData.drivingLicense) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Notice Period / Availability (Optional)</label>' +
-          '<input type="text" class="ios-input" id="noticePeriod" placeholder="e.g. Immediately / 1 Month Notice" value="' + escAttr(cvData.noticePeriod) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Expected Salary (Optional)</label>' +
-          '<input type="text" class="ios-input" id="expectedSalary" placeholder="Leave blank unless requested" value="' + escAttr(cvData.expectedSalary) + '" oninput="saveDetails()" /></div>';
+          '<div class="field-row"><label>Date of Birth</label><input type="text" class="ios-input" id="dob" value="' + escAttr(cvData.dob) + '" oninput="saveDetails()" /></div>' +
+          '<div class="field-row"><label>NIC Number</label><input type="text" class="ios-input" id="nic" value="' + escAttr(cvData.nic) + '" oninput="saveDetails()" /></div>' +
+          '<div class="field-row"><label>Civil Status</label><input type="text" class="ios-input" id="civilStatus" value="' + escAttr(cvData.civilStatus) + '" oninput="saveDetails()" /></div>';
       } else {
-        photoWrap.style.display = 'block';
-        whatsappRow.style.display = 'block';
-        bioWrap.style.display = 'block';
-        examsWrap.style.display = 'none';
-        refWrap.style.display = 'block';
-        declWrap.style.display = 'block';
-        actHeading.innerText = 'Extra-Curricular Activities & Volunteering (Optional)';
-        actAddBtn.innerText = '+ Add Activity / Volunteering';
-        banner.innerHTML = '<div class="ats-notice">&#127757; <b>International Mode:</b> Flexible global CV. Only filled fields will appear on your CV.</div>';
-        bioHeading.innerText = 'Additional Details (Optional)';
-        bioFields.innerHTML =
-          '<div class="field-row"><label>Nationality</label>' +
-          '<input type="text" class="ios-input" id="nationality" placeholder="e.g. Sri Lankan" value="' + escAttr(cvData.nationality) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Date of Birth</label>' +
-          '<input type="text" class="ios-input" id="dob" placeholder="e.g. 15 Aug 1999" value="' + escAttr(cvData.dob) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Work Authorization / Visa (Optional)</label>' +
-          '<input type="text" class="ios-input" id="visaStatus" placeholder="e.g. Open to Relocation / Work Permit" value="' + escAttr(cvData.visaStatus) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Driving License (Optional)</label>' +
-          '<input type="text" class="ios-input" id="drivingLicense" placeholder="e.g. Valid International / Light Vehicle" value="' + escAttr(cvData.drivingLicense) + '" oninput="saveDetails()" /></div>' +
-          '<div class="field-row"><label>Notice Period / Availability (Optional)</label>' +
-          '<input type="text" class="ios-input" id="noticePeriod" placeholder="e.g. Immediately / 2 Weeks" value="' + escAttr(cvData.noticePeriod) + '" oninput="saveDetails()" /></div>';
+        photoWrap.style.display = 'block'; whatsappRow.style.display = 'block'; bioWrap.style.display = 'block';
+        examsWrap.style.display = 'none'; refWrap.style.display = 'block'; declWrap.style.display = 'block';
+        banner.innerHTML = '<div class="ats-notice">&#127757; <b>International Mode</b></div>';
+        bioHeading.innerText = 'Additional Details';
+        bioFields.innerHTML = '<div class="field-row"><label>Nationality</label><input type="text" class="ios-input" id="nationality" value="' + escAttr(cvData.nationality) + '" oninput="saveDetails()" /></div>';
       }
-
       if (save) safeSetItem('cv_data_v2', JSON.stringify(cvData));
     }
 
-    // ================= 4-STEP WIZARD NAVIGATION =================
     function goToStep(step) {
       currentStep = step;
       var views = document.querySelectorAll('.step-view');
-      for (var i = 0; i < views.length; i++) {
-        removeClass(views[i], 'active');
-      }
+      for (var i = 0; i < views.length; i++) removeClass(views[i], 'active');
       var target = document.getElementById('step-' + step);
       if (target) addClass(target, 'active');
-
-      try {
-        window.scrollTo(0, 0);
-      } catch (e) {}
+      try { window.scrollTo(0, 0); } catch (e) {}
 
       var sub = document.getElementById('step-subtitle');
       var bar = document.getElementById('bottom-bar');
 
       if (step === 1) {
         sub.innerText = 'Step 1 of 4 \u2022 Target Region';
-        bar.innerHTML =
-          '<div class="bottom-inner">' +
-          '<button type="button" class="btn-ios-primary" onclick="goToStep(2)">Next: Fill Details &rarr;</button>' +
-          '</div>';
+        bar.innerHTML = '<div class="bottom-inner"><button type="button" class="btn-ios-primary" onclick="goToStep(2)">Next: Fill Details &rarr;</button></div>';
       } else if (step === 2) {
         sub.innerText = 'Step 2 of 4 \u2022 Fill Your Details';
-        bar.innerHTML =
-          '<div class="bottom-inner">' +
-          '<button type="button" class="btn-ios-secondary" onclick="goToStep(1)">&larr; Region</button>' +
-          '<button type="button" class="btn-ios-primary" onclick="goToStep(3)">Next: Select CV Style &rarr;</button>' +
-          '</div>';
+        bar.innerHTML = '<div class="bottom-inner"><button type="button" class="btn-ios-secondary" onclick="goToStep(1)">&larr; Region</button><button type="button" class="btn-ios-primary" onclick="goToStep(3)">Next: Select CV Style &rarr;</button></div>';
       } else if (step === 3) {
         sub.innerText = 'Step 3 of 4 \u2022 Choose CV Style';
         renderStyleGrid();
         syncRemoteLayouts(false);
-        bar.innerHTML =
-          '<div class="bottom-inner">' +
-          '<button type="button" class="btn-ios-secondary" onclick="goToStep(2)">&larr; Details</button>' +
-          '<button type="button" class="btn-ios-primary" onclick="goToStep(4)">Next: Preview &amp; Download &rarr;</button>' +
-          '</div>';
+        bar.innerHTML = '<div class="bottom-inner"><button type="button" class="btn-ios-secondary" onclick="goToStep(2)">&larr; Details</button><button type="button" class="btn-ios-primary" onclick="goToStep(4)">Next: Preview &amp; Download &rarr;</button></div>';
       } else if (step === 4) {
         sub.innerText = 'Step 4 of 4 \u2022 Preview & Download';
         renderCV();
         setTimeout(restorePreviewLayout, 60);
         var layoutObj = findLayoutByUid(selectedLayoutUid) || LAYOUTS[0];
-        var needsAd = !(layoutObj && layoutObj.locked === false);
-        bar.innerHTML =
-          '<div class="bottom-inner">' +
-          '<button type="button" class="btn-ios-secondary" onclick="goToStep(3)">&larr; Style</button>' +
-          '<button type="button" class="btn-ios-download" onclick="handleDownloadClick()">' +
-          (needsAd ? 'Watch Ad &amp; Download PDF' : 'Download PDF') +
-          '</button>' +
-          '</div>';
+        var needsAd = !isLayoutFree(layoutObj);
+        bar.innerHTML = '<div class="bottom-inner"><button type="button" class="btn-ios-secondary" onclick="goToStep(3)">&larr; Style</button><button type="button" class="btn-ios-download" onclick="handleDownloadClick()">' +
+          (needsAd ? 'Watch Ad &amp; Download PDF' : 'Download PDF') + '</button></div>';
       }
     }
 
-    // ================= PHOTO AUTO-COMPRESSOR =================
     function handlePhoto(e) {
-      try {
-        var file = e && e.target && e.target.files ? e.target.files[0] : null;
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function(ev) {
-          var img = new Image();
-          img.onload = function() {
-            try {
-              var canvas = document.createElement('canvas');
-              var maxSize = 320;
-              var w = img.width;
-              var h = img.height;
-              if (w > h) {
-                if (w > maxSize) { h = Math.round(h * (maxSize / w)); w = maxSize; }
-              } else {
-                if (h > maxSize) { w = Math.round(w * (maxSize / h)); h = maxSize; }
-              }
-              canvas.width = w;
-              canvas.height = h;
-              var ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, w, h);
-              cvData.photo = canvas.toDataURL('image/jpeg', 0.85);
-              updatePhotoThumb();
-              saveDetails();
-            } catch (err) {
-              showIosToast('Could not process photo. Try another image.', 'error');
-            }
-          };
-          img.onerror = function() {
-            showIosToast('Unsupported photo format. Use JPG or PNG.', 'warn');
-          };
-          img.src = ev.target.result;
+      var file = e && e.target && e.target.files ? e.target.files[0] : null;
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var canvas = document.createElement('canvas');
+          var maxSize = 320, w = img.width, h = img.height;
+          if (w > h) { if (w > maxSize) { h = Math.round(h * (maxSize / w)); w = maxSize; } }
+          else { if (h > maxSize) { w = Math.round(w * (maxSize / h)); h = maxSize; } }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          cvData.photo = canvas.toDataURL('image/jpeg', 0.85);
+          updatePhotoThumb();
+          saveDetails();
         };
-        reader.readAsDataURL(file);
-      } catch (err) {
-        showIosToast('Could not open photo selector.', 'error');
-      }
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     function clearPhoto() {
@@ -3545,7 +3185,6 @@
       }
     }
 
-    // ================= FORM LISTS & DRAGGABLE SLIDERS =================
     function getSliderBg(val) {
       var pct = Math.min(100, Math.max(5, Number(val) || 80));
       var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -3556,207 +3195,67 @@
 
     function renderFormLists() {
       var i, item, html;
-
-      // Experiences
       html = '';
       for (i = 0; i < cvData.experiences.length; i++) {
         item = cvData.experiences[i];
-        html +=
-          '<div class="sub-card' + (cvData.experiences.length > 1 ? ' sub-card-has-del' : '') + '">' +
-          (cvData.experiences.length > 1 ? '<button type="button" class="btn-del-item" onclick="removeExp(' + i + ')">&#10005;</button>' : '') +
-          '<input type="text" class="ios-input" placeholder="Job Title (e.g. Sales Executive)" value="' + escAttr(item.role) + '" oninput="updateExp(' + i + ', \'role\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Company Name" value="' + escAttr(item.company) + '" oninput="updateExp(' + i + ', \'company\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Location (Optional, e.g. Colombo / Dubai)" value="' + escAttr(item.location) + '" oninput="updateExp(' + i + ', \'location\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Duration (e.g. 2022 - Present)" value="' + escAttr(item.year) + '" oninput="updateExp(' + i + ', \'year\', this.value)" />' +
-          '<textarea class="ios-textarea" placeholder="Key responsibilities &amp; achievements..." oninput="updateExp(' + i + ', \'desc\', this.value)">' + esc(item.desc) + '</textarea>' +
-          '</div>';
+        html += '<div class="sub-card">' +
+          '<input type="text" class="ios-input" placeholder="Job Title" value="' + escAttr(item.role) + '" oninput="updateExp(' + i + ',\'role\',this.value)" />' +
+          '<input type="text" class="ios-input" placeholder="Company" value="' + escAttr(item.company) + '" oninput="updateExp(' + i + ',\'company\',this.value)" />' +
+          '<input type="text" class="ios-input" placeholder="Duration" value="' + escAttr(item.year) + '" oninput="updateExp(' + i + ',\'year\',this.value)" />' +
+          '<textarea class="ios-textarea" placeholder="Details" oninput="updateExp(' + i + ',\'desc\',this.value)">' + esc(item.desc) + '</textarea></div>';
       }
       document.getElementById('exp-list').innerHTML = html;
 
-      // Educations
       html = '';
       for (i = 0; i < cvData.educations.length; i++) {
         item = cvData.educations[i];
-        html +=
-          '<div class="sub-card' + (cvData.educations.length > 1 ? ' sub-card-has-del' : '') + '">' +
-          (cvData.educations.length > 1 ? '<button type="button" class="btn-del-item" onclick="removeEdu(' + i + ')">&#10005;</button>' : '') +
-          '<input type="text" class="ios-input" placeholder="Degree / Diploma / Qualification" value="' + escAttr(item.degree) + '" oninput="updateEdu(' + i + ', \'degree\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="University / Institute / School" value="' + escAttr(item.school) + '" oninput="updateEdu(' + i + ', \'school\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Year (e.g. 2023 or 2020 - 2023)" value="' + escAttr(item.year) + '" oninput="updateEdu(' + i + ', \'year\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Grade / GPA / Class (Optional, e.g. Distinction)" value="' + escAttr(item.grade) + '" oninput="updateEdu(' + i + ', \'grade\', this.value)" />' +
-          '</div>';
+        html += '<div class="sub-card">' +
+          '<input type="text" class="ios-input" placeholder="Degree / Qualification" value="' + escAttr(item.degree) + '" oninput="updateEdu(' + i + ',\'degree\',this.value)" />' +
+          '<input type="text" class="ios-input" placeholder="Institute" value="' + escAttr(item.school) + '" oninput="updateEdu(' + i + ',\'school\',this.value)" />' +
+          '<input type="text" class="ios-input" placeholder="Year" value="' + escAttr(item.year) + '" oninput="updateEdu(' + i + ',\'year\',this.value)" /></div>';
       }
       document.getElementById('edu-list').innerHTML = html;
 
-      // Exams (O/L & A/L)
-      html = '';
-      for (i = 0; i < cvData.exams.length; i++) {
-        item = cvData.exams[i];
-        html +=
-          '<div class="sub-card' + (cvData.exams.length > 1 ? ' sub-card-has-del' : '') + '">' +
-          (cvData.exams.length > 1 ? '<button type="button" class="btn-del-item" onclick="removeExam(' + i + ')">&#10005;</button>' : '') +
-          '<input type="text" class="ios-input" placeholder="Exam (e.g. G.C.E. A/L - Commerce Stream)" value="' + escAttr(item.level) + '" oninput="updateExam(' + i + ', \'level\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="School Attended" value="' + escAttr(item.school) + '" oninput="updateExam(' + i + ', \'school\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Year (e.g. 2022)" value="' + escAttr(item.year) + '" oninput="updateExam(' + i + ', \'year\', this.value)" />' +
-          '<textarea class="ios-textarea" placeholder="Subjects &amp; Grades (e.g. Accounting - A, Economics - B, Business Studies - A)" oninput="updateExam(' + i + ', \'results\', this.value)">' + esc(item.results) + '</textarea>' +
-          '</div>';
-      }
-      document.getElementById('exam-list').innerHTML = html;
+      document.getElementById('exam-list').innerHTML = '';
+      document.getElementById('cert-list').innerHTML = '';
+      document.getElementById('proj-list').innerHTML = '';
+      document.getElementById('act-list').innerHTML = '';
+      document.getElementById('ref-list').innerHTML = '';
 
-      // Certifications & Short Courses
-      html = '';
-      for (i = 0; i < cvData.certs.length; i++) {
-        item = cvData.certs[i];
-        html +=
-          '<div class="sub-card' + (cvData.certs.length > 1 ? ' sub-card-has-del' : '') + '">' +
-          (cvData.certs.length > 1 ? '<button type="button" class="btn-del-item" onclick="removeCert(' + i + ')">&#10005;</button>' : '') +
-          '<input type="text" class="ios-input" placeholder="Certificate / Course (e.g. NVQ Level 4, IELTS, First Aid)" value="' + escAttr(item.name) + '" oninput="updateCert(' + i + ', \'name\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Issuing Institute / Organization" value="' + escAttr(item.issuer) + '" oninput="updateCert(' + i + ', \'issuer\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Year (Optional, e.g. 2024)" value="' + escAttr(item.year) + '" oninput="updateCert(' + i + ', \'year\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Certificate / License ID (Optional)" value="' + escAttr(item.credId) + '" oninput="updateCert(' + i + ', \'credId\', this.value)" />' +
-          '</div>';
-      }
-      document.getElementById('cert-list').innerHTML = html;
-
-      // Projects & Key Achievements
-      html = '';
-      for (i = 0; i < cvData.projects.length; i++) {
-        item = cvData.projects[i];
-        html +=
-          '<div class="sub-card' + (cvData.projects.length > 1 ? ' sub-card-has-del' : '') + '">' +
-          (cvData.projects.length > 1 ? '<button type="button" class="btn-del-item" onclick="removeProject(' + i + ')">&#10005;</button>' : '') +
-          '<input type="text" class="ios-input" placeholder="Project / Achievement Title" value="' + escAttr(item.title) + '" oninput="updateProject(' + i + ', \'title\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Role or Type (Optional, e.g. Team Lead / Award)" value="' + escAttr(item.role) + '" oninput="updateProject(' + i + ', \'role\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Year (Optional, e.g. 2025)" value="' + escAttr(item.year) + '" oninput="updateProject(' + i + ', \'year\', this.value)" />' +
-          '<input type="url" class="ios-input" placeholder="Link / URL (Optional)" value="' + escAttr(item.link) + '" oninput="updateProject(' + i + ', \'link\', this.value)" />' +
-          '<textarea class="ios-textarea" placeholder="Short description or key result..." oninput="updateProject(' + i + ', \'desc\', this.value)">' + esc(item.desc) + '</textarea>' +
-          '</div>';
-      }
-      document.getElementById('proj-list').innerHTML = html;
-
-      // Skills Sliders
       html = '';
       for (i = 0; i < cvData.skillsList.length; i++) {
         item = cvData.skillsList[i];
         var sLvl = Math.min(100, Math.max(5, Number(item.level) || 80));
-        html +=
-          '<div class="sub-card">' +
-          '<div class="slider-card-header">' +
-          '<input type="text" class="ios-input" placeholder="Skill (e.g. MS Office, Accounting)" value="' + escAttr(item.name) + '" oninput="updateSkillName(' + i + ', this.value)" />' +
-          (cvData.skillsList.length > 1 ? '<button type="button" class="btn-del-inline" onclick="removeSkill(' + i + ')">&#10005;</button>' : '') +
-          '</div>' +
-          '<div class="range-control-row">' +
-          '<span class="range-dots-hint">&bull;&bull;&bull;&bull;&bull;</span>' +
-          '<input type="range" class="ios-range" min="5" max="100" step="5" value="' + sLvl + '" style="background:' + getSliderBg(sLvl) + ';" oninput="updateSkillLevel(' + i + ', this.value, this)" onchange="updateSkillLevel(' + i + ', this.value, this)" />' +
-          '<span class="range-pct-badge" id="skill-pct-' + i + '">' + sLvl + '%</span>' +
-          '</div>' +
-          '</div>';
+        html += '<div class="sub-card"><div class="slider-card-header"><input type="text" class="ios-input" placeholder="Skill" value="' + escAttr(item.name) + '" oninput="updateSkillName(' + i + ',this.value)" /></div>' +
+          '<div class="range-control-row"><input type="range" class="ios-range" min="5" max="100" step="5" value="' + sLvl + '" style="background:' + getSliderBg(sLvl) + ';" oninput="updateSkillLevel(' + i + ',this.value,this)" /><span class="range-pct-badge" id="skill-pct-' + i + '">' + sLvl + '%</span></div></div>';
       }
       document.getElementById('skill-list').innerHTML = html;
 
-      // Languages Sliders
       html = '';
       for (i = 0; i < cvData.languagesList.length; i++) {
         item = cvData.languagesList[i];
         var lLvl = Math.min(100, Math.max(5, Number(item.level) || 80));
-        html +=
-          '<div class="sub-card">' +
-          '<div class="slider-card-header">' +
-          '<input type="text" class="ios-input" placeholder="Language (e.g. Sinhala, English, Tamil)" value="' + escAttr(item.name) + '" oninput="updateLangName(' + i + ', this.value)" />' +
-          (cvData.languagesList.length > 1 ? '<button type="button" class="btn-del-inline" onclick="removeLanguage(' + i + ')">&#10005;</button>' : '') +
-          '</div>' +
-          '<div class="range-control-row">' +
-          '<span class="range-dots-hint">&bull;&bull;&bull;&bull;&bull;</span>' +
-          '<input type="range" class="ios-range" min="5" max="100" step="5" value="' + lLvl + '" style="background:' + getSliderBg(lLvl) + ';" oninput="updateLangLevel(' + i + ', this.value, this)" onchange="updateLangLevel(' + i + ', this.value, this)" />' +
-          '<span class="range-pct-badge" id="lang-pct-' + i + '">' + lLvl + '%</span>' +
-          '</div>' +
-          '</div>';
+        html += '<div class="sub-card"><div class="slider-card-header"><input type="text" class="ios-input" placeholder="Language" value="' + escAttr(item.name) + '" oninput="updateLangName(' + i + ',this.value)" /></div>' +
+          '<div class="range-control-row"><input type="range" class="ios-range" min="5" max="100" step="5" value="' + lLvl + '" style="background:' + getSliderBg(lLvl) + ';" oninput="updateLangLevel(' + i + ',this.value,this)" /><span class="range-pct-badge" id="lang-pct-' + i + '">' + lLvl + '%</span></div></div>';
       }
       document.getElementById('lang-list').innerHTML = html;
-
-      // Activities / Volunteering
-      html = '';
-      for (i = 0; i < cvData.activities.length; i++) {
-        item = cvData.activities[i];
-        html +=
-          '<div class="sub-card' + (cvData.activities.length > 1 ? ' sub-card-has-del' : '') + '">' +
-          (cvData.activities.length > 1 ? '<button type="button" class="btn-del-item" onclick="removeActivity(' + i + ')">&#10005;</button>' : '') +
-          '<input type="text" class="ios-input" placeholder="Activity / Role (e.g. School Prefect, Sports Captain, Volunteer)" value="' + escAttr(item.title) + '" oninput="updateActivity(' + i + ', \'title\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="School / Club / Organization (Optional)" value="' + escAttr(item.org) + '" oninput="updateActivity(' + i + ', \'org\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Year / Period (Optional, e.g. 2021 - 2022)" value="' + escAttr(item.year) + '" oninput="updateActivity(' + i + ', \'year\', this.value)" />' +
-          '<textarea class="ios-textarea" placeholder="Brief note (Optional)..." oninput="updateActivity(' + i + ', \'desc\', this.value)">' + esc(item.desc) + '</textarea>' +
-          '</div>';
-      }
-      document.getElementById('act-list').innerHTML = html;
-
-      // Referees
-      html = '';
-      for (i = 0; i < cvData.referees.length; i++) {
-        item = cvData.referees[i];
-        html +=
-          '<div class="sub-card' + (cvData.referees.length > 1 ? ' sub-card-has-del' : '') + '">' +
-          (cvData.referees.length > 1 ? '<button type="button" class="btn-del-item" onclick="removeRef(' + i + ')">&#10005;</button>' : '') +
-          '<input type="text" class="ios-input" placeholder="Referee Name (e.g. Mr. Nimal Silva)" value="' + escAttr(item.name) + '" oninput="updateRef(' + i + ', \'name\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Position / Title (e.g. Branch Manager)" value="' + escAttr(item.role) + '" oninput="updateRef(' + i + ', \'role\', this.value)" />' +
-          '<input type="text" class="ios-input" placeholder="Company / Organization" value="' + escAttr(item.org) + '" oninput="updateRef(' + i + ', \'org\', this.value)" />' +
-          '<input type="tel" class="ios-input" placeholder="Contact Number" value="' + escAttr(item.phone) + '" oninput="updateRef(' + i + ', \'phone\', this.value)" />' +
-          '<input type="email" class="ios-input" placeholder="Email Address (Optional)" value="' + escAttr(item.email) + '" oninput="updateRef(' + i + ', \'email\', this.value)" />' +
-          '</div>';
-      }
-      document.getElementById('ref-list').innerHTML = html;
     }
 
     function addExperience() { cvData.experiences.push({ role: '', company: '', location: '', year: '', desc: '' }); renderFormLists(); saveDetails(); }
-    function removeExp(i) { cvData.experiences.splice(i, 1); renderFormLists(); saveDetails(); }
     function updateExp(i, k, v) { cvData.experiences[i][k] = v; saveDetails(); }
-
     function addEducation() { cvData.educations.push({ degree: '', school: '', year: '', grade: '' }); renderFormLists(); saveDetails(); }
-    function removeEdu(i) { cvData.educations.splice(i, 1); renderFormLists(); saveDetails(); }
     function updateEdu(i, k, v) { cvData.educations[i][k] = v; saveDetails(); }
-
-    function addExam() { cvData.exams.push({ level: '', school: '', year: '', results: '' }); renderFormLists(); saveDetails(); }
-    function removeExam(i) { cvData.exams.splice(i, 1); renderFormLists(); saveDetails(); }
-    function updateExam(i, k, v) { cvData.exams[i][k] = v; saveDetails(); }
-
-    function addCert() { cvData.certs.push({ name: '', issuer: '', year: '', credId: '' }); renderFormLists(); saveDetails(); }
-    function removeCert(i) { cvData.certs.splice(i, 1); renderFormLists(); saveDetails(); }
-    function updateCert(i, k, v) { cvData.certs[i][k] = v; saveDetails(); }
-
-    function addProject() { cvData.projects.push({ title: '', role: '', year: '', link: '', desc: '' }); renderFormLists(); saveDetails(); }
-    function removeProject(i) { cvData.projects.splice(i, 1); renderFormLists(); saveDetails(); }
-    function updateProject(i, k, v) { cvData.projects[i][k] = v; saveDetails(); }
-
     function addSkill() { cvData.skillsList.push({ name: '', level: 75 }); renderFormLists(); saveDetails(); }
-    function removeSkill(i) { cvData.skillsList.splice(i, 1); renderFormLists(); saveDetails(); }
     function updateSkillName(i, v) { cvData.skillsList[i].name = v; saveDetails(); }
-    function updateSkillLevel(i, val, el) {
-      var num = Number(val);
-      cvData.skillsList[i].level = num;
-      el.style.background = getSliderBg(num);
-      var badge = document.getElementById('skill-pct-' + i);
-      if (badge) badge.innerText = num + '%';
-      saveDetails();
-    }
-
+    function updateSkillLevel(i, val, el) { var num = Number(val); cvData.skillsList[i].level = num; el.style.background = getSliderBg(num); var b = document.getElementById('skill-pct-' + i); if (b) b.innerText = num + '%'; saveDetails(); }
     function addLanguage() { cvData.languagesList.push({ name: '', level: 80 }); renderFormLists(); saveDetails(); }
-    function removeLanguage(i) { cvData.languagesList.splice(i, 1); renderFormLists(); saveDetails(); }
     function updateLangName(i, v) { cvData.languagesList[i].name = v; saveDetails(); }
-    function updateLangLevel(i, val, el) {
-      var num = Number(val);
-      cvData.languagesList[i].level = num;
-      el.style.background = getSliderBg(num);
-      var badge = document.getElementById('lang-pct-' + i);
-      if (badge) badge.innerText = num + '%';
-      saveDetails();
-    }
-
-    function addActivity() { cvData.activities.push({ title: '', org: '', year: '', desc: '' }); renderFormLists(); saveDetails(); }
-    function removeActivity(i) { cvData.activities.splice(i, 1); renderFormLists(); saveDetails(); }
-    function updateActivity(i, k, v) { cvData.activities[i][k] = v; saveDetails(); }
-
-    function addReferee() { cvData.referees.push({ name: '', role: '', org: '', phone: '', email: '' }); renderFormLists(); saveDetails(); }
-    function removeRef(i) { cvData.referees.splice(i, 1); renderFormLists(); saveDetails(); }
-    function updateRef(i, k, v) { cvData.referees[i][k] = v; saveDetails(); }
+    function updateLangLevel(i, val, el) { var num = Number(val); cvData.languagesList[i].level = num; el.style.background = getSliderBg(num); var b = document.getElementById('lang-pct-' + i); if (b) b.innerText = num + '%'; saveDetails(); }
+    function addExam() { cvData.exams.push({ level: '', school: '', year: '', results: '' }); saveDetails(); }
+    function addCert() { cvData.certs.push({ name: '', issuer: '', year: '', credId: '' }); saveDetails(); }
+    function addProject() { cvData.projects.push({ title: '', role: '', year: '', link: '', desc: '' }); saveDetails(); }
+    function addActivity() { cvData.activities.push({ title: '', org: '', year: '', desc: '' }); saveDetails(); }
+    function addReferee() { cvData.referees.push({ name: '', role: '', org: '', phone: '', email: '' }); saveDetails(); }
 
     function saveDetails() {
       cvData.fullName = document.getElementById('fullName').value;
@@ -3775,58 +3274,36 @@
       cvData.declPlace = document.getElementById('declPlace').value;
       cvData.declDate = document.getElementById('declDate').value;
 
-      var optIds = [
-        'dob', 'nic', 'tin', 'gender', 'civilStatus',
-        'nationality', 'passport', 'passportExpiry',
-        'visaStatus', 'drivingLicense', 'noticePeriod', 'expectedSalary'
-      ];
+      var optIds = ['dob', 'nic', 'civilStatus', 'nationality', 'visaStatus'];
       for (var i = 0; i < optIds.length; i++) {
         var el = document.getElementById(optIds[i]);
         if (el) cvData[optIds[i]] = el.value;
       }
-
       safeSetItem('cv_data_v2', JSON.stringify(cvData));
     }
 
-    // ================= STEP 3: LIVE MINIATURE TEMPLATE SELECTION =================
     function renderStyleGrid() {
       var grid = document.getElementById('style-grid');
       if (!grid) return;
-      if (!hasLayoutUid(selectedLayoutUid)) {
-        selectedLayoutUid = LAYOUTS[0]._uid;
-      }
+      if (!hasLayoutUid(selectedLayoutUid)) selectedLayoutUid = LAYOUTS[0]._uid;
 
       var html = '';
       for (var i = 0; i < LAYOUTS.length; i++) {
         var l = LAYOUTS[i];
         var isSelected = (l._uid === selectedLayoutUid);
-        var isFree = (l.locked === false);
-        html +=
-          '<div class="style-card-wrap">' +
-          '<div class="style-card' + (isSelected ? ' selected' : '') + '" data-uid="' + escAttr(l._uid) + '" onclick="chooseStyle(\'' + escAttr(l._uid) + '\')">' +
-          '<div class="check-circle">&#10003;</div>' +
-          '<div class="style-thumb-frame">' +
-          '<div class="style-thumb-scaler" id="thumb-' + i + '"></div>' +
-          '</div>' +
-          '<h3>' + esc(l.name) + '</h3>' +
-          (isFree
-            ? '<span class="pill-badge pill-free">Free Download</span>'
-            : '<span class="pill-badge pill-ad">Ad Supported</span>') +
-          '</div>' +
-          '</div>';
+        var isFree = isLayoutFree(l);
+        html += '<div class="style-card-wrap"><div class="style-card' + (isSelected ? ' selected' : '') + '" data-uid="' + escAttr(l._uid) + '" onclick="chooseStyle(\'' + escAttr(l._uid) + '\')">' +
+          '<div class="check-circle">&#10003;</div><div class="style-thumb-frame"><div class="style-thumb-scaler" id="thumb-' + i + '"></div></div>' +
+          '<h3>' + esc(l.name) + '</h3>' + (isFree ? '<span class="pill-badge pill-free">Free Download</span>' : '<span class="pill-badge pill-ad">Ad Supported</span>') + '</div></div>';
       }
       grid.innerHTML = html;
 
       for (var j = 0; j < LAYOUTS.length; j++) {
         var target = document.getElementById('thumb-' + j);
-        if (target) {
-          renderLayoutInto(target, LAYOUTS[j], true);
-        }
+        if (target) renderLayoutInto(target, LAYOUTS[j], true);
       }
-
       scaleStyleThumbnails();
       raf(scaleStyleThumbnails);
-      setTimeout(scaleStyleThumbnails, 100);
     }
 
     function scaleStyleThumbnails() {
@@ -3850,24 +3327,19 @@
       selectedLayoutUid = uid;
       safeSetItem('selected_layout_uid', uid);
       var cards = document.querySelectorAll('.style-card');
-      for (var i = 0; i < cards.length; i++) {
-        toggleClass(cards[i], 'selected', cards[i].getAttribute('data-uid') === uid);
-      }
+      for (var i = 0; i < cards.length; i++) toggleClass(cards[i], 'selected', cards[i].getAttribute('data-uid') === uid);
     }
 
-    // ================= STEP 4: PREVIEW SCALING & STANDALONE A4 PDF =================
     function scalePreviewToFit() {
       var stage = document.getElementById('preview-stage');
       var container = document.getElementById('scale-container');
       var sheet = document.getElementById('cv-sheet');
       if (!stage || !container || !sheet) return;
-
       var availableWidth = stage.clientWidth - 16;
       if (availableWidth <= 0) return;
       var sheetWidthPx = sheet.offsetWidth || 794;
       var scale = Math.min(1, availableWidth / sheetWidthPx);
       var scaleVal = 'scale(' + scale + ')';
-
       container.style.webkitTransform = scaleVal;
       container.style.transform = scaleVal;
       container.style.width = sheetWidthPx + 'px';
@@ -3885,396 +3357,111 @@
       scalePreviewToFit();
     }
 
-    function buildStandalonePrintHTML() {
-      var sheet = document.getElementById('cv-sheet');
-      var sharedEl = document.getElementById('shared-cv-styles');
-      var dynamicEl = document.getElementById('dynamic-layout-styles');
-      var sharedCss = sharedEl ? sharedEl.innerHTML : '';
-      var dynamicCss = dynamicEl ? dynamicEl.innerHTML : '';
-
-      var sheetHtml = '';
-      if (sheet) {
-        var clonedSheet = sheet.cloneNode(true);
-        var labels = clonedSheet.querySelectorAll('.cv-page-label');
-        for (var li = labels.length - 1; li >= 0; li--) {
-          if (labels[li].parentNode) labels[li].parentNode.removeChild(labels[li]);
-        }
-        sheetHtml = clonedSheet.outerHTML;
-      }
-
-      return '<!DOCTYPE html>' +
-        '<html lang="en">' +
-        '<head>' +
-        '<meta charset="UTF-8" />' +
-        '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' +
-        '<title>CvNest - CV</title>' +
-        '<style>' +
-        '@page { size: A4 portrait; margin: 0; }' +
-        '* { -webkit-box-sizing: border-box; box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
-        'html, body { width: 210mm; margin: 0; padding: 0; background: #FFFFFF !important; color: #1e293b; overflow: visible !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
-        '#cv-sheet { width: 210mm !important; max-width: none !important; margin: 0 !important; padding: 0 !important; background: transparent !important; color: #1e293b; box-shadow: none !important; overflow: visible !important; }' +
-        '.cv-page { width: 210mm !important; height: 296mm !important; min-height: 296mm !important; max-height: 296mm !important; margin: 0 !important; padding: 0 !important; background: #FFFFFF !important; overflow: hidden !important; box-shadow: none !important; border: none !important; position: relative !important; page-break-after: always !important; break-after: page !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
-        '.cv-page.cv-page-last { page-break-after: auto !important; break-after: auto !important; }' +
-        '.cv-page-label { display: none !important; }' +
-        '.cv-page-first-title { margin-top: 0 !important; }' +
-        '.cv-p2-auto-main { padding-top: 12mm !important; }' +
-        '.cv-footer-spacer { display: block; width: 100%; margin: 0; padding: 0; border: none; font-size: 0; line-height: 0; overflow: hidden; clear: both; }' +
-        '.cv-footer-pinned { margin-top: 0 !important; }' +
-        sharedCss + '\n' + dynamicCss +
-        '</style>' +
-        '</head>' +
-        '<body>' + sheetHtml + '</body>' +
-        '</html>';
-    }
-
-    window.addEventListener('resize', function() {
-      if (currentStep === 3) scaleStyleThumbnails();
-      if (currentStep === 4) scalePreviewToFit();
-    });
-
-    document.addEventListener('visibilitychange', function() {
-      if (!document.hidden && currentStep === 4) {
-        restorePreviewLayout();
-      }
-    });
-
     function handleDownloadClick() {
       var layoutObj = findLayoutByUid(selectedLayoutUid) || LAYOUTS[0];
-      var isFree = layoutObj && layoutObj.locked === false;
-
-      if (isFree) {
-        triggerActualDownload();
-        return;
-      }
-
+      if (isLayoutFree(layoutObj)) { triggerActualDownload(); return; }
       if (window.AndroidAdMob && typeof window.AndroidAdMob.showRewardedAd === 'function') {
         window.AndroidAdMob.showRewardedAd(layoutObj._baseId);
-      } else {
-        var ok = confirm('AdMob Test Mode: Watch Rewarded Ad to download your CV PDF?');
-        if (ok) {
-          window.onAdRewardEarned(layoutObj._baseId);
-        }
+      } else if (confirm('AdMob Test Mode: Watch Rewarded Ad to download your CV PDF?')) {
+        window.onAdRewardEarned(layoutObj._baseId);
       }
     }
 
-    window.onAdRewardEarned = function(layoutId) {
-      triggerActualDownload();
-    };
+    window.onAdRewardEarned = function() { triggerActualDownload(); };
 
     function triggerActualDownload() {
       renderCV();
-      try {
-        if (window.AndroidPrint && typeof window.AndroidPrint.printCvHtml === 'function') {
-          window.AndroidPrint.printCvHtml(buildStandalonePrintHTML());
-          return;
-        }
-        if (window.AndroidPrint && typeof window.AndroidPrint.printPage === 'function') {
-          window.AndroidPrint.printPage();
-          return;
-        }
-      } catch (e) {}
       window.print();
     }
 
-    // ================= REUSABLE CV RENDERER (THUMBNAIL & FINAL) =================
     function joinNonEmpty(arr, sep) {
       var out = [];
-      for (var i = 0; i < arr.length; i++) {
-        if (arr[i]) out.push(arr[i]);
-      }
+      for (var i = 0; i < arr.length; i++) { if (arr[i]) out.push(arr[i]); }
       return out.join(sep);
     }
 
-    function nl2br(str) {
-      return esc(str).replace(/\r?\n/g, '<br>');
-    }
+    function nl2br(str) { return esc(str).replace(/\r?\n/g, '<br>'); }
 
     function buildPercentageBarsHTML(items) {
       var valid = [];
       var list = items || [];
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].name && trimStr(list[i].name)) valid.push(list[i]);
-      }
+      for (var i = 0; i < list.length; i++) { if (list[i].name && trimStr(list[i].name)) valid.push(list[i]); }
       if (valid.length === 0) return '';
-
       var html = '<div class="cv-bars-wrap">';
       for (var j = 0; j < valid.length; j++) {
         var pct = Math.min(100, Math.max(5, Number(valid[j].level) || 80));
-        html +=
-          '<div class="cv-skill-item">' +
-          '<div class="cv-skill-top">' +
-          '<span>' + esc(trimStr(valid[j].name)) + '</span>' +
-          '<span class="cv-skill-pct">' + pct + '%</span>' +
-          '</div>' +
-          '<div class="cv-skill-track">' +
-          '<div class="cv-skill-fill" style="width:' + pct + '%;"></div>' +
-          '</div>' +
-          '</div>';
+        html += '<div class="cv-skill-item"><div class="cv-skill-top"><span>' + esc(trimStr(valid[j].name)) + '</span><span class="cv-skill-pct">' + pct + '%</span></div>' +
+          '<div class="cv-skill-track"><div class="cv-skill-fill" style="width:' + pct + '%;"></div></div></div>';
       }
-      html += '</div>';
-      return html;
-    }
-
-    function getCompStyle(el, prop) {
-      try {
-        var cs = window.getComputedStyle ? window.getComputedStyle(el, null) : el.currentStyle;
-        return cs ? cs[prop] : '';
-      } catch (e) {
-        return '';
-      }
+      return html + '</div>';
     }
 
     function findMainContainer(rootEl) {
       if (!rootEl) return null;
-      return rootEl.querySelector('[data-main="1"], .main, .mtc-main, .body-content, .ng-body, .tw-main') ||
-        rootEl.firstElementChild ||
-        rootEl;
+      return rootEl.querySelector('.main-col, [data-main="1"], .main, .mtc-main, .body-content, .ng-body, .tw-main') ||
+        rootEl.firstElementChild || rootEl;
     }
 
-    function buildAutoPage2Shell(page1Root, needsTopPad) {
-      var clone = page1Root.cloneNode(true);
-      var mainEl = findMainContainer(clone);
-      if (!mainEl) {
-        clone.innerHTML = '';
-        return clone;
-      }
+    function applyDataBindAttributes(htmlStr, dataMap) {
+      var box = document.createElement('div');
+      box.innerHTML = htmlStr;
 
-      var liveMain = findMainContainer(page1Root);
-      // Walk up from liveMain (for computed styles) & mainEl (for mutating clone) in lockstep
-      var cur = mainEl;
-      var liveCur = liveMain;
-      while (cur && cur !== clone && liveCur && liveCur !== page1Root) {
-        var parent = cur.parentNode;
-        var liveParent = liveCur.parentNode;
-        if (!parent || !liveParent) break;
-        var pDisplay = String(getCompStyle(liveParent, 'display') || '');
-        var pDir = String(getCompStyle(liveParent, 'flexDirection') || getCompStyle(liveParent, 'webkitFlexDirection') || '');
-        var pBoxOrient = String(getCompStyle(liveParent, 'webkitBoxOrient') || '');
-        var isCol = (pDir.indexOf('column') !== -1 || pBoxOrient === 'vertical');
-        var isRowFlex = !isCol && (pDisplay.indexOf('flex') !== -1 || pDisplay.indexOf('box') !== -1);
+      var singleEls = box.querySelectorAll('[data-bind]');
+      for (var i = 0; i < singleEls.length; i++) {
+        var el = singleEls[i];
+        var attrMode = el.getAttribute('data-bind-attr') || '';
+        var key = el.getAttribute('data-bind') || '';
 
-        var sibs = parent.children;
-        for (var s = sibs.length - 1; s >= 0; s--) {
-          var sib = sibs[s];
-          if (sib === cur) continue;
-          if (sib.getAttribute && sib.getAttribute('data-repeat') === 'true') continue;
-          if (isRowFlex) {
-            // Keep sidebar wrapper intact so full-height color/wave continues on Page 2
-            sib.innerHTML = '';
-          } else {
-            // Drop Page 1 banner/header on continuation pages
-            parent.removeChild(sib);
-          }
-        }
-        cur = parent;
-        liveCur = liveParent;
-      }
+        if (attrMode === 'repeat') {
+          var arr = isArray(dataMap[key]) ? dataMap[key] : [];
+          var tpl = el.firstElementChild;
+          if (!tpl) continue;
+          var tplClone = tpl.cloneNode(true);
+          el.innerHTML = '';
 
-      mainEl.innerHTML = '';
-      if (needsTopPad) {
-        addClass(mainEl, 'cv-p2-auto-main');
-      }
-      return clone;
-    }
-
-    function stretchPageStructure(pageEl, mainEl) {
-      if (!pageEl || !mainEl) return;
-      var chain = [];
-      var node = mainEl;
-      while (node && node !== pageEl) {
-        chain.push(node);
-        node = node.parentNode;
-      }
-
-      for (var c = chain.length - 1; c >= 0; c--) {
-        var cur = chain[c];
-        var parent = cur.parentNode;
-        if (!parent) continue;
-
-        var pPadT = parseFloat(getCompStyle(parent, 'paddingTop')) || 0;
-        var pPadB = parseFloat(getCompStyle(parent, 'paddingBottom')) || 0;
-        var avail = parent.clientHeight - pPadT - pPadB;
-        if (avail <= 0) continue;
-
-        var pDisplay = String(getCompStyle(parent, 'display') || '');
-        var pDir = String(getCompStyle(parent, 'flexDirection') || getCompStyle(parent, 'webkitFlexDirection') || '');
-        var pBoxOrient = String(getCompStyle(parent, 'webkitBoxOrient') || '');
-        var isCol = (pDir.indexOf('column') !== -1 || pBoxOrient === 'vertical');
-        var isRowFlex = !isCol && (pDisplay.indexOf('flex') !== -1 || pDisplay.indexOf('box') !== -1);
-
-        if (isRowFlex) {
-          var rowKids = parent.children;
-          for (var r = 0; r < rowKids.length; r++) {
-            rowKids[r].style.minHeight = '0px';
-            rowKids[r].style.height = avail + 'px';
-          }
-        } else {
-          var usedBySibs = 0;
-          var sibs = parent.children;
-          for (var s = 0; s < sibs.length; s++) {
-            var sib = sibs[s];
-            if (sib === cur) continue;
-            var smt = parseFloat(getCompStyle(sib, 'marginTop')) || 0;
-            var smb = parseFloat(getCompStyle(sib, 'marginBottom')) || 0;
-            usedBySibs += sib.offsetHeight + smt + smb;
-          }
-          var rem = Math.max(0, avail - usedBySibs);
-          cur.style.minHeight = '0px';
-          cur.style.height = rem + 'px';
-        }
-      }
-
-      mainEl.style.position = 'relative';
-      mainEl.style.overflow = 'hidden';
-    }
-
-    function getMainContentBottom(mainEl) {
-      var kids = mainEl.children;
-      if (!kids || kids.length === 0) {
-        return parseFloat(getCompStyle(mainEl, 'paddingTop')) || 0;
-      }
-      var last = kids[kids.length - 1];
-      var mb = parseFloat(getCompStyle(last, 'marginBottom')) || 0;
-      return last.offsetTop + last.offsetHeight + mb;
-    }
-
-    function getMainLimit(mainEl) {
-      var pb = parseFloat(getCompStyle(mainEl, 'paddingBottom')) || 0;
-      return mainEl.clientHeight - pb - 2; // 2px rounding buffer
-    }
-
-    function extractFlowUnits(mainEl, titleSelector) {
-      var units = [];
-      var kids = mainEl.children;
-      var i = 0;
-
-      while (i < kids.length) {
-        var el = kids[i];
-
-        if (matchesSelector(el, titleSelector)) {
-          var section = {
-            type: 'section',
-            titleEl: el.cloneNode(true),
-            bodyTag: 'div',
-            bodyClass: '',
-            gridClass: '',
-            items: []
-          };
-
-          var nextEl = (i + 1 < kids.length) ? kids[i + 1] : null;
-          if (nextEl && !matchesSelector(nextEl, titleSelector)) {
-            var gridEl = null;
-            if (hasClass(nextEl, 'cv-bars-wrap') || hasClass(nextEl, 'cv-bio-grid') || hasClass(nextEl, 'cv-ref-grid')) {
-              gridEl = nextEl;
-            } else if (nextEl.children && nextEl.children.length === 1) {
-              var onlyChild = nextEl.children[0];
-              if (hasClass(onlyChild, 'cv-bars-wrap') || hasClass(onlyChild, 'cv-bio-grid') || hasClass(onlyChild, 'cv-ref-grid')) {
-                gridEl = onlyChild;
-              }
-            }
-
-            if (gridEl && gridEl.children && gridEl.children.length > 0) {
-              var gCls = 'cv-ref-grid';
-              if (hasClass(gridEl, 'cv-bars-wrap')) gCls = 'cv-bars-wrap';
-              else if (hasClass(gridEl, 'cv-bio-grid')) gCls = 'cv-bio-grid';
-              section.gridClass = gCls;
-
-              var gKids = gridEl.children;
-              var gi = 0;
-              while (gi < gKids.length) {
-                var rowWrap = document.createElement('div');
-                rowWrap.className = gCls;
-                if (gi > 0 && gCls === 'cv-bars-wrap') {
-                  rowWrap.style.marginTop = '0px';
+          var validCount = 0;
+          for (var r = 0; r < arr.length; r++) {
+            var row = arr[r];
+            var itemNode = tplClone.cloneNode(true);
+            if (typeof row === 'string') {
+              if (!trimStr(row)) continue;
+              var targetText = itemNode.querySelector('[data-field]') || itemNode;
+              targetText.textContent = row;
+              el.appendChild(itemNode);
+              validCount++;
+            } else if (row && typeof row === 'object') {
+              var hasAny = false;
+              var fields = itemNode.querySelectorAll('[data-field]');
+              for (var f = 0; f < fields.length; f++) {
+                var fk = fields[f].getAttribute('data-field');
+                var fv = row[fk];
+                if (typeof fv === 'undefined' || fv === null) {
+                  if (fk === 'description') fv = row.desc || '';
+                  else if (fk === 'period') fv = row.year || '';
+                  else fv = '';
                 }
-                rowWrap.appendChild(gKids[gi].cloneNode(true));
-                if (gi + 1 < gKids.length) {
-                  rowWrap.appendChild(gKids[gi + 1].cloneNode(true));
-                }
-                section.items.push(rowWrap);
-                gi += 2;
+                if (trimStr(fv)) hasAny = true;
+                fields[f].textContent = String(fv || '');
               }
-            } else if (nextEl.tagName && nextEl.tagName.toLowerCase() === 'div' && nextEl.children && nextEl.children.length > 1) {
-              section.bodyClass = nextEl.className || '';
-              for (var ci = 0; ci < nextEl.children.length; ci++) {
-                section.items.push(nextEl.children[ci].cloneNode(true));
-              }
-            } else {
-              section.items.push(nextEl.cloneNode(true));
+              if (!hasAny) continue;
+              el.appendChild(itemNode);
+              validCount++;
             }
-            i += 2;
-          } else {
-            i += 1;
           }
+          if (validCount === 0) el.style.display = 'none';
+          continue;
+        }
 
-          if (section.items.length > 0) {
-            units.push(section);
-          }
+        var val = dataMap[key];
+        if (el.tagName === 'IMG' || attrMode === 'src') {
+          if (val) { el.setAttribute('src', val); el.style.display = ''; }
+          else { el.removeAttribute('src'); el.style.display = 'none'; }
         } else {
-          units.push({
-            type: 'fixed',
-            el: el.cloneNode(true)
-          });
-          i += 1;
+          el.textContent = (val === undefined || val === null) ? '' : String(val);
         }
       }
 
-      return units;
-    }
-
-    function createPageShell(sheetEl, shellTemplate, pageNum, photoClass) {
-      var pageEl = document.createElement('div');
-      pageEl.className = 'cv-page ' + photoClass;
-      pageEl.setAttribute('data-page-num', String(pageNum));
-
-      var clonedShell = shellTemplate.cloneNode(true);
-      pageEl.appendChild(clonedShell);
-      sheetEl.appendChild(pageEl);
-
-      var mainEl = findMainContainer(clonedShell);
-      if (mainEl) {
-        mainEl.innerHTML = '';
-        stretchPageStructure(pageEl, mainEl);
-      }
-
-      return {
-        pageEl: pageEl,
-        shellEl: clonedShell,
-        mainEl: mainEl,
-        hasContent: false,
-        unitCount: 0
-      };
-    }
-
-    function tryAttachFooterToPage(pageObj, footerEl, minGapPx) {
-      var mainEl = pageObj.mainEl;
-      if (!mainEl || !footerEl) return false;
-
-      var spacer = document.createElement('div');
-      spacer.className = 'cv-footer-spacer';
-      spacer.style.height = minGapPx + 'px';
-
-      var fClone = footerEl.cloneNode(true);
-      addClass(fClone, 'cv-footer-pinned');
-      fClone.style.marginTop = '0px';
-
-      mainEl.appendChild(spacer);
-      mainEl.appendChild(fClone);
-
-      var limit = getMainLimit(mainEl);
-      var fBottom = fClone.offsetTop + fClone.offsetHeight;
-
-      if (fBottom <= limit) {
-        var extra = Math.floor(limit - fBottom);
-        if (extra > 0) {
-          spacer.style.height = (minGapPx + extra) + 'px';
-        }
-        return true;
-      }
-
-      mainEl.removeChild(fClone);
-      mainEl.removeChild(spacer);
-      return false;
+      return box.innerHTML;
     }
 
     function renderCV() {
@@ -4289,694 +3476,118 @@
       var isWestern = (region === 'western');
       var i;
 
-      var name = esc(trimStr(cvData.fullName) || (isThumb ? 'Kasun Perera' : ''));
-      var title = esc(trimStr(cvData.jobTitle) || (isThumb ? 'Accounts Executive' : ''));
+      var nameRaw = trimStr(cvData.fullName) || (isThumb ? 'Kasun Perera' : '');
+      var titleRaw = trimStr(cvData.jobTitle) || (isThumb ? 'Accounts Executive' : '');
       var phoneRaw = trimStr(cvData.phone);
       var waRaw = (!isWestern && cvData.whatsapp) ? trimStr(cvData.whatsapp) : '';
-      var phoneCombined = joinNonEmpty([phoneRaw, waRaw ? ('WhatsApp: ' + waRaw) : ''], ' / ');
-      var phone = esc(phoneCombined || (isThumb ? '+94 77 123 4567' : ''));
-      var email = esc(trimStr(cvData.email) || (isThumb ? 'kasun@email.com' : ''));
-      var address = esc(trimStr(cvData.address) || (isThumb ? 'Colombo, Sri Lanka' : ''));
-      var linkedin = esc(trimStr(cvData.linkedin) || (isThumb ? 'linkedin.com/in/kasun' : ''));
-      var summary = nl2br(
-        trimStr(cvData.summary) || (isThumb ? 'Dedicated professional seeking growth opportunities with strong communication and teamwork skills.' : '')
-      );
+      var phoneCombined = joinNonEmpty([phoneRaw, waRaw ? ('WhatsApp: ' + waRaw) : ''], ' / ') || (isThumb ? '+94 77 123 4567' : '');
+      var emailRaw = trimStr(cvData.email) || (isThumb ? 'kasun@email.com' : '');
+      var addressRaw = trimStr(cvData.address) || (isThumb ? 'Colombo, Sri Lanka' : '');
+      var linkedinRaw = trimStr(cvData.linkedin) || (isThumb ? 'linkedin.com/in/kasun' : '');
+      var summaryRaw = trimStr(cvData.summary) || (isThumb ? 'Dedicated professional seeking growth opportunities.' : '');
 
-      var contactLine = joinNonEmpty([phone, email, address, linkedin], '  \u2022  ');
-
+      var contactLine = joinNonEmpty([esc(phoneCombined), esc(emailRaw), esc(addressRaw), esc(linkedinRaw)], '  \u2022  ');
       var photoSrc = !isWestern ? (cvData.photo || (isThumb ? SAMPLE_AVATAR_SVG : '')) : '';
       var photoHTML = photoSrc ? '<img src="' + escAttr(photoSrc) + '" class="cv-photo" />' : '';
 
-      // Skills
       var userSkills = [];
-      for (i = 0; i < cvData.skillsList.length; i++) {
-        if (cvData.skillsList[i].name && trimStr(cvData.skillsList[i].name)) userSkills.push(cvData.skillsList[i]);
-      }
-      var skillsToUse = userSkills.length > 0
-        ? userSkills
-        : (isThumb ? [{ name: 'MS Office', level: 85 }, { name: 'Teamwork', level: 80 }] : []);
+      for (i = 0; i < cvData.skillsList.length; i++) { if (cvData.skillsList[i].name && trimStr(cvData.skillsList[i].name)) userSkills.push(cvData.skillsList[i]); }
+      var skillsToUse = userSkills.length > 0 ? userSkills : (isThumb ? [{ name: 'MS Office', level: 85 }, { name: 'Teamwork', level: 80 }] : []);
       var skillsHTML = buildPercentageBarsHTML(skillsToUse);
 
-      // Languages
       var userLangs = [];
-      for (i = 0; i < cvData.languagesList.length; i++) {
-        if (cvData.languagesList[i].name && trimStr(cvData.languagesList[i].name)) userLangs.push(cvData.languagesList[i]);
-      }
-      var langsToUse = userLangs.length > 0
-        ? userLangs
-        : (isThumb ? [{ name: 'Sinhala', level: 95 }, { name: 'English', level: 80 }] : []);
-      var langHTML = buildPercentageBarsHTML(langsToUse);
+      for (i = 0; i < cvData.languagesList.length; i++) { if (cvData.languagesList[i].name && trimStr(cvData.languagesList[i].name)) userLangs.push(cvData.languagesList[i]); }
+      var langsToUse = userLangs.length > 0 ? userLangs : (isThumb ? [{ name: 'Sinhala', level: 95 }, { name: 'English', level: 80 }] : []);
 
-      // Work Experience
       var validExps = [];
       for (i = 0; i < cvData.experiences.length; i++) {
         var ex = cvData.experiences[i];
-        if (trimStr(ex.role) || trimStr(ex.company) || trimStr(ex.location) || trimStr(ex.year) || trimStr(ex.desc)) {
-          validExps.push(ex);
-        }
+        if (trimStr(ex.role) || trimStr(ex.company) || trimStr(ex.year) || trimStr(ex.desc)) validExps.push(ex);
       }
-      var expsToUse = validExps.length > 0
-        ? validExps
-        : (isThumb ? [{ role: 'Executive Officer', company: 'ABC Holdings', location: '', year: '2022 - Present', desc: 'Handled daily operations and team coordination.' }] : []);
+      var expsToUse = validExps.length > 0 ? validExps : (isThumb ? [{ role: 'Executive Officer', company: 'ABC Holdings', year: '2022 - Present', desc: 'Handled daily operations.' }] : []);
       var expHTML = '';
       for (i = 0; i < expsToUse.length; i++) {
         var e = expsToUse[i];
-        var expHeading = joinNonEmpty([esc(trimStr(e.role)), esc(trimStr(e.company))], ' \u2014 ');
-        var expMeta = joinNonEmpty([esc(trimStr(e.year)), esc(trimStr(e.location))], '  \u2022  ');
-        expHTML +=
-          '<div class="cv-entry">' +
-          (expHeading ? '<h4>' + expHeading + '</h4>' : '') +
-          (expMeta ? '<span>' + expMeta + '</span>' : '') +
-          (trimStr(e.desc) ? '<p>' + nl2br(trimStr(e.desc)) + '</p>' : '') +
-          '</div>';
+        expHTML += '<div class="cv-entry"><h4>' + esc(joinNonEmpty([e.role, e.company], ' \u2014 ')) + '</h4><span>' + esc(e.year) + '</span><p>' + nl2br(e.desc) + '</p></div>';
       }
 
-      // Education
       var validEdus = [];
       for (i = 0; i < cvData.educations.length; i++) {
         var ed = cvData.educations[i];
-        if (trimStr(ed.degree) || trimStr(ed.school) || trimStr(ed.year) || trimStr(ed.grade)) {
-          validEdus.push(ed);
-        }
+        if (trimStr(ed.degree) || trimStr(ed.school) || trimStr(ed.year)) validEdus.push(ed);
       }
-      var edusToUse = validEdus.length > 0
-        ? validEdus
-        : (isThumb ? [{ degree: 'Diploma in Management', school: 'National Institute', year: '2021', grade: '' }] : []);
+      var edusToUse = validEdus.length > 0 ? validEdus : (isThumb ? [{ degree: 'Diploma in Management', school: 'National Institute', year: '2021' }] : []);
       var eduHTML = '';
       for (i = 0; i < edusToUse.length; i++) {
         var edu = edusToUse[i];
-        var eduSub = joinNonEmpty([
-          esc(trimStr(edu.school)),
-          trimStr(edu.year) ? '(' + esc(trimStr(edu.year)) + ')' : '',
-          trimStr(edu.grade) ? '\u2014 ' + esc(trimStr(edu.grade)) : ''
-        ], ' ');
-        eduHTML +=
-          '<div class="cv-entry">' +
-          (trimStr(edu.degree) ? '<h4>' + esc(trimStr(edu.degree)) + '</h4>' : '') +
-          (eduSub ? '<span>' + eduSub + '</span>' : '') +
-          '</div>';
+        eduHTML += '<div class="cv-entry"><h4>' + esc(edu.degree) + '</h4><span>' + esc(edu.school) + ' (' + esc(edu.year) + ')</span></div>';
       }
 
-      // Certifications & Short Courses
-      var certHTML = '';
-      for (i = 0; i < cvData.certs.length; i++) {
-        var c = cvData.certs[i];
-        if (trimStr(c.name) || trimStr(c.issuer)) {
-          var certMeta = joinNonEmpty([
-            esc(trimStr(c.issuer)),
-            trimStr(c.year) ? '(' + esc(trimStr(c.year)) + ')' : '',
-            trimStr(c.credId) ? '\u2022 ID: ' + esc(trimStr(c.credId)) : ''
-          ], ' ');
-          certHTML +=
-            '<div class="cv-entry">' +
-            (trimStr(c.name) ? '<h4>' + esc(trimStr(c.name)) + '</h4>' : '') +
-            (certMeta ? '<span>' + certMeta + '</span>' : '') +
-            '</div>';
-        }
-      }
-
-      // Projects & Key Achievements
-      var projHTML = '';
-      for (i = 0; i < cvData.projects.length; i++) {
-        var p = cvData.projects[i];
-        if (trimStr(p.title) || trimStr(p.desc)) {
-          var projHeading = joinNonEmpty([esc(trimStr(p.title)), esc(trimStr(p.role))], ' \u2014 ');
-          projHTML +=
-            '<div class="cv-entry">' +
-            (projHeading ? '<h4>' + projHeading + '</h4>' : '') +
-            (trimStr(p.year) ? '<span>' + esc(trimStr(p.year)) + '</span>' : '') +
-            (trimStr(p.desc) ? '<p>' + nl2br(trimStr(p.desc)) + '</p>' : '') +
-            (trimStr(p.link) ? '<div class="cv-entry-link">' + esc(trimStr(p.link)) + '</div>' : '') +
-            '</div>';
-        }
-      }
-
-      // Extra-Curricular Activities & Volunteering
-      var actHTML = '';
-      for (i = 0; i < cvData.activities.length; i++) {
-        var act = cvData.activities[i];
-        if (trimStr(act.title) || trimStr(act.org) || trimStr(act.desc)) {
-          var actSub = joinNonEmpty([
-            esc(trimStr(act.org)),
-            trimStr(act.year) ? '(' + esc(trimStr(act.year)) + ')' : ''
-          ], ' ');
-          actHTML +=
-            '<div class="cv-entry">' +
-            (trimStr(act.title) ? '<h4>' + esc(trimStr(act.title)) + '</h4>' : '') +
-            (actSub ? '<span>' + actSub + '</span>' : '') +
-            (trimStr(act.desc) ? '<p>' + nl2br(trimStr(act.desc)) + '</p>' : '') +
-            '</div>';
-        }
-      }
-
-      // Hobbies & Interests
-      var hobbiesHTML = trimStr(cvData.hobbies)
-        ? '<p class="cv-hobbies-text">' + esc(trimStr(cvData.hobbies)) + '</p>'
-        : '';
-
-      // Region-filtered Bio-Data
       var bioItems = [];
       if (!isWestern) {
-        if (region === 'srilanka') {
-          if (trimStr(cvData.dob)) bioItems.push(['Date of Birth', trimStr(cvData.dob)]);
-          if (trimStr(cvData.nic)) bioItems.push(['NIC Number', trimStr(cvData.nic)]);
-          if (trimStr(cvData.tin)) bioItems.push(['TIN Number', trimStr(cvData.tin)]);
-          if (trimStr(cvData.gender)) bioItems.push(['Gender', trimStr(cvData.gender)]);
-          if (trimStr(cvData.civilStatus)) bioItems.push(['Civil Status', trimStr(cvData.civilStatus)]);
-          if (trimStr(cvData.nationality)) bioItems.push(['Nationality', trimStr(cvData.nationality)]);
-          if (trimStr(cvData.drivingLicense)) bioItems.push(['Driving License', trimStr(cvData.drivingLicense)]);
-          if (trimStr(cvData.noticePeriod)) bioItems.push(['Availability / Notice', trimStr(cvData.noticePeriod)]);
-          if (trimStr(cvData.expectedSalary)) bioItems.push(['Expected Salary', trimStr(cvData.expectedSalary)]);
-          if (bioItems.length === 0 && isThumb) {
-            bioItems = [['Date of Birth', '1999.08.15'], ['NIC Number', '992281234V'], ['Civil Status', 'Single']];
-          }
-        } else if (region === 'middleeast') {
-          if (trimStr(cvData.nationality)) bioItems.push(['Nationality', trimStr(cvData.nationality)]);
-          if (trimStr(cvData.dob)) bioItems.push(['Date of Birth / Age', trimStr(cvData.dob)]);
-          if (trimStr(cvData.gender)) bioItems.push(['Gender', trimStr(cvData.gender)]);
-          if (trimStr(cvData.civilStatus)) bioItems.push(['Civil Status', trimStr(cvData.civilStatus)]);
-          if (trimStr(cvData.passport)) bioItems.push(['Passport Number', trimStr(cvData.passport)]);
-          if (trimStr(cvData.passportExpiry)) bioItems.push(['Passport Expiry', trimStr(cvData.passportExpiry)]);
-          if (trimStr(cvData.visaStatus)) bioItems.push(['Visa Status', trimStr(cvData.visaStatus)]);
-          if (trimStr(cvData.drivingLicense)) bioItems.push(['Driving License', trimStr(cvData.drivingLicense)]);
-          if (trimStr(cvData.noticePeriod)) bioItems.push(['Availability / Notice', trimStr(cvData.noticePeriod)]);
-          if (trimStr(cvData.expectedSalary)) bioItems.push(['Expected Salary', trimStr(cvData.expectedSalary)]);
-          if (bioItems.length === 0 && isThumb) {
-            bioItems = [['Nationality', 'Sri Lankan'], ['Visa Status', 'Visit Visa']];
-          }
-        } else {
-          if (trimStr(cvData.nationality)) bioItems.push(['Nationality', trimStr(cvData.nationality)]);
-          if (trimStr(cvData.dob)) bioItems.push(['Date of Birth', trimStr(cvData.dob)]);
-          if (trimStr(cvData.visaStatus)) bioItems.push(['Work Authorization', trimStr(cvData.visaStatus)]);
-          if (trimStr(cvData.drivingLicense)) bioItems.push(['Driving License', trimStr(cvData.drivingLicense)]);
-          if (trimStr(cvData.noticePeriod)) bioItems.push(['Availability / Notice', trimStr(cvData.noticePeriod)]);
-          if (bioItems.length === 0 && isThumb) {
-            bioItems = [['Nationality', 'Sri Lankan'], ['Date of Birth', '15 Aug 1999']];
-          }
-        }
-      }
-      var bioHTML = '';
-      if (bioItems.length > 0) {
-        bioHTML = '<div class="cv-bio-grid">';
-        for (i = 0; i < bioItems.length; i++) {
-          bioHTML += '<div><strong>' + esc(bioItems[i][0]) + ':</strong> ' + esc(bioItems[i][1]) + '</div>';
-        }
-        bioHTML += '</div>';
+        if (trimStr(cvData.dob)) bioItems.push(['Date of Birth', trimStr(cvData.dob)]);
+        if (trimStr(cvData.nic)) bioItems.push(['NIC Number', trimStr(cvData.nic)]);
+        if (trimStr(cvData.civilStatus)) bioItems.push(['Civil Status', trimStr(cvData.civilStatus)]);
+        if (trimStr(cvData.nationality)) bioItems.push(['Nationality', trimStr(cvData.nationality)]);
+        if (trimStr(cvData.visaStatus)) bioItems.push(['Visa Status', trimStr(cvData.visaStatus)]);
       }
 
-      // Sri Lanka O/L & A/L
-      var examHTML = '';
-      if (region === 'srilanka') {
-        var validExams = [];
-        for (i = 0; i < cvData.exams.length; i++) {
-          var xm = cvData.exams[i];
-          if (trimStr(xm.level) || trimStr(xm.school) || trimStr(xm.results)) validExams.push(xm);
-        }
-        var examsToUse = validExams.length > 0
-          ? validExams
-          : (isThumb ? [{ level: 'G.C.E. O/L Examination', school: 'Royal College', year: '2018', results: 'Mathematics - A, English - A, Science - B' }] : []);
-        for (i = 0; i < examsToUse.length; i++) {
-          var exm = examsToUse[i];
-          var xmMeta = joinNonEmpty([
-            esc(trimStr(exm.school)),
-            trimStr(exm.year) ? '(' + esc(trimStr(exm.year)) + ')' : ''
-          ], ' ');
-          examHTML +=
-            '<div class="cv-entry">' +
-            (trimStr(exm.level) ? '<h4>' + esc(trimStr(exm.level)) + '</h4>' : '') +
-            (xmMeta ? '<span>' + xmMeta + '</span>' : '') +
-            (trimStr(exm.results) ? '<p>' + nl2br(trimStr(exm.results)) + '</p>' : '') +
-            '</div>';
-        }
-      }
-
-      // Referees
-      var refHTML = '';
-      if (!isWestern) {
-        var validRefs = [];
-        for (i = 0; i < cvData.referees.length; i++) {
-          var rf = cvData.referees[i];
-          if (trimStr(rf.name) || trimStr(rf.role) || trimStr(rf.org) || trimStr(rf.phone) || trimStr(rf.email)) {
-            validRefs.push(rf);
-          }
-        }
-        var refsToUse = validRefs.length > 0
-          ? validRefs
-          : (isThumb ? [{ name: 'Mr. Nimal Silva', role: 'Branch Manager', org: 'ABC Bank', phone: '077 000 0000', email: '' }] : []);
-        if (refsToUse.length > 0) {
-          refHTML = '<div class="cv-ref-grid">';
-          for (i = 0; i < refsToUse.length; i++) {
-            var r = refsToUse[i];
-            refHTML += '<div class="cv-ref-item">' +
-              (trimStr(r.name) ? '<strong>' + esc(trimStr(r.name)) + '</strong><br>' : '') +
-              (trimStr(r.role) ? esc(trimStr(r.role)) + '<br>' : '') +
-              (trimStr(r.org) ? esc(trimStr(r.org)) + '<br>' : '') +
-              (trimStr(r.phone) ? esc(trimStr(r.phone)) + '<br>' : '') +
-              (trimStr(r.email) ? esc(trimStr(r.email)) : '') +
-              '</div>';
-          }
-          refHTML += '</div>';
-        }
-      }
-
-      // Declaration & Bottom Footer (Date, Location, Signature with dotted blank lines)
-      var declHTML = '';
-      if (!isWestern) {
-        var showDeclText = Boolean(cvData.declEnabled);
-        var showDate = Boolean(cvData.footerShowDate);
-        var showLoc = Boolean(cvData.footerShowLocation);
-        var showSig = Boolean(cvData.footerShowSignature);
-
-        if (showDeclText || showDate || showLoc || showSig) {
-          var placeVal = trimStr(cvData.declPlace);
-          var dateVal = trimStr(cvData.declDate);
-          var rawFullName = trimStr(cvData.fullName);
-
-          var declTextHtml = '';
-          if (showDeclText) {
-            var hasRow = (showDate || showLoc || showSig);
-            declTextHtml = '<p class="cv-decl-text' + (hasRow ? '' : ' cv-decl-text-only') + '">' +
-              'I hereby certify that the above information is true and accurate to the best of my knowledge.' +
-              '</p>';
-          }
-
-          var leftItemsHtml = '';
-          if (showDate) {
-            leftItemsHtml += '<div class="cv-footer-item"><span class="cv-footer-label">Date:</span>' +
-              (dateVal
-                ? '<span class="cv-footer-val">' + esc(dateVal) + '</span>'
-                : '<span class="cv-dotted-inline"></span>') +
-              '</div>';
-          }
-          if (showLoc) {
-            leftItemsHtml += '<div class="cv-footer-item"><span class="cv-footer-label">Location:</span>' +
-              (placeVal
-                ? '<span class="cv-footer-val">' + esc(placeVal) + '</span>'
-                : '<span class="cv-dotted-inline"></span>') +
-              '</div>';
-          }
-
-          var rightSigHtml = '';
-          if (showSig) {
-            rightSigHtml = '<div class="cv-sig-block">' +
-              '<div class="cv-sig-space"></div>' +
-              '<div class="cv-sig-line"></div>' +
-              '<div class="cv-sig-label">Signature</div>' +
-              (rawFullName ? '<div class="cv-sig-name">(' + esc(rawFullName) + ')</div>' : '') +
-              '</div>';
-          }
-
-          var footerRowHtml = '';
-          if (leftItemsHtml || rightSigHtml) {
-            var rowCls = 'cv-footer-row' + (!leftItemsHtml && rightSigHtml ? ' sig-only' : '');
-            footerRowHtml = '<div class="' + rowCls + '">' +
-              (leftItemsHtml ? '<div class="cv-footer-left">' + leftItemsHtml + '</div>' : '') +
-              rightSigHtml +
-              '</div>';
-          }
-
-          declHTML = '<div class="cv-decl-box" data-footer="1">' + declTextHtml + footerRowHtml + '</div>';
-        }
-      }
-
-      // Scope template HTML classes cleanly without duplicating outer class padding
       var rawHtml = layoutObj.html || '';
-      var hasOuterClass = Boolean(
-        layoutObj._baseId &&
-        new RegExp('class\\s*=\\s*["\'][^"\']*\\b' + escapeRegExp(layoutObj._baseId) + '\\b').test(rawHtml)
-      );
-
+      var hasOuterClass = Boolean(layoutObj._baseId && new RegExp('class\\s*=\\s*["\'][^"\']*\\b' + escapeRegExp(layoutObj._baseId) + '\\b').test(rawHtml));
       var tplHtml = rawHtml;
-      if (layoutObj._baseId) {
-        var clsRegex = new RegExp('\\b' + escapeRegExp(layoutObj._baseId) + '\\b', 'g');
-        tplHtml = tplHtml.replace(clsRegex, layoutObj._uid);
-      }
+      if (layoutObj._baseId) tplHtml = tplHtml.replace(new RegExp('\\b' + escapeRegExp(layoutObj._baseId) + '\\b', 'g'), layoutObj._uid);
 
       tplHtml = tplHtml
-        .replace(/\{\{fullName\}\}/g, name)
-        .replace(/\{\{jobTitle\}\}/g, title)
+        .replace(/\{\{fullName\}\}/g, esc(nameRaw))
+        .replace(/\{\{jobTitle\}\}/g, esc(titleRaw))
         .replace(/\{\{contactLine\}\}/g, contactLine)
-        .replace(/\{\{phone\}\}/g, phone)
-        .replace(/\{\{email\}\}/g, email)
-        .replace(/\{\{address\}\}/g, address)
-        .replace(/\{\{linkedin\}\}/g, linkedin)
-        .replace(/\{\{summary\}\}/g, summary)
+        .replace(/\{\{phone\}\}/g, esc(phoneCombined))
+        .replace(/\{\{email\}\}/g, esc(emailRaw))
+        .replace(/\{\{address\}\}/g, esc(addressRaw))
+        .replace(/\{\{linkedin\}\}/g, esc(linkedinRaw))
+        .replace(/\{\{summary\}\}/g, nl2br(summaryRaw))
         .replace(/\{\{photoHTML\}\}/g, photoHTML)
         .replace(/\{\{expHTML\}\}/g, expHTML)
         .replace(/\{\{eduHTML\}\}/g, eduHTML)
-        .replace(/\{\{skillsHTML\}\}/g, skillsHTML)
-        .replace(/\{\{bioHTML\}\}/g, bioHTML)
-        .replace(/\{\{examHTML\}\}/g, examHTML)
-        .replace(/\{\{certHTML\}\}/g, certHTML)
-        .replace(/\{\{projHTML\}\}/g, projHTML)
-        .replace(/\{\{actHTML\}\}/g, actHTML)
-        .replace(/\{\{hobbiesHTML\}\}/g, hobbiesHTML)
-        .replace(/\{\{langHTML\}\}/g, langHTML)
-        .replace(/\{\{refHTML\}\}/g, refHTML)
-        .replace(/\{\{declHTML\}\}/g, declHTML);
+        .replace(/\{\{skillsHTML\}\}/g, skillsHTML);
+
+      var personalInfoArr = [];
+      for (var bi = 0; bi < bioItems.length; bi++) personalInfoArr.push({ label: bioItems[bi][0], value: bioItems[bi][1] });
+
+      var expBindArr = [];
+      for (var ei = 0; ei < expsToUse.length; ei++) {
+        var eItem = expsToUse[ei];
+        expBindArr.push({ company: eItem.company || '', role: eItem.role || '', period: eItem.year || '', description: eItem.desc || '' });
+      }
+
+      tplHtml = applyDataBindAttributes(tplHtml, {
+        photo: photoSrc,
+        name: nameRaw,
+        fullName: nameRaw,
+        role: titleRaw,
+        jobTitle: titleRaw,
+        phone: phoneCombined,
+        email: emailRaw,
+        location: addressRaw,
+        address: addressRaw,
+        summary: summaryRaw,
+        objective: summaryRaw,
+        strengthsIntro: summaryRaw,
+        personalInfo: personalInfoArr,
+        languages: langsToUse,
+        skills: skillsToUse,
+        experience: expBindArr,
+        education: edusToUse
+      });
 
       var photoClass = photoSrc ? 'has-photo' : 'no-photo';
-      var titleSelectors = '.cv-sec-title, .mtc-main-title, .ng-sec';
+      var pageEl = document.createElement('div');
+      pageEl.className = 'cv-page cv-page-last ' + photoClass;
+      pageEl.innerHTML = (hasOuterClass ? tplHtml : '<div class="' + layoutObj._uid + ' ' + photoClass + '">' + tplHtml + '</div>');
 
-      // Build detached staging DOM to detect optional multi-page templates (data-page="1" / data-page="2")
-      var staging = document.createElement('div');
-      staging.className = photoClass;
-      staging.innerHTML = tplHtml;
-
-      var explicitP1 = staging.querySelector('[data-page="1"]');
-      var explicitP2 = staging.querySelector('[data-page="2"]');
-
-      var p1Root = explicitP1 ? explicitP1 : (staging.firstElementChild || staging);
-      if (!explicitP1 && !hasOuterClass) {
-        var wrapP1 = document.createElement('div');
-        wrapP1.className = layoutObj._uid + ' ' + photoClass;
-        wrapP1.innerHTML = tplHtml;
-        p1Root = wrapP1;
-      }
-
-      var p1Main = findMainContainer(p1Root);
-      var sampleHeading = p1Main ? p1Main.querySelector(titleSelectors) : null;
-      var headingClass = sampleHeading ? sampleHeading.className : 'cv-sec-title';
-
-      var refTitleEl = null;
-      if (p1Main) {
-        var allTitles = p1Main.querySelectorAll(titleSelectors);
-        for (i = 0; i < allTitles.length; i++) {
-          if (/referee|reference/i.test(allTitles[i].textContent || '')) {
-            refTitleEl = allTitles[i];
-          }
-        }
-      }
-
-      function appendExtraSection(titleText, contentHtml, beforeRef) {
-        if (!contentHtml || !p1Main) return;
-        var secTitle = document.createElement('div');
-        secTitle.className = headingClass;
-        secTitle.textContent = titleText;
-        var secBody = document.createElement('div');
-        secBody.innerHTML = contentHtml;
-
-        if (beforeRef && refTitleEl && refTitleEl.parentNode === p1Main) {
-          p1Main.insertBefore(secTitle, refTitleEl);
-          p1Main.insertBefore(secBody, refTitleEl);
-        } else {
-          p1Main.appendChild(secTitle);
-          p1Main.appendChild(secBody);
-        }
-      }
-
-      var actLabel = isWestern ? 'Volunteering & Leadership' : 'Extra-Curricular Activities & Volunteering';
-      // Check original raw template HTML (before placeholder replacement) so sections never duplicate
-      var p1RawHtml = rawHtml;
-
-      if (p1RawHtml.indexOf('{{examHTML}}') === -1) appendExtraSection('G.C.E. O/L & A/L Results', examHTML, true);
-      if (p1RawHtml.indexOf('{{certHTML}}') === -1) appendExtraSection('Certifications & Courses', certHTML, true);
-      if (p1RawHtml.indexOf('{{projHTML}}') === -1) appendExtraSection('Projects & Key Achievements', projHTML, true);
-      if (p1RawHtml.indexOf('{{langHTML}}') === -1) appendExtraSection('Languages', langHTML, true);
-      if (p1RawHtml.indexOf('{{actHTML}}') === -1) appendExtraSection(actLabel, actHTML, true);
-      if (p1RawHtml.indexOf('{{hobbiesHTML}}') === -1) appendExtraSection('Hobbies & Interests', hobbiesHTML, true);
-      if (p1RawHtml.indexOf('{{bioHTML}}') === -1) appendExtraSection('Personal Details', bioHTML, true);
-      if (p1RawHtml.indexOf('{{refHTML}}') === -1) appendExtraSection('Non-Related Referees', refHTML, false);
-
-      if (p1RawHtml.indexOf('{{declHTML}}') === -1 && declHTML && p1Main) {
-        var declWrap = document.createElement('div');
-        declWrap.innerHTML = declHTML;
-        p1Main.appendChild(declWrap);
-      }
-
-      cleanEmptyNodes(p1Root);
-
-      // Step 3 Thumbnails: show clean Page 1 only (fast, no pagination pass)
-      if (isThumb) {
-        targetEl.className = (hasOuterClass ? 'style-thumb-scaler ' : 'style-thumb-scaler ' + layoutObj._uid + ' ') + photoClass;
-        if (explicitP1) {
-          targetEl.innerHTML = '';
-          targetEl.appendChild(p1Root);
-        } else {
-          targetEl.innerHTML = p1Root.outerHTML;
-          if (!hasOuterClass) {
-            targetEl.innerHTML = '';
-            while (p1Root.firstChild) {
-              targetEl.appendChild(p1Root.firstChild);
-            }
-          }
-        }
-        return;
-      }
-
-      // Step 4 & PDF Print: Auto A4 Page 1 / Page 2+ Pagination Engine
-      targetEl.className = photoClass;
+      targetEl.className = isThumb ? 'style-thumb-scaler ' + photoClass : photoClass;
       targetEl.innerHTML = '';
-
-      // Extract bottom footer ([data-footer="1"]) so it always pins to the bottom of the final page
-      var footerEl = null;
-      var foundFooter = p1Root.querySelector('[data-footer="1"]');
-      if (foundFooter) {
-        var fParent = foundFooter.parentNode;
-        if (fParent) {
-          fParent.removeChild(foundFooter);
-          if (fParent !== p1Main && fParent !== p1Root && fParent.children.length === 0 && trimStr(fParent.textContent || '') === '') {
-            if (fParent.parentNode) fParent.parentNode.removeChild(fParent);
-          }
-        }
-        footerEl = foundFooter;
-      }
-
-      // Capture all flow units from p1Main before emptying shell templates
-      var flowUnits = p1Main ? extractFlowUnits(p1Main, titleSelectors) : [];
-
-      // Prepare Page 1 & Page 2+ shell templates (supports multi-page data-page="2" or auto fallback)
-      var p1ShellTpl = p1Root.cloneNode(true);
-      var p1ShellMain = findMainContainer(p1ShellTpl);
-      if (p1ShellMain) p1ShellMain.innerHTML = '';
-
-      var p2ShellTpl = null;
-      if (explicitP2) {
-        p2ShellTpl = explicitP2.cloneNode(true);
-        var p2MainCheck = findMainContainer(p2ShellTpl);
-        if (p2MainCheck) p2MainCheck.innerHTML = '';
-      } else {
-        // Measure live computed styles on a temporary Page 1 wrapper so flex-row & padding detection works on Android 6
-        var probePage = createPageShell(targetEl, p1ShellTpl, 1, photoClass);
-        var probeMain = probePage.mainEl;
-        var rootPadT = parseFloat(getCompStyle(probePage.shellEl, 'paddingTop')) || 0;
-        var mainPadT = probeMain ? (parseFloat(getCompStyle(probeMain, 'paddingTop')) || 0) : 0;
-        var needsPad = (rootPadT < 24 && mainPadT < 24);
-        p2ShellTpl = buildAutoPage2Shell(probePage.shellEl, needsPad);
-        // Also clear inline pixel heights set by stretchPageStructure on the probe
-        p2ShellTpl.style.height = '';
-        p2ShellTpl.style.minHeight = '';
-        var allInline = p2ShellTpl.querySelectorAll('*');
-        for (var ai = 0; ai < allInline.length; ai++) {
-          if (allInline[ai].style.height && allInline[ai].style.height.indexOf('px') !== -1) {
-            allInline[ai].style.height = '';
-          }
-          if (allInline[ai].style.minHeight === '0px') {
-            allInline[ai].style.minHeight = '';
-          }
-        }
-        targetEl.innerHTML = '';
-      }
-
-      var pages = [];
-      var maxPages = 6;
-      var curPage = createPageShell(targetEl, p1ShellTpl, 1, photoClass);
-      pages.push(curPage);
-
-      function startNextPage() {
-        var next = createPageShell(targetEl, p2ShellTpl, pages.length + 1, photoClass);
-        pages.push(next);
-        curPage = next;
-        return next;
-      }
-
-      function markFirstTitleIfPageStart(el, pageObj) {
-        if (!pageObj.hasContent && el && matchesSelector(el, titleSelectors)) {
-          addClass(el, 'cv-page-first-title');
-        }
-      }
-
-      // Track last placed section/item on the final page for balanced footer overflow handling
-      var lastUnitRef = null;
-
-      for (var u = 0; u < flowUnits.length; u++) {
-        var unit = flowUnits[u];
-        if (!curPage.mainEl) break;
-
-        if (unit.type === 'fixed') {
-          var fixClone = unit.el.cloneNode(true);
-          curPage.mainEl.appendChild(fixClone);
-          if (curPage.hasContent && pages.length < maxPages && getMainContentBottom(curPage.mainEl) > getMainLimit(curPage.mainEl)) {
-            curPage.mainEl.removeChild(fixClone);
-            startNextPage();
-            fixClone = unit.el.cloneNode(true);
-            curPage.mainEl.appendChild(fixClone);
-          }
-          curPage.hasContent = true;
-          curPage.unitCount += 1;
-          lastUnitRef = { nodes: [fixClone], unit: unit };
-        } else {
-          // Section: keep title + first item together (never orphan a heading!)
-          var tClone = unit.titleEl.cloneNode(true);
-          markFirstTitleIfPageStart(tClone, curPage);
-          var bodyWrap = document.createElement('div');
-          if (unit.bodyClass) bodyWrap.className = unit.bodyClass;
-          var firstItemClone = unit.items[0].cloneNode(true);
-          bodyWrap.appendChild(firstItemClone);
-
-          curPage.mainEl.appendChild(tClone);
-          curPage.mainEl.appendChild(bodyWrap);
-
-          if (curPage.hasContent && pages.length < maxPages && getMainContentBottom(curPage.mainEl) > getMainLimit(curPage.mainEl)) {
-            curPage.mainEl.removeChild(bodyWrap);
-            curPage.mainEl.removeChild(tClone);
-            startNextPage();
-            tClone = unit.titleEl.cloneNode(true);
-            markFirstTitleIfPageStart(tClone, curPage);
-            bodyWrap = document.createElement('div');
-            if (unit.bodyClass) bodyWrap.className = unit.bodyClass;
-            firstItemClone = unit.items[0].cloneNode(true);
-            bodyWrap.appendChild(firstItemClone);
-            curPage.mainEl.appendChild(tClone);
-            curPage.mainEl.appendChild(bodyWrap);
-          }
-
-          curPage.hasContent = true;
-          curPage.unitCount += 1;
-          var sectionNodesOnPage = [tClone, bodyWrap];
-
-          // Flow remaining items inside this section across pages neatly (without cutting any card/row!)
-          for (var it = 1; it < unit.items.length; it++) {
-            var itClone = unit.items[it].cloneNode(true);
-            bodyWrap.appendChild(itClone);
-
-            if (pages.length < maxPages && getMainContentBottom(curPage.mainEl) > getMainLimit(curPage.mainEl)) {
-              bodyWrap.removeChild(itClone);
-              startNextPage();
-              var contTitle = unit.titleEl.cloneNode(true);
-              markFirstTitleIfPageStart(contTitle, curPage);
-              bodyWrap = document.createElement('div');
-              if (unit.bodyClass) bodyWrap.className = unit.bodyClass;
-              itClone = unit.items[it].cloneNode(true);
-              bodyWrap.appendChild(itClone);
-              curPage.mainEl.appendChild(contTitle);
-              curPage.mainEl.appendChild(bodyWrap);
-              curPage.hasContent = true;
-              curPage.unitCount += 1;
-              sectionNodesOnPage = [contTitle, bodyWrap];
-            }
-          }
-
-          lastUnitRef = { nodes: sectionNodesOnPage, unit: unit, isFixed: false };
-        }
-      }
-
-      // Pin Declaration / Date / Location / Signature footer to the very bottom of the final page
-      if (footerEl) {
-        var attached = tryAttachFooterToPage(curPage, footerEl, 14);
-        if (!attached) {
-          attached = tryAttachFooterToPage(curPage, footerEl, 6);
-        }
-        if (!attached && pages.length < maxPages) {
-          // If Page 1/N barely ran out of space for the footer, pull the last whole section with it
-          // so the new final page looks balanced instead of holding only a signature!
-          var pulledNodes = null;
-          if (lastUnitRef && !lastUnitRef.isFixed && lastUnitRef.unit && lastUnitRef.unit.type === 'section' && curPage.unitCount > 2) {
-            pulledNodes = [];
-            for (var pn = 0; pn < lastUnitRef.nodes.length; pn++) {
-              var pNode = lastUnitRef.nodes[pn];
-              if (pNode && pNode.parentNode === curPage.mainEl) {
-                curPage.mainEl.removeChild(pNode);
-                pulledNodes.push(pNode);
-              }
-            }
-          }
-
-          startNextPage();
-          if (pulledNodes && pulledNodes.length > 0 && curPage.mainEl) {
-            for (var pn2 = 0; pn2 < pulledNodes.length; pn2++) {
-              if (pn2 === 0 && matchesSelector(pulledNodes[pn2], titleSelectors)) {
-                addClass(pulledNodes[pn2], 'cv-page-first-title');
-              }
-              curPage.mainEl.appendChild(pulledNodes[pn2]);
-            }
-            curPage.hasContent = true;
-          }
-
-          if (!tryAttachFooterToPage(curPage, footerEl, 14)) {
-            if (!tryAttachFooterToPage(curPage, footerEl, 6)) {
-              // Last resort: still append footer cleanly without dropping it
-              var fFallback = footerEl.cloneNode(true);
-              addClass(fFallback, 'cv-footer-pinned');
-              curPage.mainEl.appendChild(fFallback);
-            }
-          }
-        }
-      }
-
-      // Mark final page (no trailing page break) & insert on-screen page separator labels (hidden in PDF)
-      var totalPages = pages.length;
-      for (var pi = 0; pi < totalPages; pi++) {
-        var pgEl = pages[pi].pageEl;
-        if (pi === totalPages - 1) {
-          addClass(pgEl, 'cv-page-last');
-        }
-        if (totalPages > 1) {
-          var lbl = document.createElement('div');
-          lbl.className = 'cv-page-label no-print';
-          lbl.textContent = 'Page ' + (pi + 1) + ' of ' + totalPages;
-          targetEl.insertBefore(lbl, pgEl);
-        }
-      }
-
-      var previewHdr = document.getElementById('step4-preview-label');
-      if (previewHdr) {
-        previewHdr.textContent = totalPages > 1
-          ? ('Final CV Preview (A4 Format • ' + totalPages + ' Pages)')
-          : 'Final CV Preview (A4 Format • 1 Page)';
-      }
-    }
-
-    function cleanEmptyNodes(root) {
-      var i;
-      var textNodes = root.querySelectorAll('p, div, span');
-      for (i = 0; i < textNodes.length; i++) {
-        var el = textNodes[i];
-        if (el.children.length === 0 && el.textContent && (el.textContent.indexOf('|') !== -1 || el.textContent.indexOf('\u2022') !== -1)) {
-          var txt = el.textContent
-            .replace(/^[\s|\u2022]+|[\s|\u2022]+$/g, '')
-            .replace(/\|\s*\|/g, '|')
-            .replace(/\u2022\s*\u2022/g, '\u2022')
-            .replace(/^[\s|\u2022]+|[\s|\u2022]+$/g, '');
-          el.textContent = txt;
-        }
-      }
-
-      var headerNodes = root.querySelectorAll('h1, h2, p, .ng-role, .mtc-job-badge, .ng-contact, .mtc-contact-item');
-      for (i = 0; i < headerNodes.length; i++) {
-        var hel = headerNodes[i];
-        if (!hel.querySelector('img')) {
-          var cleaned = trimStr((hel.textContent || '').replace(/[\uD83D\uDCDE\u2709\uFE0F\uD83D\uDCCD]/g, ''));
-          if (cleaned === '') {
-            if (hel.parentNode) hel.parentNode.removeChild(hel);
-          }
-        }
-      }
-
-      var titleSelectors = '.cv-sec-title, .mtc-main-title, .mtc-side-title, .ng-sec';
-      var titles = root.querySelectorAll(titleSelectors);
-      for (i = 0; i < titles.length; i++) {
-        var titleEl = titles[i];
-        var next = titleEl.nextElementSibling;
-        if (!next || matchesSelector(next, titleSelectors)) {
-          if (titleEl.parentNode) titleEl.parentNode.removeChild(titleEl);
-          continue;
-        }
-        if (!next.querySelector('img') && trimStr(next.textContent || '') === '') {
-          if (next.parentNode) next.parentNode.removeChild(next);
-          if (titleEl.parentNode) titleEl.parentNode.removeChild(titleEl);
-        }
-      }
+      targetEl.appendChild(pageEl);
     }
 
     init();
